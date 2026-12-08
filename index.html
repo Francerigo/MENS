@@ -1,0 +1,1611 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Orbis</title>
+<meta name="theme-color" content="#0f1729">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="Orbis">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="img/icons/icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning app: curious, bright, calm working parts
+   IDEA a pocket atlas of general knowledge: each subject is a coloured plate you open and explore
+   PICTURE home mosaic of subject plates; history as a zoomable band of lanes; geography as a lit globe
+   COLOUR white or near-black ground, five subject colours as flat fields: amber history, blue geography, green science, pink cinema, violet art
+   TYPE Sora for titles, Inter for text
+   LAYOUT phone: one screen per section with bottom tabs; wider screens keep the same app centred, globe and timeline go full width */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0e1014);--ink:light-dark(#14161b,#eef0f4);--mut:light-dark(#5b626e,#9aa2ae);--line:light-dark(#e6e8ed,#262b34);--card:light-dark(#f4f5f8,#181c23);--card2:light-dark(#eceef3,#20252e);
+--storia:#f0a400;--lett:#0f8f8a;--mus:#ff6a1a;--geo:#2f6bf0;--sci:#12a36c;--cin:#ef427c;--arte:#7d4dff;--cur:#a3d13a;--geop:#c0392b;--storia-ink:light-dark(#7a5200,#ffc94d);--sci-ink:light-dark(#0b7a50,#43d69c);--cin-ink:light-dark(#b81f55,#ff7aa6);--arte-ink:light-dark(#5a2fd6,#b49bff);--geo-ink:light-dark(#1f4fc4,#86a8ff)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%;margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent}
+h1,h2,h3{font-family:Sora,Inter,sans-serif;letter-spacing:-.02em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(28px,7vw,40px);font-weight:700}
+h2{font-size:22px;font-weight:600}
+h3{font-size:17px;font-weight:600}
+p{margin:0}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none}
+button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--geo);outline-offset:2px}
+#app{height:100%;display:grid;grid-template-rows:minmax(0,1fr) auto}
+.view{display:none;height:100%;overflow-y:auto;overflow-x:hidden;-webkit-overflow-scrolling:touch}
+.view.on{display:block}
+.wrap{max-width:1040px;margin:0 auto;padding:max(18px,env(safe-area-inset-top)) max(18px,env(safe-area-inset-right)) 28px max(18px,env(safe-area-inset-left))}
+.mut{color:var(--mut)}
+.small{font-size:14px}
+.tabs{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);background:var(--bg);padding-bottom:env(safe-area-inset-bottom)}
+.tabs button{display:grid;justify-items:center;gap:2px;padding:9px 0 8px;font-size:12px;font-weight:500;color:var(--mut);min-height:56px}
+.tabs svg{width:24px;height:24px}
+.tabs button.on{color:var(--ink)}
+.tabs button.on svg{color:var(--c)}
+.ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
+.brand{font-family:Sora,Inter,sans-serif;font-weight:700;font-size:18px;display:flex;align-items:center;gap:8px}
+.back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 8px;margin-left:-8px;border-radius:22px;font-weight:500}
+.back:hover{background:var(--card)}
+.chip{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 14px;border-radius:19px;background:var(--card);font-size:14px;font-weight:500;white-space:nowrap;border:1px solid transparent}
+.chip.on{background:var(--ink);color:var(--bg)}
+.chip i{width:9px;height:9px;border-radius:50%;background:var(--c)}
+.row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0}
+.row>*{flex:none}
+.row::-webkit-scrollbar{display:none}
+/* home */
+.mosaic{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px;margin:18px 0 26px}
+.tile{position:relative;overflow:hidden;border-radius:22px;padding:16px;min-height:150px;color:#fff;text-align:left;display:flex;flex-direction:column;justify-content:flex-end;background:var(--c);grid-column:span 2;transition:transform .2s}
+.tile:active{transform:scale(.98)}
+.tile.big{grid-column:span 3;min-height:200px}
+.tile h2{font-size:24px;position:relative}
+.tile p{font-size:14px;opacity:.92;position:relative}
+.tile svg.art{position:absolute;inset:0;width:100%;height:100%}
+.tile.storia{--c:var(--storia);color:#2a1c00}
+.tile.geo{--c:var(--geo)}.tile.sci{--c:var(--sci)}.tile.cin{--c:var(--cin)}.tile.arte{--c:var(--arte)}
+.sec{margin:8px 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
+.cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+.cards::-webkit-scrollbar{display:none}
+.fact{flex:0 0 min(78%,320px);scroll-snap-align:start;border-radius:18px;padding:16px;background:var(--card);border-top:5px solid var(--c)}
+.fact b{display:block;font-size:13px;color:var(--mut);font-weight:600;margin-bottom:4px}
+.qbanner{margin-top:24px;display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;background:var(--card);width:100%;text-align:left}
+.qbanner svg.wheel{width:58px;height:58px;flex:none}
+/* storia */
+#v-storia.on{display:flex;flex-direction:column;overflow:hidden}
+.th{padding:max(12px,env(safe-area-inset-top)) 16px 8px;display:grid;gap:6px;max-width:100%}
+.th .top{margin:0}
+.tl{position:relative;flex:1;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;border-top:1px solid var(--line)}
+.tl:active{cursor:grabbing}
+.era{position:absolute;top:0;height:26px;font-size:12px;font-weight:600;display:flex;align-items:center;padding-left:8px;overflow:hidden;white-space:nowrap;color:var(--storia-ink)}
+.era:nth-child(odd){background:color-mix(in srgb,var(--storia) 22%,transparent)}
+.era:nth-child(even){background:color-mix(in srgb,var(--storia) 10%,transparent)}
+.tick{position:absolute;top:26px;bottom:0;border-left:1px dashed var(--line);font-size:12px;color:var(--mut);padding:4px 0 0 5px;white-space:nowrap}
+.lane{position:absolute;left:0;right:0;border-top:1px solid var(--line)}
+.lane:nth-of-type(even){background:color-mix(in srgb,var(--card) 60%,transparent)}
+.lane span{position:absolute;left:8px;top:4px;font-size:12px;font-weight:600;color:var(--lc);background:var(--bg);padding:1px 7px;border-radius:9px;z-index:3;pointer-events:none}
+.lane::after{content:"";position:absolute;left:0;right:0;top:var(--cy,50%);border-top:2px solid color-mix(in srgb,var(--lc) 35%,transparent)}
+.dot{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--lc);box-shadow:0 0 0 3px var(--bg);z-index:2}
+.dot.sel{z-index:4;width:18px;height:18px;margin:-9px 0 0 -9px;box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--lc)}
+.lab{position:absolute;z-index:3;max-width:190px;padding:2px 8px 3px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-size:12.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lab small{display:block;font-size:11px;color:var(--mut);font-weight:500}
+.lab.sel{border-color:var(--lc);box-shadow:0 0 0 1px var(--lc)}
+.zoom{position:absolute;right:10px;bottom:10px;display:grid;gap:6px;z-index:5}
+.zoom button{width:44px;height:44px;border-radius:50%;background:var(--bg);border:1px solid var(--line);font-size:22px;font-weight:500;display:grid;place-items:center}
+.hint{position:absolute;left:50%;top:60px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:13px;padding:7px 14px;border-radius:16px;z-index:5;white-space:nowrap;transition:opacity .6s;pointer-events:none}
+.detail{border-top:1px solid var(--line);padding:12px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;background:var(--bg);max-height:45%;overflow-y:auto}
+.detail .meta{font-size:13px;font-weight:600;color:var(--lc);display:flex;gap:8px;align-items:center}
+.detail h2{grid-column:1/2;font-size:21px}
+.detail p{grid-column:1/-1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink);font-size:15px;max-width:68ch}
+.nav2{grid-row:1/3;grid-column:2;display:flex;gap:6px;align-self:start}
+.nav2 button{width:44px;height:44px;border-radius:50%;background:var(--card);display:grid;place-items:center}
+
+/* timeline verticale (telefono) */
+#v-storia .th{gap:6px;padding:max(10px,env(safe-area-inset-top)) 14px 8px}
+#v-storia .th h1{font-size:22px!important;line-height:1.1}
+#v-storia .th .chip{min-height:32px;padding:0 12px;font-size:13.5px}
+#v-storia .th .seg button{min-height:30px;padding:0 12px;font-size:13.5px}
+#v-storia.v #eras{display:none}
+.erav{position:absolute;left:0;width:22px;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:11.5px;font-weight:600;color:var(--storia-ink);writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;cursor:pointer}
+.erav:nth-child(odd){background:color-mix(in srgb,var(--storia) 22%,transparent)}
+.erav:nth-child(even){background:color-mix(in srgb,var(--storia) 10%,transparent)}
+.tickv{position:absolute;left:22px;right:0;height:0;border-top:1px dashed color-mix(in srgb,var(--line) 70%,transparent)}
+.tickv b{position:absolute;left:4px;top:-8px;width:44px;font-size:11px;font-weight:500;color:var(--mut);background:var(--bg);line-height:15px;white-space:nowrap;overflow:hidden}
+.colv{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:color-mix(in srgb,var(--lc) 40%,transparent)}
+.dotv{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--lc);box-shadow:0 0 0 2px var(--bg);z-index:2}
+.dotv.p1{width:11px;height:11px;margin:-5.5px 0 0 -5.5px}
+.dotv.p3{width:6px;height:6px;margin:-3px 0 0 -3px}
+.labv.p1 b{font-weight:700;font-size:14px}
+.labv.p3{background:color-mix(in srgb,var(--card) 70%,transparent)}
+.labv.p3 b{font-weight:500}
+.dotv.sel{width:16px;height:16px;margin:-8px 0 0 -8px;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--lc);z-index:4}
+.tlsvg{position:absolute;inset:0;pointer-events:none;z-index:1}
+.labv{position:absolute;z-index:3;display:flex;align-items:center;gap:6px;height:38px;padding:0 6px 0 9px;border-radius:9px;background:var(--card);border-left:3px solid var(--lc);cursor:pointer}
+.labv .tx{flex:1;min-width:0;line-height:1.2}
+.labv small{display:block;font-size:11px;color:var(--lc);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.labv b{display:block;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.labv.sel{background:color-mix(in srgb,var(--lc) 22%,var(--bg));box-shadow:0 0 0 1.5px var(--lc)}
+.labv .more{flex:none;min-width:30px;height:26px;padding:0 7px;border-radius:13px;border:1.5px solid var(--lc);color:var(--lc);font:700 11.5px Inter,sans-serif;display:grid;place-items:center;background:var(--bg)}
+.tl.v .zoom{left:27px;right:auto;bottom:8px}
+.tl.v .zoom button{width:36px;height:36px;font-size:20px;background:color-mix(in srgb,var(--bg) 88%,transparent)}
+.tl.v .hint{top:10px;font-size:12.5px}
+#v-storia .detail{padding:9px 14px 10px;gap:2px 10px;max-height:42%}
+#v-storia .detail h2{font-size:17px;line-height:1.25}
+#v-storia .detail p{font-size:14px;-webkit-line-clamp:2}
+#v-storia .detail .more{min-height:24px;font-size:13.5px}
+#v-storia .nav2 button{width:38px;height:38px}
+#v-storia .detail .meta{font-size:12.5px}
+@media(max-height:720px){#v-storia .detail:not(.open) p{display:none}}
+/* etichette paesi sul globo */
+.glbl{font:600 11px/1.1 Inter,sans-serif;color:#fff;letter-spacing:.01em;text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 6px rgba(0,0,0,.7);white-space:nowrap;pointer-events:none;transition:opacity .25s}
+.glbl.b{font-size:13px;font-weight:700}
+/* mondo */
+#v-mondo{background:#050913;color:#eef2fa;position:relative}
+#v-mondo.on{display:block;overflow:hidden}
+#v-mondo::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 18%,#fff8,transparent),radial-gradient(1px 1px at 76% 32%,#fff6,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#fff5,transparent),radial-gradient(1px 1px at 88% 82%,#fff7,transparent),radial-gradient(1px 1px at 22% 88%,#fff5,transparent),radial-gradient(1.5px 1.5px at 60% 12%,#fff6,transparent),radial-gradient(1px 1px at 5% 55%,#fff5,transparent),radial-gradient(1px 1px at 95% 50%,#fff5,transparent);pointer-events:none}
+#globe{position:absolute;inset:0;z-index:0}
+.gtop{position:absolute;left:0;right:0;top:0;padding:max(14px,env(safe-area-inset-top)) 16px 10px;z-index:4;display:grid;gap:10px;background:linear-gradient(#050913ee,#05091300)}
+.gtop h1{font-size:26px}
+.search{position:relative}
+.search input{width:100%;font:16px Inter;padding:12px 16px 12px 44px;border-radius:24px;border:1px solid #ffffff2a;background:#ffffff14;color:#fff;min-height:46px}
+.search input::placeholder{color:#c8d0e0aa}
+.search svg{position:absolute;left:14px;top:12px;color:#c8d0e0}
+.res{position:absolute;left:0;right:0;top:52px;background:#111a2e;border:1px solid #ffffff22;border-radius:16px;overflow:hidden;display:none}
+.res button{display:flex;gap:10px;align-items:center;width:100%;padding:11px 16px;text-align:left;min-height:44px}
+.res button:hover,.res button:focus{background:#ffffff14}
+#v-mondo .chip{background:#ffffff16;color:#eef2fa}
+#v-mondo .chip.on{background:#fff;color:#0a1020}
+.gload{position:absolute;inset:0;display:grid;place-items:center;color:#c8d0e0;font-size:15px;z-index:1}
+.ccard{position:absolute;left:10px;right:10px;bottom:10px;z-index:5;background:#0f1729f2;border:1px solid #ffffff1f;border-radius:24px;padding:18px;max-height:62%;overflow-y:auto;transform:translateY(120%);transition:transform .35s cubic-bezier(.2,.8,.2,1);backdrop-filter:blur(10px)}
+.ccard.on{transform:none}
+@media(min-width:900px){.ccard{left:auto;right:18px;top:150px;bottom:18px;width:380px;max-height:none}}
+.chead{display:flex;gap:14px;align-items:center}
+.flag{font-size:46px;line-height:1}
+.chead h2{font-size:26px}
+.chead p{color:#aab6cc;font-size:14px}
+.close{margin-left:auto;align-self:flex-start;width:44px;height:44px;border-radius:50%;background:#ffffff14;display:grid;place-items:center;flex:none}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:16px 0}
+.stats div{background:#ffffff0d;border-radius:14px;padding:10px 12px}
+.stats b{display:block;font-size:12px;color:#aab6cc;font-weight:500}
+.stats span{font-weight:600;font-size:15.5px}
+.ccard ul{margin:6px 0 14px;padding-left:20px;color:#dfe6f3}
+.ccard li{margin:6px 0}
+.sym{display:inline-block;background:#ffd16622;color:#ffd166;border-radius:10px;padding:3px 10px;font-size:14px;font-weight:600;margin-bottom:8px}
+.cbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;background:#fff;color:#0a1020;font-weight:600}
+.cbtn.ghost{background:#ffffff14;color:#fff}
+/* sezioni */
+.hero{border-radius:26px;padding:22px;color:#fff;background:var(--c);margin:10px 0 22px;position:relative;overflow:hidden}
+.hero p{max-width:52ch;opacity:.95;margin-top:8px}
+.solar{display:flex;align-items:center;gap:16px;overflow-x:auto;padding:22px 18px 22px 0;margin:0 -18px;scrollbar-width:none;background:#07101c;border-radius:0}
+.solar::-webkit-scrollbar{display:none}
+.sun{flex:none;width:90px;height:180px;border-radius:0 90px 90px 0;background:radial-gradient(circle at 0 50%,#fff4c2,#ffc23d 45%,#ff7a1a)}
+.planet{flex:none;display:grid;justify-items:center;gap:8px;color:#dfe7f5;font-size:13px;font-weight:500;padding:6px;border-radius:14px}
+.planet i{display:block;border-radius:50%;position:relative;background:radial-gradient(circle at 32% 30%,#ffffffaa,transparent 45%),var(--pc);box-shadow:inset -8px -6px 14px #0007}
+.planet.ring i::after{content:"";position:absolute;left:-30%;right:-30%;top:42%;height:16%;border-radius:50%;border:3px solid #e6cf91cc;transform:rotate(-14deg)}
+.planet.on{background:#ffffff18}
+.pcard{background:var(--card);border-radius:20px;padding:16px;margin:14px 0 26px;display:grid;gap:6px}
+.pcard .k{display:flex;gap:16px;flex-wrap:wrap;font-size:14px;color:var(--mut)}
+.pcard .k b{color:var(--ink)}
+.disc{display:grid;gap:0}
+.disc div{display:grid;grid-template-columns:4.2em minmax(0,1fr);gap:4px 14px;padding:14px 0;border-top:1px solid var(--line)}
+.disc .y{font-family:Sora,Inter,sans-serif;font-weight:700;font-size:22px;color:var(--sci-ink);grid-row:span 3;line-height:1.2}
+.disc .w{font-size:14px;color:var(--mut)}
+.reel{display:flex;align-items:flex-start;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;padding:4px 2px 10px}
+.reel::-webkit-scrollbar{display:none}
+.frame{flex:0 0 min(84%,380px);scroll-snap-align:center;background:#16121a;color:#f6eef2;border-radius:18px;padding:30px 18px;position:relative;display:grid;gap:8px;align-content:start}
+.frame::before,.frame::after{content:"";position:absolute;left:12px;right:12px;height:10px;background:repeating-linear-gradient(90deg,#f6eef233 0 12px,transparent 12px 22px);border-radius:2px}
+.frame::before{top:10px}.frame::after{bottom:10px}
+.frame .y{font-family:Sora,Inter,sans-serif;font-weight:700;font-size:34px;color:#ff7aa6;line-height:1}
+.frame p{color:#d9cdd4;font-size:15px}
+.frame .ks{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.frame .ks span{font-size:13px;padding:4px 10px;border-radius:12px;background:#ef427c2b;color:#ffc2d6}
+.pn{display:flex;gap:8px;justify-content:flex-end;margin-bottom:8px}
+.pn button{width:44px;height:44px;border-radius:50%;background:var(--card);display:grid;place-items:center}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:14px}
+.work{background:var(--card);border-radius:20px;overflow:hidden}
+.work svg{display:block;width:100%;height:140px}
+.work div{padding:12px 14px 16px;display:grid;gap:4px}
+.work .y{font-size:13px;font-weight:600;color:var(--arte-ink)}
+.work .w{font-size:14px;color:var(--mut)}
+/* quiz */
+.qhome{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:12px}
+@media(min-width:760px){.qhome{grid-template-columns:260px minmax(0,1fr);align-items:start}}
+.qwheel{background:var(--card);border-radius:24px;padding:18px;display:grid;justify-items:center;gap:10px}
+.qwheel svg{width:min(220px,60vw);height:auto}
+.legend{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;font-size:13px}
+.legend span{display:inline-flex;gap:6px;align-items:center}
+.legend i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.modes{display:grid;gap:10px}
+.diffbox{display:grid;gap:8px}
+.diffbox h3{font-size:15px;font-weight:600}
+.diff{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;background:var(--card);border-radius:18px;padding:5px}
+.diff button{min-height:52px;border-radius:14px;font-size:14px;font-weight:600;color:var(--mut);display:grid;place-items:center;align-content:center;gap:4px;padding:4px 2px}
+.diff button i{display:flex;gap:3px}
+.diff button i b{width:7px;height:7px;border-radius:50%;background:currentColor;opacity:.3}
+.diff button i b.f{opacity:1}
+.diff button.on{background:var(--ink);color:var(--bg)}
+.diffnote{font-size:13.5px;color:var(--mut)}
+.lvl{display:inline-flex;align-items:center;gap:3px;margin-left:8px;padding:1px 8px;border-radius:10px;background:rgba(255,255,255,.22);font-size:12px}
+.mode{display:flex;align-items:center;gap:14px;padding:14px 16px;border-radius:18px;background:var(--card);text-align:left;width:100%;min-height:64px}
+.mode .sw{width:40px;height:40px;border-radius:12px;background:var(--c);flex:none;display:grid;place-items:center;color:#fff}
+.mode b{display:block;font-weight:600}
+.mode small{color:var(--mut);font-size:14px}
+.play{max-width:620px;margin:0 auto}
+.bar{height:6px;border-radius:3px;background:var(--card2);overflow:hidden;margin:14px 0 20px}
+.bar i{display:block;height:100%;background:var(--c);transition:width .3s}
+.qcard{border-radius:24px;padding:22px;background:var(--c);color:#fff;margin-bottom:16px}
+.qcard.storia{color:#2a1c00}
+.qcard small{font-weight:600;opacity:.9}
+.qcard h2{font-size:23px;margin-top:6px}
+.ans{display:grid;gap:10px}
+.ans button{min-height:54px;border-radius:16px;background:var(--card);padding:12px 16px;text-align:left;font-weight:500;border:2px solid transparent}
+.ans button.ok{border-color:var(--sci);background:color-mix(in srgb,var(--sci) 16%,var(--card))}
+.ans button.no{border-color:var(--cin);background:color-mix(in srgb,var(--cin) 14%,var(--card))}
+.expl{margin-top:14px;padding:14px 16px;border-radius:16px;background:var(--card);display:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:25px;background:var(--ink);color:var(--bg);font-weight:600;margin-top:16px}
+.score{font-family:Sora,Inter,sans-serif;font-weight:700;font-size:72px;line-height:1}
+
+.tile.lett{--c:var(--lett)}.tile.mus{--c:var(--mus);color:#2a1000}
+.tile.half{grid-column:span 3;min-height:130px}
+.tile.cur{--c:var(--cur);color:#1d2600}
+.tile.geop{--c:var(--geop)}
+/* geopolitica */
+.gpl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
+.gpc{display:grid;gap:8px;text-align:left;background:var(--card);border-radius:20px;padding:16px;width:100%;border-top:5px solid var(--sc)}
+.gpc .fl{display:flex;gap:6px}
+.gpc .fl img{width:30px;height:21px;border-radius:4px;object-fit:cover;box-shadow:0 0 0 1px var(--line)}
+.gpc h3{font:700 19px/1.25 Sora,Inter,sans-serif}
+.gpc p{font-size:14.5px;color:var(--mut)}
+.gst{justify-self:start;display:inline-flex;align-items:center;gap:6px;font-size:12.5px;font-weight:700;color:var(--sc)}
+.gst::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sc)}
+.gpupd{font-size:13px;color:var(--mut);margin:-8px 0 16px}
+.gpd .gphead{border-radius:24px;padding:20px;background:var(--card);border-top:6px solid var(--sc);margin:6px 0 18px;display:grid;gap:8px}
+.gpd .gphead .fl{display:flex;gap:8px}
+.gpd .gphead .fl img{width:40px;height:28px;border-radius:5px;object-fit:cover;box-shadow:0 0 0 1px var(--line)}
+.gpd h1{font-size:28px}
+.gpd .gphead p{font-size:16px}
+.gpd h2{font-size:20px;margin:22px 0 10px}
+.gpnow{display:grid;gap:10px}
+.gpnow p{font-size:16px;line-height:1.55}
+.gpkey{display:grid;gap:8px}
+.gpkey div{background:var(--card);border-radius:14px;padding:12px 14px;font-size:15px;line-height:1.45}
+.gpkey b{color:var(--sc)}
+.gptl .step{cursor:default}
+.gpacts{display:flex;flex-wrap:wrap;gap:8px;margin:18px 0}
+.gpnote{font-size:13px;color:var(--mut);margin-top:18px}
+/* curiosità */
+.cutools{display:flex;gap:8px;align-items:center;margin:-6px 0 12px}
+.cusearch{position:relative;flex:1;min-width:0}
+.cusearch input{width:100%;font:16px Inter,sans-serif;padding:11px 14px 11px 42px;border-radius:22px;border:1px solid var(--line);background:var(--card);color:var(--ink);min-height:44px}
+.cusearch svg{position:absolute;left:13px;top:11px;color:var(--mut)}
+.cubtn{flex:none;min-height:44px;padding:0 16px;border-radius:22px;background:var(--ink);color:var(--bg);font-weight:600;font-size:14px}
+.cugrp{margin-bottom:22px}
+.cugrp>p{color:var(--mut);font-size:14px;margin:-6px 0 10px}
+.cugrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:10px}
+.cu{display:block;width:100%;text-align:left;background:var(--card);border-radius:18px;padding:14px 16px;border-left:5px solid var(--cc);transition:background .2s}
+.cu h3{font:700 17px/1.3 Sora,Inter,sans-serif}
+.cu .tr{display:block;font-style:italic;color:var(--mut);font-size:14px;margin-top:2px}
+.cu .tap{display:block;font-size:12.5px;color:var(--cc-ink,var(--mut));margin-top:6px;font-weight:600}
+.cu .cub{display:none;margin-top:8px;gap:8px}
+.cu.open .cub{display:grid}
+.cu.open .tap{display:none}
+.cu .cub b{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
+.cu .cub p{font-size:15px;line-height:1.45}
+.cu.flash{animation:cuf 1.4s}
+@keyframes cuf{0%,40%{background:color-mix(in srgb,var(--cc) 30%,var(--card))}}
+.cucount{font-size:13.5px;color:var(--mut);margin:-4px 0 12px}
+.gmode{display:inline-flex;background:#ffffff16;border-radius:20px;padding:3px}
+.gmode button{white-space:nowrap;min-height:36px;padding:0 14px;border-radius:17px;font-size:14px;font-weight:600;color:#dfe6f3}
+.gmode button.on{background:#fff;color:#0a1020}
+.flagimg{width:58px;height:44px;border-radius:6px;object-fit:cover;box-shadow:0 0 0 1px #ffffff30;background:#ffffff14;flex:none}
+.res img{width:24px;height:18px;border-radius:3px;object-fit:cover}
+.yearbar{display:grid;gap:6px}
+.ybig{font-family:Sora,Inter,sans-serif;font-weight:700;font-size:22px;color:#ffd166}
+.hev{display:grid;gap:6px;margin:8px 0 14px}
+.hev button{text-align:left;background:#ffffff0d;border-radius:12px;padding:9px 12px;min-height:44px;font-size:14.5px}
+.hev b{color:#ffd166;font-weight:600;margin-right:6px}
+.credit{font-size:12.5px;color:#9aa6bd;margin-top:10px}
+.planet i.tex{background-repeat:repeat-x;background-size:auto 100%;animation:spin 18s linear infinite}
+.planet i.tex::before{content:"";position:absolute;inset:0;border-radius:50%;background:radial-gradient(circle at 30% 30%,#ffffff40,transparent 40%),radial-gradient(circle at 70% 70%,transparent 30%,#000a 75%)}
+@keyframes spin{to{background-position-x:-200%}}
+.work img{display:block;width:100%;height:180px;object-fit:cover;background:var(--card2)}
+.work figcaption{font-size:12.5px;color:var(--mut);padding:8px 14px 0}
+.shelf{display:flex;align-items:flex-end;gap:6px;overflow-x:auto;padding:20px 18px 0;margin:0 -18px;border-bottom:14px solid #8a5a34;scrollbar-width:none;min-height:270px;background:linear-gradient(transparent 92%,#0001)}
+.shelf::-webkit-scrollbar{display:none}
+.spine{flex:none;width:52px;border-radius:5px 5px 2px 2px;background:var(--bc);color:#fff;writing-mode:vertical-rl;transform:rotate(180deg);display:flex;align-items:center;justify-content:space-between;padding:12px 0;font-family:Sora,Inter,sans-serif;font-weight:600;font-size:14px;box-shadow:inset -6px 0 0 #0002,inset 6px 0 0 #ffffff1a;transition:transform .2s}
+.spine small{font-family:Inter;font-weight:500;font-size:12px;opacity:.85}
+.spine.on{transform:rotate(180deg) translateY(16px)}
+.bcard{margin:20px 0;border-radius:22px;padding:20px;background:var(--card);border-left:8px solid var(--bc);display:grid;gap:6px}
+.bcard .y{font-weight:600;color:var(--mut);font-size:14px}
+.tracks{display:grid;gap:12px}
+.track{display:grid;grid-template-columns:auto minmax(0,1fr);gap:16px;align-items:center;background:var(--card);border-radius:20px;padding:14px;text-align:left;width:100%}
+.vinyl{width:78px;height:78px;border-radius:50%;background:radial-gradient(circle,#fff 0 3px,var(--vc) 4px 19px,#111 20px 22px,#1b1b1b 23px 25px,#111 26px 28px,#1d1d1d 29px 31px,#111 32px);box-shadow:0 2px 0 #0003}
+.track.on .vinyl{animation:rot 3s linear infinite}
+@keyframes rot{to{transform:rotate(360deg)}}
+.track .y{font-size:13px;font-weight:600;color:var(--vc2)}
+.track .w{font-size:14px;color:var(--mut)}
+.track p{font-size:15px;display:none;margin-top:4px}
+.track.on p{display:block}
+.credits{margin-top:28px;font-size:12.5px;color:var(--mut);line-height:1.5}
+
+.phead{display:flex;gap:14px;align-items:center;margin:6px 0 10px}
+.phead .flagimg{width:64px;height:48px;box-shadow:0 0 0 1px var(--line)}
+.intro{font-size:17px;max-width:62ch;margin-bottom:22px}
+.steps{position:relative;margin:6px 0 30px}
+.step{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:0 16px;padding:0 0 22px;position:relative}
+.step::before{content:"";position:absolute;left:calc(5.6em + 7px);top:8px;bottom:-8px;width:2px;background:color-mix(in srgb,var(--storia) 45%,transparent)}
+.step:last-child::before{display:none}
+.step .y{font-family:Sora,Inter,sans-serif;font-weight:700;font-size:17px;color:var(--storia-ink);text-align:right;line-height:1.3;white-space:nowrap}
+.step .b{padding-left:22px;position:relative}
+.step .b::before{content:"";position:absolute;left:1px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--storia);box-shadow:0 0 0 3px var(--bg)}
+.step h3{margin-bottom:3px}
+.step p{font-size:15.5px}
+.step .lk{margin-top:8px}
+.rule{display:grid;gap:2px;margin:6px 0 30px}
+.rrow{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:center;padding:9px 6px;border-top:1px solid var(--line);text-align:left;width:100%;border-radius:8px}
+.rrow:hover{background:var(--card)}
+.rrow .y{font-weight:600;font-size:14px;color:var(--mut);white-space:nowrap}
+.rrow .pol{display:grid;gap:5px}
+.rrow .bar2{display:flex;height:8px;border-radius:4px;overflow:hidden;background:var(--card2)}
+.rrow .bar2 i{display:block;height:100%}
+.rrow .nm{font-size:14.5px;line-height:1.35}
+.rrow .nm span{white-space:nowrap}
+.rrow .nm small{color:var(--mut)}
+.evl{display:grid;gap:8px;margin-bottom:30px}
+.evl button{text-align:left;background:var(--card);border-radius:14px;padding:12px 14px;min-height:48px}
+.evl b{color:var(--storia-ink);margin-right:8px}
+.clus{position:absolute;min-width:24px;height:24px;margin:-12px 0 0 -12px;padding:0 6px;border-radius:12px;background:var(--bg);border:2px solid var(--lc);color:var(--lc);font:700 12px Inter,sans-serif;display:grid;place-items:center;z-index:2}
+.stem{position:absolute;width:1.5px;height:11px;margin-left:-.75px;background:color-mix(in srgb,var(--lc) 60%,transparent);z-index:1}
+.lab{cursor:pointer}
+.tbtns{display:flex;gap:8px;align-items:center}
+.ibtn{width:40px;height:40px;border-radius:50%;background:var(--card);display:grid;place-items:center;flex:none}
+.tsrow{display:none;gap:8px;align-items:center}
+#v-storia.ts .tsrow{display:flex}
+#v-storia.ts #tsbtn{display:none}
+#v-storia{position:relative}
+.tres{display:none;position:absolute;left:10px;right:10px;z-index:20;max-height:min(60%,460px);overflow-y:auto;background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.35);padding:4px 0}
+.tres.on{display:block}
+.tres button{display:grid;grid-template-columns:5.6em minmax(0,1fr);gap:0 10px;width:100%;text-align:left;padding:10px 14px;border-top:1px solid var(--line)}
+.tres button:first-child{border-top:0}
+.tres .y{font-weight:600;font-size:13.5px;color:var(--mut);text-align:right;line-height:1.35}
+.tres b{display:block;font-weight:600;line-height:1.3}
+.tres small{font-size:12.5px;font-weight:600;color:var(--lc)}
+.tres mark{background:color-mix(in srgb,var(--storia) 40%,transparent);color:inherit;border-radius:3px}
+.tres .none{padding:14px;color:var(--mut)}
+.meanw{grid-column:1/-1;display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;margin-top:4px;align-items:center}
+.meanw>span{flex:none;font-size:12px;font-weight:600;color:var(--mut)}
+.meanw button{flex:none;display:inline-flex;gap:5px;align-items:center;max-width:220px;min-height:30px;padding:0 10px;border-radius:15px;background:var(--card);font-size:12.5px;white-space:nowrap}
+.meanw button i{width:8px;height:8px;border-radius:50%;background:var(--lc);flex:none}
+.meanw button em{font-style:normal;color:var(--mut)}
+.meanw button span{overflow:hidden;text-overflow:ellipsis}
+.cmp{display:none;position:absolute;inset:0;z-index:30;background:var(--bg);overflow-y:auto}
+.cmp.on{display:block}
+.cmp h1{font-size:26px}
+.cmpsel{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.cmpsel .pc{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:0 6px 0 12px;border-radius:20px;background:var(--card);font-weight:600}
+.cmpsel .pc img,.cmpres img,.cmpi .fl img{width:22px;height:16px;border-radius:3px;object-fit:cover}
+.cmpsel .pc button{width:30px;height:30px;border-radius:50%;display:grid;place-items:center}
+.cmpsel .pc button .ico{width:16px;height:16px}
+.cmpsel .and{align-self:center;color:var(--mut);font-size:14px}
+.cmpres{display:none;position:absolute;left:0;right:0;top:calc(100% + 4px);z-index:5;background:var(--bg);border:1px solid var(--line);border-radius:16px;box-shadow:0 12px 30px rgba(0,0,0,.3);overflow:hidden}
+.cmpres.on{display:block}
+.cmpres button{display:flex;gap:10px;align-items:center;width:100%;padding:11px 14px;text-align:left;border-top:1px solid var(--line)}
+.cmpres button:first-child{border-top:0}
+.cmpres small{margin-left:auto;color:var(--mut);font-size:12.5px}
+.cmpsug{margin:18px 0 8px;font-weight:600}
+.cmpsugs{display:flex;flex-wrap:wrap;gap:8px}
+.cmpsum{display:flex;flex-wrap:wrap;gap:6px;margin:16px 0 6px}
+.cmpsum button{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 12px;border-radius:16px;background:var(--card);font-size:13.5px;font-weight:600}
+.cmpsum button i{width:9px;height:9px;border-radius:50%;background:var(--tc)}
+.cmpsum button.on{background:var(--ink);color:var(--bg)}
+.cmppairs{margin:8px 0 4px}
+.cmpi{position:relative;display:grid;grid-template-columns:4.6em minmax(0,1fr);gap:0 14px;padding:14px 0;border-top:1px solid var(--line)}
+.cmpi .y{font:700 15px/1.3 Sora,Inter,sans-serif;color:var(--storia-ink);text-align:right}
+.cmpi .tg{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.03em;text-transform:uppercase;color:#fff;background:var(--tc);border-radius:8px;padding:2px 8px;margin-bottom:4px}
+.cmpi h3{font-size:16.5px;line-height:1.3}
+.cmpi p{font-size:15px;margin-top:4px;line-height:1.45}
+.cmpi .fl{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;align-items:center;font-size:12.5px;color:var(--mut)}
+.cmpi .fl span{display:inline-flex;gap:5px;align-items:center}
+.cmpi .src{font-size:12.5px;color:var(--mut);margin-top:6px}
+.cmpi .go{margin-top:8px}
+.cmpnone{padding:20px 0;color:var(--mut)}
+.lanecmp{background:var(--storia)!important;color:#2a1c00!important;font-weight:600}
+.seg{display:inline-flex;background:var(--card);border-radius:20px;padding:3px;flex:none}
+.seg button{white-space:nowrap;min-height:34px;padding:0 13px;border-radius:17px;font-size:14px;font-weight:600;color:var(--mut)}
+.seg button.on{background:var(--ink);color:var(--bg)}
+.tlist{flex:1;overflow-y:auto;border-top:1px solid var(--line);padding:4px 16px 24px;display:none}
+.tlist h3{position:sticky;top:0;background:var(--bg);padding:14px 0 6px;font-size:15px;color:var(--storia-ink);z-index:1}
+.li{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:0 12px;padding:10px 0;border-top:1px solid var(--line);text-align:left;width:100%}
+.li .y{font-weight:600;font-size:14px;color:var(--mut);text-align:right;line-height:1.35}
+.li b{font-weight:600;display:block;line-height:1.3}
+.li .ar{font-size:12.5px;font-weight:600;color:var(--lc)}
+.li p{display:none;font-size:15px;margin-top:4px}
+.li.on p{display:block}
+#v-storia.list .tl,#v-storia.list .detail{display:none}
+#v-storia.list .tlist{display:block}
+.detail.open p{display:block;-webkit-line-clamp:unset}
+.detail .more{grid-column:1/-1;justify-self:start;font-size:14px;font-weight:600;color:var(--lc);min-height:32px}
+.detail #tomap{display:none}
+.detail.open #tomap{display:inline-flex}
+.detail h2{font-size:19px}
+.secnav{margin:-8px 0 18px}
+.ptab{position:relative;display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:2px;padding:8px 0;margin-top:6px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
+.ptab .sp{height:8px}
+.lens{position:absolute;z-index:6;width:86px;padding:8px 6px 7px;border-radius:14px;background:var(--ec);color:#14161b;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35);pointer-events:none;opacity:0;transition:opacity .15s}
+.lens.on{opacity:1}
+.lens small{display:block;font:600 11px Inter,sans-serif;opacity:.75}
+.lens b{display:block;font:700 30px/1.05 Sora,Inter,sans-serif}
+.lens span{display:block;font:600 11.5px Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.elnav{display:flex;gap:6px;margin-left:auto;align-self:start}
+.elnav button{flex:none;width:38px;height:38px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
+.pthelp{font-size:13px;color:var(--mut);margin-top:2px}
+.el{aspect-ratio:1/1.15;min-width:0;padding:0;border-radius:4px;background:var(--ec);color:#14161b;font:700 clamp(9.5px,2.75vw,15px) Inter,sans-serif;letter-spacing:-.02em;display:grid;place-items:center;position:relative;transition:opacity .2s}
+@media(max-width:640px){.el small{display:none}.el.f::after{top:auto;bottom:2px;right:2px;width:4px;height:4px;opacity:.7}}
+.el small{position:absolute;top:1px;left:3px;font-size:8.5px;font-weight:500;opacity:.75}
+.el.dim{opacity:.18}
+.el.f::after{content:"";position:absolute;top:3px;right:3px;width:5px;height:5px;border-radius:50%;background:#14161b}
+.el.on{outline:3px solid var(--ink);outline-offset:1px}
+.ptab .gap{grid-column:1/-1;height:6px}
+.elcard .big2{display:flex;gap:14px;align-items:center}
+.elcard .sym{font:700 34px Sora,Inter,sans-serif;width:64px;height:64px;border-radius:14px;display:grid;place-items:center;background:var(--ec);color:#14161b;flex:none;padding:0;margin:0}
+.earthbox{display:grid;grid-template-columns:minmax(0,1fr);gap:14px;margin-bottom:26px}
+@media(min-width:700px){.earthbox{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center}}
+#earthsvg{width:100%;height:auto;max-height:240px}
+#earthsvg path{cursor:pointer;stroke:var(--bg);stroke-width:2}
+#earthsvg text{font:600 11px Inter,sans-serif;fill:#14161b;pointer-events:none}
+#earthtxt{background:var(--card);border-radius:18px;padding:16px}
+.nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,220px),1fr));gap:12px;margin-bottom:26px}
+.nums div{background:var(--card);border-radius:18px;padding:14px 16px}
+.nums b{display:block;font:700 22px Sora,Inter,sans-serif;color:var(--sci-ink);line-height:1.15;margin:2px 0 6px}
+.nums span{font-size:14px;font-weight:600}
+.nums p{font-size:14.5px;color:var(--mut)}
+.sci{flex:0 0 min(80%,300px);scroll-snap-align:start;background:var(--card);border-radius:18px;padding:16px;display:grid;gap:4px;align-content:start}
+.sci .y{font-size:13px;color:var(--mut);font-weight:600}
+.sci p{font-size:14.5px}
+.wlist{display:grid;gap:0}
+.wrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;padding:11px 0;border-top:1px solid var(--line)}
+.wrow b{font-weight:600}
+.wrow .y{font-size:14px;color:var(--arte-ink);font-weight:600;white-space:nowrap;text-align:right}
+.wrow .m{font-size:14px;color:var(--mut);grid-column:1/-1}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr));gap:12px;margin-bottom:10px}
+.person{background:var(--card);border-radius:18px;padding:16px;display:grid;gap:4px;align-content:start}
+.person .y{font-size:13px;color:var(--mut);font-weight:600}
+.person .k{font-size:13.5px;font-weight:600;color:var(--cin-ink)}
+.person p{font-size:14.5px}
+.disc.cin .y{color:var(--cin-ink)}
+.disc.lett .y{color:var(--lett)}
+.must{display:grid;gap:6px}
+.must label{display:flex;gap:12px;align-items:center;background:var(--card);border-radius:14px;padding:10px 14px;min-height:52px;cursor:pointer}
+.must input{width:22px;height:22px;accent-color:var(--cin);flex:none}
+.must span{display:grid}
+.must small{color:var(--mut);font-size:13px}
+.must label.seen b{text-decoration:line-through;text-decoration-color:var(--cin)}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></symbol>
+  <symbol id="i-time" viewBox="0 0 24 24"><path d="M3 12h18M6 8v8M11 6v12M16 9v6M20 10v4"/></symbol>
+  <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></symbol>
+  <symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.5v.01"/></symbol>
+  <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
+  <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+  <symbol id="i-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(-60 12 12)"/></symbol>
+  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/></symbol>
+  <symbol id="i-brush" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2.2-.5-1.4.4-2.8 1.9-2.8H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></symbol>
+</svg>
+
+<div id="app">
+<main>
+
+<section class="view" id="v-home" aria-label="Esplora">
+  <div class="wrap">
+    <div class="top">
+      <div class="brand"><svg class="ico" style="color:var(--geo)"><use href="#i-globe"/></svg>Orbis</div>
+      <span class="mut small" id="streak"></span>
+    </div>
+    <h1>Cosa esploriamo oggi?</h1>
+    <p class="mut" style="margin-top:6px">Un atlante tascabile di cultura generale. Tocca una materia e perditi dentro.</p>
+    <div class="mosaic">
+      <button class="tile big storia" data-go="storia">
+        <svg class="art" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <g opacity=".9"><rect x="0" y="40" width="300" height="2" fill="#2a1c0040"/>
+          <rect x="0" y="80" width="300" height="2" fill="#2a1c0040"/><rect x="0" y="120" width="300" height="2" fill="#2a1c0040"/>
+          <circle cx="40" cy="41" r="6" fill="#2a1c00"/><circle cx="110" cy="41" r="6" fill="#fff"/><circle cx="210" cy="41" r="9" fill="#2a1c00"/><circle cx="262" cy="41" r="6" fill="#fff"/>
+          <circle cx="75" cy="81" r="6" fill="#fff"/><circle cx="160" cy="81" r="9" fill="#2a1c00"/><circle cx="240" cy="81" r="6" fill="#fff"/>
+          <circle cx="25" cy="121" r="6" fill="#2a1c00"/><circle cx="135" cy="121" r="6" fill="#fff"/><circle cx="280" cy="121" r="9" fill="#2a1c00"/></g>
+        </svg>
+        <h2>Storia</h2><p id="n-storia">Linea del tempo</p>
+      </button>
+      <button class="tile big geo" data-go="mondo">
+        <svg class="art" viewBox="0 0 300 200" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          <circle cx="230" cy="70" r="92" fill="#ffffff22"/><circle cx="230" cy="70" r="92" fill="none" stroke="#ffffff66" stroke-width="2"/>
+          <ellipse cx="230" cy="70" rx="40" ry="92" fill="none" stroke="#ffffff55" stroke-width="2"/><ellipse cx="230" cy="70" rx="75" ry="92" fill="none" stroke="#ffffff33" stroke-width="2"/>
+          <path d="M138 70h184M150 25h160M150 115h160" stroke="#ffffff44" stroke-width="2"/>
+          <path d="M200 40c14-8 30-4 36 6s-6 20 4 28 4 22-10 22-18-10-26-18-18-28-4-38z" fill="#ffffffcc"/>
+        </svg>
+        <h2>Geografia</h2><p>Il mondo in 3D</p>
+      </button>
+      <button class="tile sci" data-go="scienza">
+        <svg class="art" viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="150" cy="45" r="28" fill="#ffffffcc"/><ellipse cx="150" cy="45" rx="56" ry="12" fill="none" stroke="#fff" stroke-width="3" transform="rotate(-15 150 45)"/><circle cx="60" cy="30" r="6" fill="#ffffff88"/><circle cx="95" cy="70" r="4" fill="#ffffff88"/></svg>
+        <h2>Scienza</h2><p>Pianeti e scoperte</p>
+      </button>
+      <button class="tile cin" data-go="cinema">
+        <svg class="art" viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g fill="#ffffff55"><rect x="110" y="0" width="70" height="90" rx="6"/></g><g fill="#ef427c"><rect x="116" y="8" width="8" height="10" rx="2"/><rect x="116" y="28" width="8" height="10" rx="2"/><rect x="116" y="48" width="8" height="10" rx="2"/><rect x="116" y="68" width="8" height="10" rx="2"/><rect x="166" y="8" width="8" height="10" rx="2"/><rect x="166" y="28" width="8" height="10" rx="2"/><rect x="166" y="48" width="8" height="10" rx="2"/><rect x="166" y="68" width="8" height="10" rx="2"/></g></svg>
+        <h2>Cinema</h2><p>Un secolo di film</p>
+      </button>
+      <button class="tile arte" data-go="arte">
+        <svg class="art" viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="150" cy="40" r="30" fill="#ffd23f"/><rect x="104" y="44" width="44" height="44" fill="#ef427c" transform="rotate(12 126 66)"/><path d="M150 80l40-30v50z" fill="#ffffffaa"/></svg>
+        <h2>Arte</h2><p>I grandi stili</p>
+      </button>
+      <button class="tile half lett" data-go="letteratura">
+        <svg class="art" viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(205 24)"><rect x="0" y="10" width="18" height="90" rx="2" fill="#ffffffaa"/><rect x="22" y="0" width="22" height="100" rx="2" fill="#ffffff66"/><rect x="48" y="18" width="16" height="82" rx="2" fill="#ffd166"/><rect x="70" y="6" width="20" height="94" rx="2" fill="#ffffff99" transform="rotate(8 80 100)"/></g></svg>
+        <h2>Letteratura</h2><p>I libri che tutti citano</p>
+      </button>
+      <button class="tile half mus" data-go="musica">
+        <svg class="art" viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="245" cy="55" r="48" fill="#2a1000"/><circle cx="245" cy="55" r="36" fill="none" stroke="#ffffff22" stroke-width="2"/><circle cx="245" cy="55" r="26" fill="none" stroke="#ffffff22" stroke-width="2"/><circle cx="245" cy="55" r="12" fill="#fff"/><circle cx="245" cy="55" r="2.5" fill="#2a1000"/></svg>
+        <h2>Musica</h2><p>Dal gregoriano all'hip hop</p>
+      </button>
+      <button class="tile half cur" data-go="curiosita">
+        <svg class="art" viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(200 18)"><path d="M10 0h70a12 12 0 0 1 12 12v40a12 12 0 0 1-12 12H42l-18 16v-16H10A12 12 0 0 1-2 52V12A12 12 0 0 1 10 0z" fill="#1d260022"/><path d="M30 46h44M30 30h56M30 14h36" stroke="#1d2600" stroke-width="5" stroke-linecap="round" transform="translate(-14 0)" opacity=".55"/><circle cx="78" cy="84" r="16" fill="#ffffffaa"/><text x="78" y="91" text-anchor="middle" font-family="Sora,Inter,sans-serif" font-weight="700" font-size="20" fill="#1d2600">?</text></g></svg>
+        <h2>Curiosità</h2><p id="n-cur">Modi di dire e parole</p>
+      </button>
+      <button class="tile half geop" data-go="geopolitica">
+        <svg class="art" viewBox="0 0 300 130" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><g transform="translate(196 14)"><circle cx="52" cy="52" r="46" fill="#ffffff1f" stroke="#ffffff66" stroke-width="2"/><path d="M52 6v92M6 52h92" stroke="#ffffff44" stroke-width="2"/><circle cx="34" cy="38" r="9" fill="#fff"/><circle cx="72" cy="66" r="9" fill="#ffd23f"/><path d="M41 44l24 16" stroke="#fff" stroke-width="3" stroke-dasharray="5 5"/></g></svg>
+        <h2>Geopolitica</h2><p>Le crisi di oggi e le loro radici</p>
+      </button>
+    </div>
+    <div class="sec"><h2>Lo sapevi?</h2><span class="mut small">Scorri</span></div>
+    <div class="cards" id="facts"></div>
+    <button class="qbanner" data-go="quiz">
+      <svg class="wheel" viewBox="-50 -50 100 100" id="miniwheel" aria-hidden="true"></svg>
+      <span><b style="display:block;font-weight:600">Mettiti alla prova</b><span class="mut small">Quando vuoi, i quiz sono nella loro sezione. Completa la ruota delle materie.</span></span>
+    </button>
+    <p class="credits">Immagini: Terra satellitare NASA Blue Marble; texture dei pianeti di James Hastings-Trew (Planet Pixel Emporium); dipinti di pubblico dominio; bandiere flag-icons (MIT); confini storici da historical-basemaps di André Ourednik (GPL-3.0), approssimativi. Testi di Orbis: prima stesura da rileggere.</p>
+  </div>
+</section>
+
+<section class="view" id="v-storia" aria-label="Storia">
+  <div class="th">
+    <div class="top"><div><h1 style="font-size:26px">Linea del tempo</h1><span class="mut small" id="tlcount"></span></div><div class="tbtns"><button class="ibtn" id="tsbtn" aria-label="Cerca un evento"><svg class="ico"><use href="#i-search"/></svg></button><div class="seg"><button class="on" data-tm="line">Linea</button><button data-tm="list">Elenco</button></div></div></div>
+    <div class="tsrow" id="tsrow"><div class="cusearch"><svg class="ico"><use href="#i-search"/></svg><input id="tsq" type="search" placeholder="Cerca un evento: Napoleone, peste, Cina…" autocomplete="off" aria-label="Cerca un evento"></div><button class="ibtn" id="tsx" aria-label="Chiudi la ricerca"><svg class="ico"><use href="#i-x"/></svg></button></div>
+    <div class="row" id="eras"></div>
+    <div class="row" id="lanes"></div>
+  </div>
+  <div class="tl" id="tl">
+    <div id="tlin"></div>
+    <div class="zoom"><button id="zin" aria-label="Avvicina">+</button><button id="zout" aria-label="Allontana">&minus;</button></div>
+    <div class="hint" id="hint">Trascina per muoverti, pizzica per zoomare</div>
+  </div>
+  <div class="detail" id="detail"></div>
+  <div class="tlist" id="tlist"></div>
+  <div class="tres" id="tres"></div>
+  <div class="cmp" id="cmp" aria-label="Confronta paesi">
+    <div class="wrap">
+      <button class="back" id="cmpx"><svg class="ico"><use href="#i-left"/></svg>Linea del tempo</button>
+      <h1>Confronta paesi</h1>
+      <p class="mut" style="margin:4px 0 14px">Scegli due o tre paesi: ecco quando e come le loro storie si sono incrociate, tra guerre, alleanze, trattati, scambi e migrazioni.</p>
+      <div class="cmpsel" id="cmpsel"></div>
+      <div class="cusearch" id="cmpsbox"><svg class="ico"><use href="#i-search"/></svg><input id="cmpq" type="search" placeholder="Aggiungi un paese" autocomplete="off" aria-label="Aggiungi un paese"><div class="cmpres" id="cmpres"></div></div>
+      <div id="cmpout"></div>
+    </div>
+  </div>
+</section>
+
+<section class="view" id="v-mondo" aria-label="Geografia">
+  <div class="gload" id="gload">Sto preparando il globo&hellip;</div>
+  <div id="globe"></div>
+  <div class="gtop">
+    <div class="top" style="margin:0"><h1 id="gtitle">Il mondo</h1><div class="gmode" role="tablist"><button class="on" data-gm="now">Oggi</button><button data-gm="hist">Nel tempo</button></div></div>
+    <div class="search"><svg class="ico"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Cerca un paese" autocomplete="off" aria-label="Cerca un paese"><div class="res" id="res"></div></div>
+    <div class="row" id="regs"></div>
+    <div class="row" id="years" style="display:none"></div>
+  </div>
+  <div class="ccard" id="ccard" aria-live="polite"></div>
+</section>
+
+<section class="view" id="v-scienza" aria-label="Scienza">
+  <div class="wrap">
+    <button class="back" data-go="home"><svg class="ico"><use href="#i-left"/></svg>Esplora</button>
+    <div class="hero" style="--c:var(--sci)"><h1>Scienza</h1><p>Dal sistema solare agli atomi, dal corpo umano al centro della Terra, con le persone e le scoperte che hanno cambiato tutto.</p></div>
+    <div class="row secnav"><button class="chip" data-to="solar">Sistema solare</button><button class="chip" data-to="s-tav">Tavola periodica</button><button class="chip" data-to="s-terra">La Terra</button><button class="chip" data-to="s-corpo">Corpo umano</button><button class="chip" data-to="s-sci">Scienziati</button><button class="chip" data-to="s-disc">Scoperte</button></div>
+    <div class="sec"><h2>Il sistema solare</h2><span class="mut small">Dimensioni in scala</span></div>
+    <div class="solar" id="solar"></div>
+    <div class="pcard" id="pcard"></div>
+    <div class="sec" id="s-tav"><h2>La tavola periodica</h2><span class="mut small">118 elementi</span></div>
+    <div class="row" id="elleg"></div>
+    <p class="pthelp">Tocca un elemento, o fai scorrere il dito lungo una riga per esplorarla.</p>
+    <div class="ptab" id="ptab"></div>
+    <div class="pcard elcard" id="elcard"></div>
+    <div class="sec" id="s-terra"><h2>Dentro la Terra</h2></div>
+    <div class="earthbox"><svg viewBox="0 0 320 170" id="earthsvg" role="img" aria-label="Strati della Terra"></svg><div id="earthtxt"></div></div>
+    <div class="sec" id="s-corpo"><h2>Il corpo umano in numeri</h2></div>
+    <div class="nums" id="body"></div>
+    <div class="sec" id="s-sci"><h2>Grandi scienziati</h2><span class="mut small">Scorri</span></div>
+    <div class="cards" id="scis"></div>
+    <div class="sec" id="s-disc" style="margin-top:24px"><h2>Le grandi scoperte</h2></div>
+    <div class="disc" id="disc"></div>
+  </div>
+</section>
+
+<section class="view" id="v-cinema" aria-label="Cinema">
+  <div class="wrap">
+    <button class="back" data-go="home"><svg class="ico"><use href="#i-left"/></svg>Esplora</button>
+    <div class="hero" style="--c:var(--cin)"><h1>Cinema</h1><p>Un secolo di film da scorrere come una pellicola, i registi che hanno fatto la storia, il cinema italiano e i film da vedere almeno una volta.</p></div>
+    <div class="row secnav"><button class="chip" data-to="reel">Decenni</button><button class="chip" data-to="c-dir">Registi</button><button class="chip" data-to="c-it">Cinema italiano</button><button class="chip" data-to="c-must">Film da vedere</button></div>
+    <div class="pn"><button id="cprev" aria-label="Precedente"><svg class="ico"><use href="#i-left"/></svg></button><button id="cnext" aria-label="Successivo"><svg class="ico"><use href="#i-right"/></svg></button></div>
+    <div class="reel" id="reel"></div>
+    <div class="sec" id="c-dir" style="margin-top:24px"><h2>I registi da conoscere</h2></div>
+    <div class="people" id="dirs"></div>
+    <div class="sec" id="c-it" style="margin-top:28px"><h2>Il cinema italiano</h2></div>
+    <div class="disc cin" id="itcin"></div>
+    <div class="sec" id="c-must" style="margin-top:28px"><h2>Film da vedere</h2><span class="mut small" id="mustc"></span></div>
+    <p class="mut small" style="margin:-4px 0 10px">Spunta quelli che hai visto: l'elenco resta salvato su questo dispositivo.</p>
+    <div class="must" id="must"></div>
+  </div>
+</section>
+
+<section class="view" id="v-arte" aria-label="Arte">
+  <div class="wrap">
+    <button class="back" data-go="home"><svg class="ico"><use href="#i-left"/></svg>Esplora</button>
+    <div class="hero" style="--c:var(--arte)"><h1>Arte</h1><p>I grandi movimenti, dalle grotte all'arte di oggi, i capolavori da riconoscere e i maestri italiani.</p></div>
+    <div class="row secnav"><button class="chip" data-to="gallery">Movimenti</button><button class="chip" data-to="a-works">Capolavori</button><button class="chip" data-to="a-art">Artisti italiani</button></div>
+    <div class="gallery" id="gallery"></div>
+    <div class="sec" id="a-works" style="margin-top:28px"><h2>20 capolavori da conoscere</h2></div>
+    <div class="wlist" id="works"></div>
+    <div class="sec" id="a-art" style="margin-top:28px"><h2>Grandi artisti italiani</h2></div>
+    <div class="people" id="artists"></div>
+  </div>
+</section>
+
+<section class="view" id="v-letteratura" aria-label="Letteratura">
+  <div class="wrap">
+    <button class="back" data-go="home"><svg class="ico"><use href="#i-left"/></svg>Esplora</button>
+    <div class="hero" style="--c:var(--lett)"><h1>Letteratura</h1><p>Uno scaffale con 42 libri che tutti citano, da Omero a Elena Ferrante. Tocca un dorso per aprirlo.</p></div>
+    <div class="row" id="bfil"><button class="chip on" data-bf="all">Tutti</button><button class="chip" data-bf="it">Italiani</button><button class="chip" data-bf="world">Dal mondo</button></div>
+    <div class="shelf" id="shelf"></div>
+    <div class="bcard" id="bcard"></div>
+    <div class="sec" style="margin-top:8px"><h2>Le correnti letterarie</h2></div>
+    <div class="disc lett" id="lmov"></div>
+    <div class="sec" style="margin-top:28px"><h2>I Nobel italiani per la letteratura</h2></div>
+    <div class="people" id="nobel"></div>
+  </div>
+</section>
+
+<section class="view" id="v-musica" aria-label="Musica">
+  <div class="wrap">
+    <button class="back" data-go="home"><svg class="ico"><use href="#i-left"/></svg>Esplora</button>
+    <div class="hero" style="--c:var(--mus);color:#2a1000"><h1>Musica</h1><p>Mille anni di musica in nove dischi. Tocca un disco per farlo girare.</p></div>
+    <div class="tracks" id="tracks"></div>
+  </div>
+</section>
+
+<section class="view" id="v-curiosita" aria-label="Curiosità">
+  <div class="wrap">
+    <button class="back" data-go="home"><svg class="ico"><use href="#i-left"/></svg>Esplora</button>
+    <div class="hero" style="--c:var(--cur);color:#1d2600"><h1>Curiosità</h1><p>La cultura generale che non sta in nessuna materia: modi di dire, proverbi, latino di tutti i giorni e la storia nascosta delle parole. Tocca una scheda per scoprire che cosa significa e da dove viene.</p></div>
+    <div class="cutools"><div class="cusearch"><svg class="ico"><use href="#i-search"/></svg><input id="cuq" type="search" placeholder="Cerca una parola o un'espressione" autocomplete="off" aria-label="Cerca nelle curiosità"></div><button class="cubtn" id="curnd">Una a caso</button></div>
+    <div class="row secnav" id="cunav"></div>
+    <p class="cucount" id="cucount"></p>
+    <div id="culist"></div>
+  </div>
+</section>
+
+<section class="view" id="v-geopolitica" aria-label="Geopolitica">
+  <div class="wrap" id="gpbox"></div>
+</section>
+
+<section class="view" id="v-paese" aria-label="Storia del paese">
+  <div class="wrap" id="paesebox"></div>
+</section>
+
+<section class="view" id="v-quiz" aria-label="Quiz">
+  <div class="wrap" id="quizbox"></div>
+</section>
+
+</main>
+<nav class="tabs" id="tabs">
+  <button data-go="home" style="--c:var(--geo)"><svg class="ico"><use href="#i-home"/></svg>Esplora</button>
+  <button data-go="storia" style="--c:var(--storia)"><svg class="ico"><use href="#i-time"/></svg>Storia</button>
+  <button data-go="mondo" style="--c:var(--geo)"><svg class="ico"><use href="#i-globe"/></svg>Mondo</button>
+  <button data-go="quiz" style="--c:var(--cin)"><svg class="ico"><use href="#i-quiz"/></svg>Quiz</button>
+</nav>
+</div>
+
+<script src="data.js"></script>
+<script src="data2.js"></script>
+<script src="data3.js"></script>
+<script src="data4.js"></script>
+<script src="data5.js"></script>
+<script src="data6.js"></script>
+<script src="data7.js"></script>
+<script src="data8.js"></script>
+<script src="data9.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/globe.gl@2.34.4/dist/globe.gl.min.js"></script>
+<script>
+{
+const D = window.ORBIS;
+const $ = s => document.querySelector(s);
+const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const store = { get(k, d) { try { const v = localStorage.getItem("orbis-" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem("orbis-" + k, JSON.stringify(v)); } catch (e) {} } };
+const CATS = [
+  { id: "storia", n: "Storia", c: "var(--storia)" },
+  { id: "geografia", n: "Geografia", c: "var(--geo)" },
+  { id: "scienza", n: "Scienza", c: "var(--sci)" },
+  { id: "cinema", n: "Cinema e musica", c: "var(--cin)" },
+  { id: "arte", n: "Arte e lettere", c: "var(--arte)" }
+];
+const ICON = { storia: "i-time", geografia: "i-globe", scienza: "i-atom", cinema: "i-film", arte: "i-brush" };
+const LC = { eu: "#3b6cf6", me: "#d08a00", af: "#d9542b", as: "#e0457b", am: "#14a06a", wo: "#7d4dff" };
+const fmtY = y => y < 0 ? (-y).toLocaleString("it-IT") + " a.C." : String(y);
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+let world = null;
+const blobs = {};
+const blobURL = src => blobs[src] || (blobs[src] = fetch(src).then(r => { if (!r.ok) throw new Error(r.status); return r.blob(); }).then(b => URL.createObjectURL(b)));
+function hydrate(root) {
+  root.querySelectorAll("img[data-src]").forEach(im => { const s = im.dataset.src; im.removeAttribute("data-src"); blobURL(s).then(u => im.src = u).catch(() => im.remove()); });
+  root.querySelectorAll("[data-bg]").forEach(el => { const s = el.dataset.bg; el.removeAttribute("data-bg"); blobURL(s).then(u => { el.style.backgroundImage = `url("${u}")`; el.classList.add("tex"); }).catch(() => {}); });
+}
+const HY = [-3000, -1500, -500, -323, -200, -1, 100, 400, 600, 800, 1000, 1200, 1279, 1400, 1492, 1530, 1650, 1715, 1783, 1815, 1880, 1914, 1920, 1938, 1945, 1960, 1994];
+const nearY = y => HY.reduce((b, h) => Math.abs(h - y) < Math.abs(b - y) ? h : b, HY[0]);
+let pendingHist = null;
+const loadWorld = () => world || (world = fetch("world.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }));
+
+/* ---------- routing ---------- */
+const VIEWS = ["home", "storia", "mondo", "scienza", "cinema", "arte", "letteratura", "musica", "curiosita", "geopolitica", "paese", "quiz"];
+const shown = {};
+function route() {
+  let v = location.hash.slice(1);
+  if (!VIEWS.includes(v)) v = "home";
+  document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
+  const tab = v === "paese" ? "mondo" : ["storia", "mondo", "quiz"].includes(v) ? v : "home";
+  document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.go === tab));
+  if (v === "storia") { tlResize(); if (!shown.storia) { shown.storia = 1; setTimeout(() => $("#hint").style.opacity = 0, 3500); } }
+  if (v === "mondo") initGlobe();
+  if (v === "quiz") quizHome();
+  if (v === "home") drawWheel($("#miniwheel"), false);
+  if (v === "geopolitica") renderGeo();
+  if (v === "paese") { if (!pa2) { go("mondo"); return; } renderPaese(); }
+  shown[v] = 1;
+}
+function go(v) { if (location.hash.slice(1) === v || (v === "home" && !location.hash)) route(); else location.hash = v === "home" ? "" : v; }
+document.addEventListener("click", e => { const b = e.target.closest("[data-go]"); if (b) { e.preventDefault(); go(b.dataset.go); } });
+addEventListener("hashchange", route);
+
+/* ---------- home ---------- */
+$("#n-storia").textContent = D.events.length + " eventi, " + D.lanes.length + " aree del mondo";
+const catOf = id => CATS.find(c => c.id === id);
+$("#facts").innerHTML = shuffle(D.facts).map(f => `<div class="fact" style="--c:${catOf(f.c).c}"><b>${esc(catOf(f.c).n)}</b>${esc(f.t)}</div>`).join("");
+
+/* ---------- timeline ---------- */
+const tl = $("#tl"), tlin = $("#tlin");
+const EV = D.events.map((e, i) => ({ ...e, i })).sort((a, b) => a.y - b.y);
+const U = y => -Math.log(2060 - y);
+const UMIN = U(-340000), UMAX = U(2032);
+let W = 300, H = 300, L = 300, vert = false, u0 = U(-3500), k = 60, sel = EV.find(e => e.y === 1492), active = new Set(D.lanes.map(l => l.id));
+const TOP = 50;
+function clampView() {
+  const kMin = L / (UMAX - UMIN), kMax = L / (U(2030) - U(2010));
+  k = Math.max(kMin, Math.min(kMax, k));
+  u0 = Math.max(UMIN, Math.min(UMAX - L / k, u0));
+}
+function fit(a, b) { const m = 0.06; const ua = U(a), ub = U(b), span = ub - ua; return { u: ua - span * m, k: L / (span * (1 + 2 * m)) }; }
+let raf = 0;
+const req = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); };
+const X = y => (U(y) - u0) * k;
+const ticksAll = (() => {
+  const t = [];
+  const add = (y, p) => t.push({ y, p });
+  [-300000, -100000, -50000, -20000, -10000, -5000].forEach(y => add(y, 0));
+  for (let y = -4000; y <= 2000; y += 1000) add(y === 0 ? 1 : y, 0);
+  for (let y = -3500; y <= 1500; y += 500) if (y % 1000) add(y, 1);
+  for (let y = -3000; y <= 2000; y += 100) if (y % 500) add(y, 2);
+  for (let y = 1450; y <= 2000; y += 50) if (y % 100) add(y, 3);
+  for (let y = 1800; y <= 2020; y += 10) if (y % 50) add(y, 4);
+  for (let y = 1900; y <= 2025; y += 5) if (y % 10) add(y, 5);
+  return t.sort((a, b) => a.p - b.p);
+})();
+const mctx = document.createElement("canvas").getContext("2d");
+const tw = (t, px) => { mctx.font = `500 ${px}px Inter, system-ui, sans-serif`; return mctx.measureText(t).width; };
+function draw() {
+  clampView();
+  if (vert) return drawV();
+  const lanes = D.lanes.filter(l => active.has(l.id));
+  const n = Math.max(1, lanes.length), lh = Math.max(64, (H - TOP) / n);
+  let h = "";
+  for (const e of D.eras) {
+    const a = Math.max(0, X(e.a)), b = Math.min(W, X(e.b));
+    if (b > a) h += `<div class="era" style="left:${a}px;width:${b - a}px">${b - a > 70 ? esc(e.n) : ""}</div>`;
+  }
+  const acc = [];
+  for (const t of ticksAll) { const x = X(t.y); if (x < 0 || x > W - 30) continue; if (acc.every(o => Math.abs(o - x) > 66)) { acc.push(x); h += `<div class="tick" style="left:${x}px">${fmtY(t.y)}</div>`; } }
+  const two = lh >= 92, LBH = 32;
+  lanes.forEach((l, li) => {
+    const top = TOP + li * lh, cy = two ? top + lh / 2 : top + lh - 17, c = LC[l.id];
+    h += `<div class="lane" style="top:${top}px;height:${lh}px;--lc:${c};--cy:${cy - top}px"><span>${esc(l.n)}</span></div>`;
+    const vis = EV.filter(e => e.l === l.id && lodOK(e)).map(e => ({ e, x: X(e.y) })).filter(o => o.x > -220 && o.x < W + 20);
+    const groups = [];
+    for (const o of vis) { const g = groups[groups.length - 1]; if (g && o.x - g[g.length - 1].x < 16 && o.x - g[0].x < 34) g.push(o); else groups.push([o]); }
+    const items = [];
+    for (const g of groups) {
+      const hasSel = g.find(o => o.e === sel), rest = g.filter(o => o.e !== sel);
+      if (hasSel) items.push({ sel: true, list: [hasSel], x: hasSel.x });
+      if (rest.length === 1) items.push({ list: rest, x: rest[0].x });
+      else if (rest.length > 1) items.push({ list: rest, x: rest.reduce((s, o) => s + o.x, 0) / rest.length, cl: true });
+    }
+    const pr = it => Math.min(...it.list.map(o => o.e.p || 2));
+    items.sort((p, q) => (q.sel ? 1 : 0) - (p.sel ? 1 : 0) || pr(p) - pr(q) || p.x - q.x);
+    const placed = [{ s: 0, x: -10, w: 22 + tw(l.n, 12) }];
+    if (two) placed.push({ s: 1, x: -1e9, w: 0 });
+    for (const it of items) {
+      const x = it.x, e = it.list[0].e;
+      if (it.cl) h += `<button class="clus" data-cx="${x}" style="left:${x}px;top:${cy}px;--lc:${c}" aria-label="${it.list.length} eventi, avvicina">${it.list.length}</button>`;
+      else h += `<div class="dot${it.sel ? " sel" : ""}" data-i="${e.i}" style="left:${x}px;top:${cy}px;--lc:${c}"></div>`;
+      const title = it.cl ? `${e.t} +${it.list.length - 1}` : e.t;
+      const w = Math.min(200, 18 + Math.max(tw(title, 12.5), tw(e.w || fmtY(e.y), 11)));
+      const lx = Math.max(2, x - 8);
+      let slot = -1;
+      for (let sl = 0; sl < (two ? 2 : 1); sl++) if (placed.every(pp => pp.s !== sl || lx + w + 6 < pp.x || lx > pp.x + pp.w + 6)) { slot = sl; break; }
+      if (it.sel && slot < 0) slot = 0;
+      if (slot < 0 || x < -4 || x > W - 30) continue;
+      placed.push({ s: slot, x: lx, w });
+      const y = slot === 0 ? cy - 11 - LBH : cy + 11;
+      h += `<div class="stem" style="left:${x}px;top:${slot === 0 ? cy - 11 : cy}px;--lc:${c}"></div>`;
+      h += `<div class="lab${it.sel ? " sel" : ""}" ${it.cl ? `data-cx="${x}"` : `data-i="${e.i}"`} style="left:${lx}px;top:${y}px;max-width:${w}px;--lc:${c}"><small>${esc(e.w || fmtY(e.y))}</small>${esc(title)}</div>`;
+    }
+  });
+  tlin.innerHTML = h;
+  $("#tlcount").textContent = EV.filter(e => active.has(e.l)).length + " eventi";
+}
+
+const LOD = { 1: 0, 2: 0.45, 3: 1.6 };
+const lodOK = e => e === sel || k / (2060 - e.y) >= LOD[e.p || 2];
+function drawV() {
+  const lanes = D.lanes.filter(l => active.has(l.id));
+  const ERW = 22, R0 = ERW + 52, CW = lanes.length > 4 ? 12 : 16, R1 = R0 + lanes.length * CW, LX = R1 + 12, LW = W - LX - 8;
+  const colX = id => R0 + lanes.findIndex(l => l.id === id) * CW + CW / 2;
+  let h = "";
+  D.eras.forEach((e, i) => {
+    const a = Math.max(0, X(e.a)), b = Math.min(H, X(e.b));
+    if (b > a) h += `<div class="erav" data-era="${i}" style="top:${a}px;height:${b - a}px">${b - a > tw(e.n, 11.5) + 16 ? esc(e.n) : ""}</div>`;
+  });
+  const acc = [];
+  for (const t of ticksAll) { const y = X(t.y); if (y < 8 || y > H - 8) continue; if (acc.every(o => Math.abs(o - y) > 42)) { acc.push(y); h += `<div class="tickv" style="top:${y}px"><b>${fmtY(t.y)}</b></div>`; } }
+  lanes.forEach(l => h += `<div class="colv" style="left:${colX(l.id)}px;--lc:${LC[l.id]}"></div>`);
+  const all = EV.filter(e => active.has(e.l)).map(e => ({ e, y: X(e.y) })).filter(o => o.y > -30 && o.y < H + 30);
+  const vis = all.filter(o => lodOK(o.e)), lodHid = all.filter(o => !lodOK(o.e));
+  const LBH = 38, G = 5, MAXD = 34;
+  const placed = [];
+  const free = t => t >= 2 && t + LBH <= H - 2 && placed.every(b => t + LBH + G <= b.t || t >= b.t + LBH + G);
+  const slot = want => {
+    if (free(want)) return want;
+    let best = null;
+    const c = Math.max(2, Math.min(H - LBH - 2, want));
+    const cand = [c];
+    for (const b of placed) cand.push(b.t + LBH + G, b.t - LBH - G);
+    for (const t of cand) if (Math.abs(t - want) <= MAXD && free(t) && (best == null || Math.abs(t - want) < Math.abs(best - want))) best = t;
+    return best;
+  };
+  const order = vis.filter(o => o.y > -4 && o.y < H + 4).sort((a, b) => (b.e === sel) - (a.e === sel) || a.e.p - b.e.p || a.y - b.y);
+  const unl = [];
+  for (const o of order) {
+    const want = o.y - LBH / 2;
+    const t = o.e === sel ? Math.max(2, Math.min(H - LBH - 2, want)) : slot(want);
+    if (t == null) unl.push(o); else placed.push({ o, t, hid: [] });
+  }
+  for (const o of unl.concat(lodHid, vis.filter(o => !(o.y > -4 && o.y < H + 4)))) {
+    if (o.y < -4 || o.y > H + 4) continue;
+    let nb = null; for (const b of placed) if (!nb || Math.abs(b.o.y - o.y) < Math.abs(nb.o.y - o.y)) nb = b;
+    if (nb && Math.abs(nb.o.y - o.y) < 90) nb.hid.push(o);
+  }
+  let svg = "";
+  for (const o of vis) {
+    const x = colX(o.e.l), isSel = o.e === sel;
+    h += `<div class="dotv p${o.e.p}${isSel ? " sel" : ""}" data-i="${o.e.i}" style="left:${x}px;top:${o.y}px;--lc:${LC[o.e.l]}"></div>`;
+  }
+  for (const b of placed) {
+    const e = b.o.e, c = LC[e.l], x = colX(e.l), my = b.t + LBH / 2;
+    svg += `<path d="M${x + 6} ${b.o.y}H${R1 + 2}L${LX} ${my}" stroke="${c}" stroke-opacity=".7" stroke-width="1.5" fill="none"/>`;
+    const n = b.hid.length, cy = n ? (b.o.y + b.hid.reduce((s, o) => s + o.y, 0)) / (n + 1) : 0;
+    h += `<div class="labv p${e.p}${e === sel ? " sel" : ""}" data-i="${e.i}" style="left:${LX}px;top:${b.t}px;width:${LW}px;--lc:${c}"><span class="tx"><small>${esc(e.w || fmtY(e.y))}</small><b>${esc(e.t)}</b></span>${n ? `<span class="more" data-cx="${cy}" aria-label="altri ${n} eventi, avvicina">+${n}</span>` : ""}</div>`;
+  }
+  tlin.innerHTML = h + `<svg class="tlsvg" width="${W}" height="${H}">${svg}</svg>`;
+  $("#tlcount").textContent = EV.filter(e => active.has(e.l)).length + " eventi";
+}
+function tlResize() { const r = tl.getBoundingClientRect(); if (!r.width) return; const first = W === 300 && H === 300, nv = r.width < 640, flip = nv !== vert; W = r.width; H = r.height; vert = nv; tl.classList.toggle("v", vert); $("#v-storia").classList.toggle("v", vert); $("#hint").textContent = vert ? "Scorri nel tempo, pizzica per zoomare" : "Trascina per muoverti, pizzica per zoomare"; const oc = first ? 0 : u0 + L / 2 / k, ok = k * (vert ? 1 : 1); L = vert ? H : W; if (first || flip) { const f = vert ? fit(900, 2025) : fit(-3500, 2025); u0 = f.u; k = f.k; if (sel && vert) u0 = U(sel.y) - L * 0.45 / k; } req(); }
+const roTl = new ResizeObserver(tlResize); roTl.observe(tl);
+function zoomAt(px, f) { const ua = u0 + px / k; k *= f; clampView(); u0 = ua - px / k; req(); }
+let anim = 0;
+function animTo(tu, tk) {
+  cancelAnimationFrame(anim);
+  const su = u0, sk = k, t0 = performance.now(), dur = matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 520;
+  const lk0 = Math.log(sk), lk1 = Math.log(tk);
+  const step = now => { const p = Math.min(1, (now - t0) / dur), e = 1 - (1 - p) ** 3; k = Math.exp(lk0 + (lk1 - lk0) * e); const cu = su + L / sk / 2, tc = tu + L / tk / 2, c = cu + (tc - cu) * e; u0 = c - L / k / 2; draw(); if (p < 1) anim = requestAnimationFrame(step); };
+  anim = requestAnimationFrame(step);
+}
+const pts = new Map(); let moved = 0, last = null;
+tl.addEventListener("pointerdown", e => { if (e.target.closest(".zoom")) return; tl.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = 0; last = null; cancelAnimationFrame(anim); });
+tl.addEventListener("pointermove", e => {
+  if (!pts.has(e.pointerId)) return;
+  const p = pts.get(e.pointerId), dx = e.clientX - p.x, dy = e.clientY - p.y;
+  moved += Math.abs(dx) + Math.abs(dy);
+  if (pts.size === 1) { u0 -= (vert ? dy : dx) / k; req(); }
+  p.x = e.clientX; p.y = e.clientY;
+  if (pts.size === 2) {
+    const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y), rc = tl.getBoundingClientRect(), mx = vert ? (a.y + b.y) / 2 - rc.top : (a.x + b.x) / 2 - rc.left;
+    if (last) { u0 -= (mx - last.mx) / k; zoomAt(mx, d / last.d); }
+    last = { d, mx };
+  }
+});
+const up = e => {
+  if (!pts.has(e.pointerId)) return;
+  pts.delete(e.pointerId); last = null;
+  if (moved < 8 && pts.size === 0) { const el = document.elementFromPoint(e.clientX, e.clientY); const cl = el && el.closest("[data-cx]"); if (cl) { zoomAt(+cl.dataset.cx, 2.6); return; } const er = el && el.closest(".erav"); if (er) { const r = D.eras[+er.dataset.era], f = fit(r.a, Math.min(r.b, 2028)); animTo(f.u, f.k); return; } const t = el && el.closest("[data-i]"); if (t) select(EV.find(v => v.i === +t.dataset.i), false); }
+};
+tl.addEventListener("pointerup", up); tl.addEventListener("pointercancel", up);
+tl.addEventListener("wheel", e => { e.preventDefault(); const rc = tl.getBoundingClientRect(); if (vert) { if (e.ctrlKey) zoomAt(e.clientY - rc.top, Math.exp(-e.deltaY * 0.01)); else { u0 += e.deltaY / k; req(); } return; } const px = e.clientX - rc.left; if (e.ctrlKey || Math.abs(e.deltaY) > Math.abs(e.deltaX)) zoomAt(px, Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0018))); else { u0 += e.deltaX / k; req(); } }, { passive: false });
+$("#zin").onclick = () => zoomAt(L / 2, 1.6);
+$("#zout").onclick = () => zoomAt(L / 2, 1 / 1.6);
+addEventListener("keydown", e => { if (!$("#v-storia").classList.contains("on") || e.target.tagName === "INPUT") return; if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); if (e.key === "+") zoomAt(L / 2, 1.4); if (e.key === "-") zoomAt(L / 2, 1 / 1.4); });
+function visibleEv() { return EV.filter(e => active.has(e.l)); }
+function step(d) { const v = visibleEv(); if (!v.length) return; let i = v.indexOf(sel); i = i < 0 ? 0 : Math.max(0, Math.min(v.length - 1, i + d)); select(v[i], true); }
+function select(e, center) {
+  sel = e; renderDetail();
+  if (!e) return req();
+  const x = X(e.y);
+  if (vert) { if (center || x < 40 || x > L - 60) animTo(U(e.y) - (L * 0.45) / k, k); else req(); return; }
+  if (center || x < 60 || x > W - 200) animTo(U(e.y) - (W * 0.4) / k, k); else req();
+}
+const winOf = y => Math.max(12, (2060 - y) * 0.12);
+function meanwhile(e) {
+  const w = winOf(e.y), near = EV.filter(v => v.l !== e.l && Math.abs(v.y - e.y) <= w).sort((a, b) => Math.abs(a.y - e.y) - Math.abs(b.y - e.y)).slice(0, 6).sort((a, b) => a.y - b.y);
+  if (!near.length) return "";
+  return `<div class="meanw"><span>Intanto nel mondo</span>${near.map(v => `<button data-mw="${v.i}" style="--lc:${LC[v.l]}"><i></i><em>${esc(fmtY(v.y))}</em><span>${esc(v.t)}</span></button>`).join("")}</div>`;
+}
+function renderDetail() {
+  const e = sel, el = $("#detail");
+  if (!e) { el.innerHTML = `<p class="mut">Tocca un evento sulla linea del tempo.</p>`; return; }
+  const lane = D.lanes.find(l => l.id === e.l), era = D.eras.find(r => e.y >= r.a && e.y < r.b);
+  el.style.setProperty("--lc", LC[e.l]);
+  el.innerHTML = `<div class="meta"><span>${esc(e.w || fmtY(e.y))}</span><span class="mut">${esc(lane.n)} · ${esc(era ? era.n : "")}</span></div>
+    <div class="nav2"><button id="pv" aria-label="Evento precedente"><svg class="ico"><use href="#i-left"/></svg></button><button id="nx" aria-label="Evento successivo"><svg class="ico"><use href="#i-right"/></svg></button></div>
+    <h2>${esc(e.t)}</h2><p>${esc(e.d)}</p>${meanwhile(e)}<button class="more" id="more">${el.classList.contains("open") ? "Riduci" : "Leggi tutto"}</button>${e.y >= -3500 ? `<button class="chip" id="tomap" style="grid-column:1/-1;justify-self:start;margin-top:6px"><svg class="ico" style="width:18px;height:18px"><use href="#i-globe"/></svg>Il mondo nel ${fmtY(nearY(e.y))}</button>` : ""}`;
+  $("#pv").onclick = () => step(-1); $("#nx").onclick = () => step(1);
+  el.querySelectorAll("[data-mw]").forEach(b => b.onclick = () => { const x = EV.find(v => v.i === +b.dataset.mw); if (!active.has(x.l)) setLanes(D.lanes.map(l => l.id)); select(x, true); });
+  $("#more").onclick = () => { el.classList.toggle("open"); $("#more").textContent = el.classList.contains("open") ? "Riduci" : "Leggi tutto"; tlResize(); };
+  const tm = $("#tomap"); if (tm) tm.onclick = () => { pendingHist = nearY(e.y); if (G) setMode("hist", pendingHist); go("mondo"); };
+}
+$("#eras").innerHTML = `<button class="chip" data-era="all">Tutto</button>` + D.eras.map((r, i) => `<button class="chip" data-era="${i}">${esc(r.n)}</button>`).join("");
+$("#eras").addEventListener("click", e => {
+  const b = e.target.closest("[data-era]"); if (!b) return;
+  const r = b.dataset.era === "all" ? { a: -320000, b: 2028 } : D.eras[+b.dataset.era];
+  const f = fit(r.a, Math.min(r.b, 2028)); animTo(f.u, f.k);
+});
+function laneChips() {
+  const all = active.size === D.lanes.length;
+  $("#lanes").innerHTML = `<button class="chip lanecmp" id="cmpbtn">Confronta paesi</button><button class="chip${all ? " on" : ""}" data-lane="all">Tutte le aree</button>` + D.lanes.map(l => `<button class="chip${!all && active.has(l.id) ? " on" : ""}" data-lane="${l.id}" style="--c:${LC[l.id]}"><i></i>${esc(l.n)}</button>`).join("");
+}
+function setLanes(ids) { active = new Set(ids); if (sel && !active.has(sel.l)) { sel = visibleEv().find(e => e.y >= sel.y) || visibleEv().pop() || null; } laneChips(); renderDetail(); req(); renderList(); }
+$("#lanes").addEventListener("click", e => {
+  const b = e.target.closest("[data-lane]"); if (!b) return;
+  const id = b.dataset.lane, all = active.size === D.lanes.length;
+  if (id === "all") return setLanes(D.lanes.map(l => l.id));
+  if (all) return setLanes([id]);
+  const s = new Set(active); s.has(id) ? s.delete(id) : s.add(id);
+  setLanes(s.size ? [...s] : D.lanes.map(l => l.id));
+});
+laneChips(); renderDetail();
+let tmode = "line", lopen = null;
+function renderList() {
+  if (tmode !== "list") return;
+  let h = "";
+  for (const r of D.eras) {
+    const evs = EV.filter(e => active.has(e.l) && e.y >= r.a && e.y < r.b);
+    if (!evs.length) continue;
+    h += `<h3>${esc(r.n)}</h3>` + evs.map(e => `<button class="li${e === lopen ? " on" : ""}" data-li="${e.i}" style="--lc:${LC[e.l]}"><span class="y">${esc(e.w || fmtY(e.y))}</span><span><span class="ar">${esc(D.lanes.find(l => l.id === e.l).n)}</span><b>${esc(e.t)}</b><p>${esc(e.d)}</p></span></button>`).join("");
+  }
+  $("#tlist").innerHTML = h || `<p class="mut">Nessun evento per le aree scelte.</p>`;
+}
+document.querySelectorAll("[data-tm]").forEach(b => b.onclick = () => {
+  tmode = b.dataset.tm; store.set("tmode", tmode);
+  document.querySelectorAll("[data-tm]").forEach(x => x.classList.toggle("on", x === b));
+  $("#v-storia").classList.toggle("list", tmode === "list");
+  if (tmode === "list") { renderList(); const el = sel && $(`#tlist [data-li="${sel.i}"]`); if (el) el.scrollIntoView({ block: "center" }); } else tlResize();
+});
+$("#tlist").addEventListener("click", e => { const b = e.target.closest("[data-li]"); if (!b) return; const ev = EV.find(v => v.i === +b.dataset.li); lopen = lopen === ev ? null : ev; sel = ev; b.classList.toggle("on", lopen === ev); document.querySelectorAll("#tlist .li.on").forEach(x => { if (x !== b) x.classList.remove("on"); }); renderDetail(); });
+
+
+/* ricerca eventi */
+const evKey = e => (e.k = e.k || norm([e.t, e.d, e.w || "", fmtY(e.y), D.lanes.find(l => l.id === e.l).n].join(" ")));
+function hl(t, q) { if (!q) return esc(t); const n = norm(t), i = n.indexOf(q); return i < 0 ? esc(t) : esc(t.slice(0, i)) + "<mark>" + esc(t.slice(i, i + q.length)) + "</mark>" + esc(t.slice(i + q.length)); }
+function tsRender() {
+  const raw = $("#tsq").value.trim(), q = norm(raw), box = $("#tres");
+  if (!q) { box.classList.remove("on"); return; }
+  const words = q.split(/\s+/).filter(Boolean);
+  const hits = EV.filter(e => words.every(w => evKey(e).includes(w))).map(e => ({ e, s: norm(e.t).includes(words[0]) ? 0 : 1 })).sort((a, b) => a.s - b.s || a.e.y - b.e.y).slice(0, 30);
+  box.innerHTML = hits.length ? hits.map(({ e }) => `<button data-ts="${e.i}" style="--lc:${LC[e.l]}"><span class="y">${esc(e.w || fmtY(e.y))}</span><span><small>${esc(D.lanes.find(l => l.id === e.l).n)}</small><b>${hl(e.t, words[0])}</b></span></button>`).join("") : `<div class="none">Nessun evento trovato per «${esc(raw)}».</div>`;
+  box.style.top = ($(".th").offsetHeight + 4) + "px";
+  box.classList.add("on");
+}
+function tsOpen(on) { $("#v-storia").classList.toggle("ts", on); if (on) { $("#tsq").focus(); tsRender(); } else { $("#tsq").value = ""; $("#tres").classList.remove("on"); } if (!vert) tlResize(); else setTimeout(tlResize, 0); }
+$("#tsbtn").onclick = () => tsOpen(true);
+$("#tsx").onclick = () => tsOpen(false);
+$("#tsq").addEventListener("input", tsRender);
+$("#tsq").addEventListener("keydown", e => { if (e.key === "Enter") { const b = $("#tres [data-ts]"); if (b) b.click(); } if (e.key === "Escape") tsOpen(false); });
+$("#tres").addEventListener("click", e => {
+  const b = e.target.closest("[data-ts]"); if (!b) return;
+  const ev = EV.find(v => v.i === +b.dataset.ts);
+  $("#tres").classList.remove("on"); $("#tsq").blur();
+  if (!active.has(ev.l)) setLanes(D.lanes.map(l => l.id));
+  if (tmode === "list") document.querySelector('[data-tm="line"]').click();
+  tlResize();
+  const w = winOf(ev.y), ua = U(ev.y - w), ub = U(Math.min(2030, ev.y + w)), tk = Math.min(L / (ub - ua), L / (U(2030) - U(2010)));
+  sel = ev; $("#detail").classList.add("open"); renderDetail();
+  animTo(U(ev.y) - (L * 0.45) / tk, tk);
+});
+
+
+/* ---------- confronta paesi ---------- */
+const TYPES = { g: ["Guerra", "#d9412b"], a: ["Alleanza", "#14a06a"], t: ["Trattato", "#2f6bf0"], d: ["Dominio", "#c27c00"], s: ["Scambi e cultura", "#0f8f8a"], m: ["Migrazioni", "#7d4dff"], c: ["Crisi", "#e0457b"], x: ["Contatto", "#6b7280"] };
+const classify = t => /guerr|battagl|invas|invade|conquist|assedi|sconfi|attacc|occupa|rivolt|bombard|combatt/.test(t) ? "g" : /allean|allea/.test(t) ? "a" : /trattat|\bpace\b|accord|patto/.test(t) ? "t" : /coloni|dominio|domina|protettorat|mandato|annett|annessione/.test(t) ? "d" : /emigr|immigr|profugh|esodo/.test(t) ? "m" : /crisi|tension|embargo|sanzion|genocid|massacr|carestia/.test(t) ? "c" : /commerc|scambi|mercant|rotta|seta|missionar|cultura|lingua|religion/.test(t) ? "s" : "x";
+let RELX = null, CNAME = {}, cmpSel = [], cmpType = null, cmpPair = null;
+function relIndex() {
+  if (RELX) return RELX;
+  const AL = Object.entries(D.relAlias || {}).map(([k, v]) => [k, new RegExp(`\\b(?:${v})\\b`)]);
+  const found = (txt, base) => { const set = new Set(base); for (const [k, re] of AL) if (re.test(txt)) set.add(k); return [...set]; };
+  const out = (D.rel || []).map(x => ({ ...x, cur: 1 }));
+  for (const [a2, h] of Object.entries(D.hist || {})) for (const [y, t, d] of h.e) { const c = found(norm(t + " " + d), [a2]); if (c.length > 1) out.push({ y, c, k: classify(norm(t + " " + d)), t, d, src: a2 }); }
+  for (const e of EV) { const c = found(norm(e.t + " " + e.d), []); if (c.length > 1) out.push({ y: e.y, c, k: classify(norm(e.t + " " + e.d)), t: e.t, d: e.d, ev: e.i }); }
+  return (RELX = out);
+}
+const cname = a2 => CNAME[a2] || a2;
+function cmpRender() {
+  hydrate($("#cmpsel"));
+  $("#cmpsel").innerHTML = cmpSel.map((a2, i) => `${i ? `<span class="and">${i === cmpSel.length - 1 ? "e" : ","}</span>` : ""}<span class="pc">${flagImg(a2, "")}${esc(cname(a2))}<button data-rm="${a2}" aria-label="Togli ${esc(cname(a2))}"><svg class="ico"><use href="#i-x"/></svg></button></span>`).join("");
+  $("#cmpsbox").style.display = cmpSel.length >= 3 ? "none" : "";
+  $("#cmpq").placeholder = cmpSel.length ? "Aggiungi un altro paese" : "Scegli un paese";
+  const box = $("#cmpout");
+  if (cmpSel.length < 2) {
+    const sug = [["IT", "FR"], ["RU", "UA"], ["GB", "FR"], ["CN", "JP"], ["US", "CU"], ["IL", "PS"], ["IT", "AT"], ["ES", "MX"], ["GB", "IN"], ["TR", "GR"], ["US", "RU"], ["IT", "ET"]];
+    box.innerHTML = `<p class="cmpsug">${cmpSel.length ? "Scegli almeno un altro paese, oppure prova:" : "Prova con:"}</p><div class="cmpsugs">${sug.map(p => `<button class="chip" data-pair="${p.join(" ")}">${esc(cname(p[0]))} e ${esc(cname(p[1]))}</button>`).join("")}</div>`;
+    hydrate($("#cmpsel")); return;
+  }
+  const S = cmpSel;
+  let items = relIndex().map(x => ({ x, hit: S.filter(a => x.c.includes(a)) })).filter(o => o.hit.length >= 2);
+  const kept = [];
+  for (const o of items.sort((a, b) => (b.x.cur || 0) - (a.x.cur || 0))) {
+    const dup = !o.x.cur && kept.some(k => Math.abs(k.x.y - o.x.y) <= 2 && o.hit.every(a => k.hit.includes(a)) && (k.x.cur || norm(k.x.t) === norm(o.x.t)));
+    if (!dup) kept.push(o);
+  }
+  items = kept.sort((a, b) => a.x.y - b.x.y);
+  const pairs = S.length === 3 ? [[S[0], S[1]], [S[0], S[2]], [S[1], S[2]]] : [];
+  let list = items;
+  if (cmpPair === "all3") list = list.filter(o => o.hit.length === 3);
+  else if (cmpPair) { const pp = cmpPair.split(" "); list = list.filter(o => pp.every(a => o.hit.includes(a))); }
+  const counts = {}; list.forEach(o => counts[o.x.k] = (counts[o.x.k] || 0) + 1);
+  if (cmpType && !counts[cmpType]) cmpType = null;
+  const shown = cmpType ? list.filter(o => o.x.k === cmpType) : list;
+  let h = "";
+  if (pairs.length) h += `<div class="cmpsum cmppairs"><button class="${!cmpPair ? "on" : ""}" data-pp="">Tutti</button><button class="${cmpPair === "all3" ? "on" : ""}" data-pp="all3">Tutti e tre</button>${pairs.map(p => `<button class="${cmpPair === p.join(" ") ? "on" : ""}" data-pp="${p.join(" ")}">${esc(cname(p[0]))} e ${esc(cname(p[1]))}</button>`).join("")}</div>`;
+  if (list.length) h += `<div class="cmpsum"><button class="${!cmpType ? "on" : ""}" data-ty="">${list.length} moment${list.length === 1 ? "o" : "i"}</button>${Object.keys(TYPES).filter(k => counts[k]).map(k => `<button class="${cmpType === k ? "on" : ""}" data-ty="${k}" style="--tc:${TYPES[k][1]}"><i></i>${TYPES[k][0]} ${counts[k]}</button>`).join("")}</div>`;
+  h += shown.map(({ x, hit }) => `<div class="cmpi" style="--tc:${TYPES[x.k][1]}"><span class="y">${esc(fmtY(x.y))}</span><div><span class="tg">${TYPES[x.k][0]}</span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><div class="fl">${x.c.filter(a => CNAME[a]).map(a => `<span style="${hit.includes(a) ? "color:var(--ink);font-weight:600" : ""}">${flagImg(a, "")}${esc(cname(a))}</span>`).join("")}</div>${x.src ? `<div class="src">Dalla storia di ${esc(cname(x.src))}</div>` : ""}${x.ev != null ? `<button class="chip go" data-goev="${x.ev}">Vedi sulla linea del tempo</button>` : ""}</div></div>`).join("");
+  if (!list.length) h += `<p class="cmpnone">Nei contenuti di Orbis non ci sono ancora contatti diretti tra ${S.map(cname).join(S.length === 3 ? ", " : " e ")}. Prova con altri paesi.</p>`;
+  box.innerHTML = h;
+  hydrate($("#cmpsel")); hydrate(box);
+}
+async function cmpOpen() {
+  $("#cmp").classList.add("on");
+  if (!Object.keys(CNAME).length) { try { const w = await loadWorld(); Object.values(w.meta).forEach(m => { if (m.a2) CNAME[m.a2] = m.n; }); CNAME.PS = CNAME.PS || "Palestina"; } catch (e) {} }
+  cmpRender();
+}
+$("#lanes").addEventListener("click", e => { if (e.target.closest("#cmpbtn")) cmpOpen(); });
+$("#cmpx").onclick = () => $("#cmp").classList.remove("on");
+$("#cmpq").addEventListener("input", () => {
+  const q = norm($("#cmpq").value.trim()), box = $("#cmpres");
+  if (!q) { box.classList.remove("on"); return; }
+  const rx = relIndex(), cnt = a => rx.filter(x => x.c.includes(a)).length;
+  const hits = Object.entries(CNAME).filter(([a2, n]) => !cmpSel.includes(a2) && norm(n).includes(q)).sort((a, b) => norm(a[1]).indexOf(q) - norm(b[1]).indexOf(q) || cnt(b[0]) - cnt(a[0])).slice(0, 6);
+  box.innerHTML = hits.length ? hits.map(([a2, n]) => { const k = cnt(a2); return `<button data-add="${a2}">${flagImg(a2, "")}${esc(n)}<small>${k ? k + " contatti" : "pochi dati"}</small></button>`; }).join("") : `<div style="padding:12px 14px;color:var(--mut)">Nessun paese trovato</div>`;
+  hydrate(box); box.classList.add("on");
+});
+$("#cmpq").addEventListener("keydown", e => { if (e.key === "Enter") { const b = $("#cmpres [data-add]"); if (b) b.click(); } });
+$("#cmp").addEventListener("click", e => {
+  const ad = e.target.closest("[data-add]"); if (ad) { cmpSel.push(ad.dataset.add); cmpPair = null; cmpType = null; $("#cmpq").value = ""; $("#cmpres").classList.remove("on"); cmpRender(); return; }
+  const rm = e.target.closest("[data-rm]"); if (rm) { cmpSel = cmpSel.filter(a => a !== rm.dataset.rm); cmpPair = null; cmpType = null; cmpRender(); return; }
+  const pr = e.target.closest("[data-pair]"); if (pr) { cmpSel = pr.dataset.pair.split(" "); cmpPair = null; cmpType = null; cmpRender(); return; }
+  const ty = e.target.closest("[data-ty]"); if (ty) { cmpType = ty.dataset.ty || null; cmpRender(); return; }
+  const pp = e.target.closest("[data-pp]"); if (pp) { cmpPair = pp.dataset.pp || null; cmpType = null; cmpRender(); return; }
+  const ge = e.target.closest("[data-goev]"); if (ge) { const ev = EV.find(v => v.i === +ge.dataset.goev); $("#cmp").classList.remove("on"); if (!active.has(ev.l)) setLanes(D.lanes.map(l => l.id)); if (tmode === "list") document.querySelector('[data-tm="line"]').click(); tlResize(); const w = winOf(ev.y), tk = Math.min(L / (U(Math.min(2030, ev.y + w)) - U(ev.y - w)), L / (U(2030) - U(2010))); sel = ev; renderDetail(); animTo(U(ev.y) - (L * 0.45) / tk, tk); return; }
+  if (!e.target.closest("#cmpsbox")) $("#cmpres").classList.remove("on");
+});
+
+/* ---------- globe ---------- */
+const REGC = { Europa: "#7aa2ff", Asia: "#f28aa8", Africa: "#f2b45c", Americhe: "#5cd6a0", Oceania: "#b49bff", Antartide: "#dfe7f5" };
+const REGV = { Europa: [50, 15, 1.5], Asia: [32, 90, 2.1], Africa: [3, 20, 2], Americhe: [15, -80, 2.6], Oceania: [-25, 140, 1.9] };
+let G = null, feats = [], M = {}, csel = null, hov = null, gstarted = false, gmode = "now", hyear = 1492, hsel = null, colorMode = false;
+const hcache = {};
+const laneOf = m => m.r === "Europa" ? "eu" : m.r === "Africa" ? "af" : m.r === "Americhe" ? "am" : m.sr === "Asia occidentale" ? "me" : (m.r === "Asia" || m.r === "Oceania") ? "as" : "wo";
+const flagImg = (a2, cls) => /^[A-Z]{2}$/.test(a2) ? `<img class="${cls}" data-src="img/flags/${a2.toLowerCase()}.svg" alt="">` : "";
+const fmtPop = p => p >= 1000 ? (p / 1000).toLocaleString("it-IT", { maximumFractionDigits: 2 }) + " miliardi" : p >= 1 ? p.toLocaleString("it-IT", { maximumFractionDigits: 1 }) + " milioni" : Math.round(p * 1000).toLocaleString("it-IT") + " mila";
+const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
+const hname = n => (D.histNames && D.histNames[n]) || n;
+const hcol = (s, a) => { let h = 7; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return `hsla(${h % 360},${55 + h % 25}%,${52 + (h >> 8) % 14}%,${a})`; };
+function capColor(f) {
+  if (gmode === "hist") { const p = f.properties; return f === hsel ? "rgba(255,209,102,.9)" : f === hov ? hcol(p.SUBJECTO || p.NAME, .9) : hcol(p.SUBJECTO || p.NAME, .62); }
+  if (f === csel) return "rgba(255,209,102,.8)";
+  if (f === hov) return "rgba(255,255,255,.3)";
+  return colorMode ? (REGC[f.m.r] || "#9fb3d1") + "b0" : "rgba(255,255,255,0.03)";
+}
+const altOf = f => gmode === "hist" ? (f === hsel ? 0.03 : 0.006) : f === csel ? 0.04 : f === hov ? 0.015 : 0.005;
+const refresh = () => { if (G) G.polygonCapColor(capColor).polygonAltitude(altOf); };
+function initGlobe() {
+  if (gstarted) { if (G) sizeGlobe(); if (G && pendingHist != null) setMode("hist", pendingHist); return; }
+  gstarted = true;
+  if (!window.Globe || !window.topojson) { $("#gload").textContent = "Il globo 3D non si è caricato: controlla la connessione e riapri la pagina."; return; }
+  loadWorld().then(w => {
+    M = w.meta;
+    feats = topojson.feature(w.topo, w.topo.objects.countries).features.filter(f => M[f.id]);
+    feats.forEach(f => f.m = M[f.id]);
+    const el = $("#globe");
+    G = Globe({ animateIn: true })(el)
+      .backgroundColor("rgba(0,0,0,0)")
+      .showAtmosphere(true).atmosphereColor("#7fb2ff").atmosphereAltitude(0.18)
+      .polygonsData(feats)
+      .polygonCapColor(capColor)
+      .polygonSideColor(() => "rgba(5,10,25,.35)")
+      .polygonStrokeColor(() => gmode === "hist" ? "rgba(10,15,30,.7)" : "rgba(255,255,255,.6)")
+      .polygonAltitude(altOf)
+      .polygonsTransitionDuration(300)
+      .polygonLabel(f => matchMedia("(hover: none)").matches ? "" : `<div style="font:600 14px Inter;background:#0f1729;color:#fff;padding:5px 10px;border-radius:10px">${esc(f.m ? f.m.n : hname(f.properties.NAME))}</div>`)
+      .onPolygonHover(f => { hov = f; refresh(); el.style.cursor = f ? "pointer" : "grab"; })
+      .onPolygonClick(f => gmode === "hist" ? selectHist(f) : selectCountry(f))
+      .onGlobeClick(() => closeCard());
+    LBL = feats.filter(f => f.m.lp).map(f => { const el = document.createElement("div"); el.className = "glbl" + (f.m.area >= 1000000 ? " b" : ""); el.textContent = f.m.n.length > 18 && f.m.area < 400000 ? f.m.n.replace("Repubblica", "Rep.").replace("Democratica", "Dem.") : f.m.n; return { lat: f.m.lp[0], lng: f.m.lp[1], area: f.m.area || 0, el }; }).sort((a, b) => b.area - a.area); LBL.forEach((l, i) => l.i = i);
+    G.htmlElementsData([]).htmlLat(d => d.lat).htmlLng(d => d.lng).htmlAltitude(0.015).htmlElement(d => d.el).htmlTransitionDuration(0)
+      .onZoom(updLabelsSoon);
+    const mat = G.globeMaterial(); mat.shininess = 8;
+    blobURL("img/earth.jpg").then(u => G.globeImageUrl(u)).catch(() => { mat.color.set("#0b2347"); colorMode = true; refresh(); });
+    blobURL("img/earth-bump.jpg").then(u => G.bumpImageUrl(u)).catch(() => {});
+    const c = G.controls(); c.autoRotate = true; c.autoRotateSpeed = 0.45; c.addEventListener("start", () => c.autoRotate = false);
+    G.pointOfView({ lat: 30, lng: 12, altitude: innerWidth < 600 ? 2.6 : 2.1 });
+    const ro = new ResizeObserver(sizeGlobe); ro.observe(el); sizeGlobe();
+    $("#gload").style.display = "none";
+    if (pendingHist != null) setMode("hist", pendingHist);
+  }).catch(() => { $("#gload").textContent = "Non riesco a caricare i dati dei paesi. Riapri la pagina."; });
+}
+let LBL = [], lblKey = "";
+function updLabels(alt) {
+  if (!G) return;
+  if (alt == null) alt = G.pointOfView().altitude;
+  const min = gmode !== "now" || alt > 2.1 ? Infinity : alt > 1.5 ? 450000 : alt > 1.05 ? 150000 : alt > 0.75 ? 50000 : alt > 0.5 ? 10000 : 0;
+  const pov = G.pointOfView(), R = Math.PI / 180, cl = Math.cos(pov.lat * R);
+  const cv = [cl * Math.cos(pov.lng * R), Math.sin(pov.lat * R), cl * Math.sin(pov.lng * R)];
+  const set = [], boxes = [], topY = $(".gtop").offsetHeight + 4, rc = $("#globe").getBoundingClientRect();
+  if (min !== Infinity) for (const l of LBL) {
+    if (l.area < min) continue;
+    const c = Math.cos(l.lat * R), d = c * Math.cos(l.lng * R) * cv[0] + Math.sin(l.lat * R) * cv[1] + c * Math.sin(l.lng * R) * cv[2];
+    if (d < 0.25) continue;
+    const p = G.getScreenCoords(l.lat, l.lng, 0.015), w = l.el.textContent.length * (l.el.classList.contains("b") ? 7.6 : 6.4) / 2 + 4, h = 9;
+    if (p.y < topY || p.y > rc.height - 8 || p.x - w < 0 || p.x + w > rc.width) continue;
+    if (boxes.some(b => Math.abs(b.x - p.x) < b.w + w && Math.abs(b.y - p.y) < b.h + h)) continue;
+    boxes.push({ x: p.x, y: p.y, w, h }); set.push(l);
+  }
+  const key = set.map(l => l.i).join(",");
+  if (key !== lblKey) { lblKey = key; G.htmlElementsData(set); }
+}
+let lblRaf = 0;
+const updLabelsSoon = () => { if (!lblRaf) lblRaf = requestAnimationFrame(() => { lblRaf = 0; updLabels(); }); };
+function sizeGlobe() { const r = $("#globe").getBoundingClientRect(); if (G && r.width) G.width(r.width).height(r.height); }
+function flyTo(lat, lng, alt) { if (!G) return; const narrow = innerWidth < 900; G.pointOfView({ lat: narrow ? lat - alt * 9 : lat, lng: !narrow ? lng + alt * 12 : lng, altitude: alt }, 1100); }
+function setMode(m, y) {
+  pendingHist = null;
+  gmode = m; closeCard(); hov = null; updLabels();
+  document.querySelectorAll("[data-gm]").forEach(b => b.classList.toggle("on", b.dataset.gm === m));
+  $("#regs").style.display = m === "now" ? "" : "none";
+  $("#years").style.display = m === "hist" ? "" : "none";
+  $("#q").placeholder = m === "now" ? "Cerca un paese" : "Cerca un paese di oggi: chi lo governava?";
+  if (!G) return;
+  if (m === "now") { $("#gtitle").textContent = "Il mondo"; G.polygonsData(feats); refresh(); }
+  else loadYear(y != null ? y : hyear);
+}
+function loadYear(y) {
+  hyear = y;
+  $("#gtitle").textContent = "Il mondo nel " + fmtY(y);
+  document.querySelectorAll("#years .chip").forEach(c => { const on = +c.dataset.y === y; c.classList.toggle("on", on); if (on) c.scrollIntoView({ inline: "center", block: "nearest" }); });
+  const p = hcache[y] || (hcache[y] = fetch(`maps/${y}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(t => topojson.feature(t, t.objects[Object.keys(t.objects)[0]]).features.filter(f => f.geometry && f.properties && f.properties.NAME)));
+  p.then(fs => { if (hyear !== y || gmode !== "hist") return; G.polygonsData(fs); refresh(); if (G.controls().autoRotate) G.pointOfView({ lat: 35, lng: 30, altitude: innerWidth < 600 ? 2.5 : 2 }, 900); })
+   .catch(() => { delete hcache[y]; $("#gtitle").textContent = "Mappa non disponibile"; });
+}
+function selectCountry(f) {
+  if (!f) return;
+  csel = f; G.controls().autoRotate = false; refresh();
+  const m = f.m, cur = D.countries[m.a2];
+  const alt = m.area > 5e6 ? 1.6 : m.area > 1e6 ? 1.15 : m.area > 2e5 ? 0.8 : 0.6;
+  if (m.ll) flyTo(m.ll[0], m.ll[1], alt);
+  const st = [["Capitale", m.cap || "—"], ["Popolazione", cur ? fmtPop(cur.p) : "—"], ["Superficie", Math.round(m.area).toLocaleString("it-IT") + " km²"], ["Lingue", (m.l || []).join(", ") || "—"], ["Valuta", (m.cur || []).join(", ") || "—"], ["Area", m.r]];
+  $("#ccard").innerHTML = `<div class="chead">${flagImg(m.a2, "flagimg")}<div><h2>${esc(m.n)}</h2><p>${esc(m.sr || m.r)}</p></div><button class="close" id="cx" aria-label="Chiudi"><svg class="ico"><use href="#i-x"/></svg></button></div>
+    <div class="stats">${st.filter(s => s[1] !== "—" || s[0] !== "Popolazione").map(s => `<div><b>${s[0]}</b><span>${esc(s[1])}</span></div>`).join("")}</div>
+    ${cur ? `<span class="sym">Simbolo: ${esc(cur.s)}</span><h3>Da sapere</h3><ul>${cur.f.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p style="color:#aab6cc;font-size:14px;margin-bottom:14px">Scheda essenziale. Le curiosità per questo paese arriveranno con i prossimi contenuti.</p>`}
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="cbtn" id="cstory">La sua storia</button><button class="cbtn ghost" id="chist">Eventi dell'area</button></div>`;
+  hydrate($("#ccard"));
+  $("#ccard").classList.add("on");
+  $("#cx").onclick = closeCard;
+  $("#cstory").onclick = () => { pa2 = m.a2; go("paese"); };
+  $("#chist").onclick = () => { setLanes([laneOf(m)]); go("storia"); };
+}
+function selectHist(f) {
+  if (!f) return;
+  hsel = f; G.controls().autoRotate = false; refresh();
+  const p = f.properties, nm = hname(p.NAME), sub = p.SUBJECTO && p.SUBJECTO !== p.NAME ? hname(p.SUBJECTO) : "";
+  const win = hyear < 0 ? 300 : hyear < 1500 ? 100 : 40;
+  const evs = EV.filter(e => Math.abs(e.y - hyear) <= win).sort((a, b) => Math.abs(a.y - hyear) - Math.abs(b.y - hyear)).slice(0, 5).sort((a, b) => a.y - b.y);
+  $("#ccard").innerHTML = `<div class="chead"><div><span class="ybig">${fmtY(hyear)}</span><h2>${esc(nm)}</h2>${sub ? `<p>Sotto il controllo di: ${esc(sub)}</p>` : ""}</div><button class="close" id="cx" aria-label="Chiudi"><svg class="ico"><use href="#i-x"/></svg></button></div>
+    <h3 style="margin-top:14px">Nel mondo in quegli anni</h3>
+    <div class="hev">${evs.length ? evs.map(e => `<button data-ev="${e.i}"><b>${esc(e.w || fmtY(e.y))}</b>${esc(e.t)}</button>`).join("") : `<p style="color:#aab6cc">Nessun evento della linea del tempo vicino a questa data.</p>`}</div>
+    <p class="credit">Confini approssimativi da historical-basemaps di André Ourednik (GPL-3.0).</p>`;
+  $("#ccard").classList.add("on");
+  $("#cx").onclick = closeCard;
+  $("#ccard").querySelectorAll("[data-ev]").forEach(b => b.onclick = () => {
+    const e = EV.find(v => v.i === +b.dataset.ev);
+    if (!active.has(e.l)) setLanes(D.lanes.map(l => l.id));
+    go("storia"); setTimeout(() => select(e, true), 60);
+  });
+}
+function closeCard() { csel = null; hsel = null; $("#ccard").classList.remove("on"); refresh(); }
+$("#regs").innerHTML = `<button class="chip" id="rnd">Paese a caso</button><button class="chip" id="colors">Colori</button>` + Object.keys(REGV).map(r => `<button class="chip" data-r="${r}">${r}</button>`).join("");
+$("#years").innerHTML = HY.map(y => `<button class="chip" data-y="${y}">${fmtY(y)}</button>`).join("");
+$("#years").addEventListener("click", e => { const b = e.target.closest("[data-y]"); if (b && G) { closeCard(); loadYear(+b.dataset.y); } });
+document.querySelectorAll("[data-gm]").forEach(b => b.onclick = () => setMode(b.dataset.gm));
+$("#regs").addEventListener("click", e => {
+  if (e.target.closest("#colors")) { colorMode = !colorMode; e.target.closest("#colors").classList.toggle("on", colorMode); return refresh(); }
+  if (e.target.closest("#rnd")) { if (!feats.length) return; const pool = feats.filter(f => D.countries[f.m.a2]); return selectCountry(pool[Math.floor(Math.random() * pool.length)]); }
+  const b = e.target.closest("[data-r]"); if (!b || !G) return; closeCard(); G.controls().autoRotate = false; const v = REGV[b.dataset.r]; G.pointOfView({ lat: v[0], lng: v[1], altitude: v[2] * (innerWidth < 600 ? 1.25 : 1) }, 1100); document.querySelectorAll("#regs [data-r]").forEach(c => c.classList.toggle("on", c === b));
+});
+const qi = $("#q"), res = $("#res");
+qi.addEventListener("input", () => {
+  const q = norm(qi.value.trim());
+  if (!q || !feats.length) { res.style.display = "none"; return; }
+  const hits = feats.filter(f => norm(f.m.n).includes(q)).sort((a, b) => norm(a.m.n).indexOf(q) - norm(b.m.n).indexOf(q)).slice(0, 6);
+  res.innerHTML = hits.length ? hits.map(f => `<button data-id="${esc(f.id)}">${flagImg(f.m.a2, "")}${esc(f.m.n)}</button>`).join("") : `<div style="padding:12px 16px;color:#aab6cc">Nessun paese trovato</div>`;
+  hydrate(res);
+  res.style.display = "block";
+});
+const ringIn = (pt, ring) => { let ins = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [xi, yi] = ring[i], [xj, yj] = ring[j]; if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi) ins = !ins; } return ins; };
+const featIn = (pt, f) => { const g = f.geometry; if (!g) return false; const polys = g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : []; return polys.some(p => ringIn(pt, p[0]) && !p.slice(1).some(h => ringIn(pt, h))); };
+res.addEventListener("click", e => {
+  const b = e.target.closest("[data-id]"); if (!b) return;
+  const f = feats.find(f => String(f.id) === b.dataset.id); qi.value = ""; res.style.display = "none"; qi.blur();
+  if (gmode === "hist") {
+    const m = f.m, p = m.lp || m.ll; if (!p) return;
+    const alt = m.area > 5e6 ? 1.6 : m.area > 1e6 ? 1.15 : m.area > 2e5 ? 0.8 : 0.6; flyTo(p[0], p[1], alt);
+    const hf = G.polygonsData().find(h => featIn([p[1], p[0]], h));
+    if (hf) selectHist(hf); else { closeCard(); }
+    return;
+  }
+  selectCountry(f);
+});
+qi.addEventListener("keydown", e => { if (e.key === "Enter") { const b = res.querySelector("button"); if (b) b.click(); } });
+
+/* ---------- scienza ---------- */
+let psel = 2;
+function renderSolar() {
+  $("#solar").innerHTML = `<div class="sun" aria-hidden="true"></div>` + D.planets.map((p, i) => { const s = Math.round(16 + Math.sqrt(p.r) * 20); return `<button class="planet${p.ring ? " ring" : ""}${i === psel ? " on" : ""}" data-p="${i}" style="--pc:${p.c}"><i style="width:${s}px;height:${s}px"${p.tex ? ` data-bg="${p.tex}"` : ""}></i>${esc(p.n)}</button>`; }).join("");
+  hydrate($("#solar"));
+  const p = D.planets[psel];
+  $("#pcard").innerHTML = `<h3>${esc(p.n)}</h3><div class="k"><span>Distanza dal Sole <b>${esc(p.d)}</b></span><span>Diametro <b>${p.r.toLocaleString("it-IT")} × Terra</b></span></div><p>${esc(p.fa)}</p>`;
+}
+$("#solar").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (!b) return; psel = +b.dataset.p; const sl = $("#solar").scrollLeft; renderSolar(); $("#solar").scrollLeft = sl; });
+renderSolar();
+$("#disc").innerHTML = D.discoveries.map(d => `<div><span class="y">${esc(d.y)}</span><h3>${esc(d.n)}</h3><span class="w">${esc(d.who)}</span><p>${esc(d.d)}</p></div>`).join("");
+
+/* ---------- cinema ---------- */
+$("#reel").innerHTML = D.cinema.map(c => `<article class="frame"><span class="y">${esc(c.y)}</span><h2>${esc(c.n)}</h2><p>${esc(c.d)}</p><div class="ks">${c.k.map(x => `<span>${esc(x)}</span>`).join("")}</div></article>`).join("");
+const reelStep = d => { const r = $("#reel"), f = r.firstElementChild; if (f) r.scrollBy({ left: d * (f.getBoundingClientRect().width + 14), behavior: "smooth" }); };
+$("#cprev").onclick = () => reelStep(-1); $("#cnext").onclick = () => reelStep(1);
+
+/* ---------- arte ---------- */
+function painting(i, a, b) {
+  let s = (i + 3) * 7919; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
+  let g = `<rect width="300" height="140" fill="${b}"/>`;
+  const kind = i % 5;
+  for (let j = 0; j < 7; j++) {
+    const x = r() * 300, y = r() * 140, z = 20 + r() * 60, col = j % 2 ? a : (j % 3 ? "#ffffff" : b), op = (0.35 + r() * 0.6).toFixed(2);
+    if (kind === 0) g += `<ellipse cx="${x}" cy="${y}" rx="${z}" ry="${z / 2.5}" fill="${col}" opacity="${op}"/>`;
+    else if (kind === 1) g += `<rect x="${x}" y="${y}" width="${z}" height="${z}" fill="${col}" opacity="${op}" transform="rotate(${r() * 40 - 20} ${x} ${y})"/>`;
+    else if (kind === 2) g += `<path d="M${x} 140 L${x + z / 3} ${y / 2} L${x + z / 1.5} 140Z" fill="${col}" opacity="${op}"/>`;
+    else if (kind === 3) g += `<circle cx="${x}" cy="${y}" r="${z / 1.6}" fill="${col}" opacity="${op}"/>`;
+    else g += `<path d="M${x} ${y} q ${z} ${-z} ${z * 2} 0 t ${z * 2} 0" stroke="${col}" stroke-width="${6 + r() * 10}" fill="none" opacity="${op}" stroke-linecap="round"/>`;
+  }
+  return `<svg viewBox="0 0 300 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g}</svg>`;
+}
+$("#gallery").innerHTML = D.art.map((m, i) => `<article class="work">${m.img ? `<figure style="margin:0"><img data-src="${m.img}" alt="${esc(m.cap)}"><figcaption>${esc(m.cap)} · pubblico dominio</figcaption></figure>` : painting(i, m.c[0], m.c[1])}<div><span class="y">${esc(m.y)}</span><h3>${esc(m.n)}</h3><span class="w">${esc(m.who)}</span><p class="small">${esc(m.d)}</p></div></article>`).join("");
+
+hydrate($("#gallery"));
+
+/* ---------- letteratura ---------- */
+let bsel = 5, bfil = "all";
+const bookList = () => D.books.filter(b => bfil === "all" || (bfil === "it" ? b.it : !b.it));
+function renderShelf() {
+  const BL = bookList(); if (bsel >= BL.length) bsel = 0;
+  $("#shelf").innerHTML = BL.map((b, i) => `<button class="spine${i === bsel ? " on" : ""}" data-b="${i}" style="--bc:${b.c};height:${190 + (i * 37) % 60}px" aria-label="${esc(b.t)}, ${esc(b.a)}"><span>${esc(b.t)}</span><small>${esc(b.a.split(" ").slice(-1)[0])}</small></button>`).join("");
+  const b = BL[bsel];
+  const bc = $("#bcard"); bc.style.setProperty("--bc", b.c);
+  bc.innerHTML = `<span class="y">${esc(b.y)} · ${esc(b.a)}</span><h2>${esc(b.t)}</h2><p>${esc(b.d)}</p><div class="pn" style="justify-content:flex-start;margin:8px 0 0"><button id="bp" aria-label="Libro precedente"><svg class="ico"><use href="#i-left"/></svg></button><button id="bn" aria-label="Libro successivo"><svg class="ico"><use href="#i-right"/></svg></button></div>`;
+  $("#bp").onclick = () => { bsel = Math.max(0, bsel - 1); keepShelf(); };
+  $("#bn").onclick = () => { bsel = Math.min(BL.length - 1, bsel + 1); keepShelf(); };
+}
+function keepShelf() { const sl = $("#shelf").scrollLeft; renderShelf(); $("#shelf").scrollLeft = sl; const on = $("#shelf .on"); if (on) on.scrollIntoView({ inline: "nearest", block: "nearest", behavior: "smooth" }); }
+$("#bfil").addEventListener("click", e => { const b = e.target.closest("[data-bf]"); if (!b) return; bfil = b.dataset.bf; bsel = 0; document.querySelectorAll("#bfil .chip").forEach(c => c.classList.toggle("on", c === b)); renderShelf(); $("#shelf").scrollLeft = 0; });
+$("#shelf").addEventListener("click", e => { const b = e.target.closest("[data-b]"); if (b) { bsel = +b.dataset.b; keepShelf(); } });
+renderShelf();
+
+/* ---------- musica ---------- */
+let msel = 1;
+function renderTracks() {
+  $("#tracks").innerHTML = D.music.map((m, i) => `<button class="track${i === msel ? " on" : ""}" data-t="${i}" style="--vc:${m.c};--vc2:color-mix(in srgb,${m.c} 70%,var(--ink))" aria-expanded="${i === msel}"><span class="vinyl" aria-hidden="true"></span><span><span class="y">${esc(m.y)}</span><h3>${esc(m.n)}</h3><span class="w">${esc(m.who)}</span><p>${esc(m.d)}</p></span></button>`).join("");
+}
+$("#tracks").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (b) { msel = +b.dataset.t === msel ? -1 : +b.dataset.t; renderTracks(); } });
+renderTracks();
+
+/* ---------- scienza v4 ---------- */
+document.addEventListener("click", e => { const b = e.target.closest("[data-to]"); if (!b) return; const t = document.getElementById(b.dataset.to); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); });
+const elPos = z => { if (z === 1) return [1, 1]; if (z === 2) return [1, 18]; if (z <= 10) return [2, z <= 4 ? z - 2 : z + 8]; if (z <= 18) return [3, z <= 12 ? z - 10 : z]; if (z <= 36) return [4, z - 18]; if (z <= 54) return [5, z - 36];
+  if (z <= 56) return [6, z - 54]; if (z <= 71) return [9, z - 54]; if (z <= 86) return [6, z - 68]; if (z <= 88) return [7, z - 86]; if (z <= 103) return [10, z - 86]; return [7, z - 100]; };
+let esel = 26, ecat = null;
+function renderPT() {
+  $("#elleg").innerHTML = Object.entries(D.elCats).map(([k, v]) => `<button class="chip${ecat === k ? " on" : ""}" data-ec="${k}" style="--c:${v[1]}"><i></i>${esc(v[0])}</button>`).join("");
+  $("#ptab").innerHTML = D.elements.map(el => { const [r, c] = elPos(el.z); return `<button class="el${D.elFacts[el.z] ? " f" : ""}${el.z === esel ? " on" : ""}${ecat && el.c !== ecat ? " dim" : ""}" data-z="${el.z}" style="grid-row:${r};grid-column:${c};--ec:${D.elCats[el.c][1]}" aria-label="${esc(el.n)}"><small>${el.z}</small>${el.sym}</button>`; }).join("") + `<div class="sp" style="grid-row:8;grid-column:1/-1"></div><div class="lens" id="lens"></div>`;
+  renderEl();
+}
+function renderEl() {
+  const el = D.elements[esel - 1], cat = D.elCats[el.c];
+  document.querySelectorAll("#ptab .el.on").forEach(b => b.classList.remove("on"));
+  const b = $(`#ptab [data-z="${esel}"]`); if (b) b.classList.add("on");
+  $("#elcard").style.setProperty("--ec", cat[1]);
+  $("#elcard").innerHTML = `<div class="big2"><span class="sym">${el.sym}</span><div><h3>${esc(el.n)}</h3><span class="mut small">Numero atomico ${el.z} · ${esc(cat[0])}</span></div><div class="elnav"><button data-ez="-1" aria-label="Elemento precedente"><svg class="ico"><use href="#i-left"/></svg></button><button data-ez="1" aria-label="Elemento successivo"><svg class="ico"><use href="#i-right"/></svg></button></div></div><p>${esc(D.elFacts[el.z] || "Gli elementi con il puntino hanno una curiosità: prova idrogeno, carbonio, ferro, oro o uranio.")}</p>`;
+}
+function lensAt(b) {
+  const L = $("#lens"), el = D.elements[+b.dataset.z - 1], pt = $("#ptab");
+  L.style.setProperty("--ec", D.elCats[el.c][1]);
+  L.innerHTML = `<small>${el.z}</small><b>${el.sym}</b><span>${esc(el.n)}</span>`;
+  const x = Math.max(0, Math.min(pt.clientWidth - 86, b.offsetLeft + b.offsetWidth / 2 - 43));
+  L.style.left = x + "px"; L.style.top = Math.max(-40, b.offsetTop - 92) + "px"; L.classList.add("on");
+}
+let ptDown = null, lensT = 0;
+const ptPick = e => { const t = document.elementFromPoint(e.clientX, e.clientY), b = t && t.closest("#ptab [data-z]"); if (!b) return; clearTimeout(lensT); lensAt(b); if (+b.dataset.z !== esel) { esel = +b.dataset.z; renderEl(); } };
+$("#ptab").addEventListener("pointerdown", e => { ptDown = e.pointerId; ptPick(e); });
+$("#ptab").addEventListener("pointermove", e => { if (ptDown === e.pointerId) ptPick(e); });
+const ptUp = () => { ptDown = null; clearTimeout(lensT); lensT = setTimeout(() => { const L = $("#lens"); if (L) L.classList.remove("on"); }, 700); };
+["pointerup", "pointercancel", "pointerleave"].forEach(t => $("#ptab").addEventListener(t, ptUp));
+$("#elcard").addEventListener("click", e => { const b = e.target.closest("[data-ez]"); if (!b) return; esel = Math.max(1, Math.min(D.elements.length, esel + +b.dataset.ez)); renderEl(); });
+$("#elleg").addEventListener("click", e => { const b = e.target.closest("[data-ec]"); if (!b) return; ecat = ecat === b.dataset.ec ? null : b.dataset.ec; renderPT(); });
+renderPT();
+let lsel = 0;
+function renderEarth() {
+  const cx = 160, cy = 165, R0 = 155;
+  const arc = r => `M${cx - r} ${cy} A${r} ${r} 0 0 1 ${cx + r} ${cy}Z`;
+  const rs = [1, 0.85, 0.55, 0.19];
+  $("#earthsvg").innerHTML = D.earth.map((l, i) => `<path d="${arc(R0 * rs[i])}" fill="${l.c}" data-l="${i}" opacity="${i === lsel ? 1 : 0.8}"/>`).join("") +
+    `<path d="${arc(R0 * rs[lsel])}" fill="none" stroke="var(--ink)" stroke-width="3" pointer-events="none"/>` +
+    D.earth.map((l, i) => { const r0 = R0 * rs[i], r1 = R0 * (rs[i + 1] || 0); return `<text x="${cx}" y="${cy - (i === 3 ? r0 / 2 : (r0 + r1) / 2) + 4}" text-anchor="middle">${esc(l.n)}</text>`; }).join("");
+  const l = D.earth[lsel];
+  $("#earthtxt").innerHTML = `<span class="mut small">${esc(l.k)}</span><h3>${esc(l.n)}</h3><p>${esc(l.d)}</p><div class="row" style="margin-top:10px;flex-wrap:wrap">${D.earth.map((x, i) => `<button class="chip${i === lsel ? " on" : ""}" data-l="${i}">${esc(x.n)}</button>`).join("")}</div>`;
+}
+document.addEventListener("click", e => { const b = e.target.closest("#v-scienza [data-l]"); if (!b) return; lsel = +b.getAttribute("data-l"); renderEarth(); });
+renderEarth();
+$("#body").innerHTML = D.body.map(b => `<div><span>${esc(b.n)}</span><b>${esc(b.k)}</b><p>${esc(b.d)}</p></div>`).join("");
+$("#scis").innerHTML = D.scientists.map(p => `<div class="sci"><span class="y">${esc(p.y)} · ${esc(p.f)}</span><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p></div>`).join("");
+$("#disc").innerHTML = D.discoveries.map(d => `<div><span class="y">${esc(d.y)}</span><h3>${esc(d.n)}</h3><span class="w">${esc(d.who)}</span><p>${esc(d.d)}</p></div>`).join("");
+
+/* ---------- arte, cinema, letteratura v4 ---------- */
+$("#works").innerHTML = D.works.map(w => `<div class="wrow"><b>${esc(w.t)}</b><span class="y">${esc(w.y)}</span><span class="m">${esc(w.a)} · ${esc(w.w)}</span></div>`).join("");
+$("#artists").innerHTML = D.artists.map(a => `<div class="person"><span class="y">${esc(a.y)}</span><h3>${esc(a.n)}</h3><p>${esc(a.d)}</p></div>`).join("");
+$("#dirs").innerHTML = D.directors.map(a => `<div class="person"><span class="y">${esc(a.y)}</span><h3>${esc(a.n)}</h3><span class="k">${esc(a.k)}</span><p>${esc(a.d)}</p></div>`).join("");
+$("#itcin").innerHTML = D.italianCinema.map(d => `<div><span class="y">${esc(d.y)}</span><h3>${esc(d.n)}</h3><p>${esc(d.d)}</p></div>`).join("");
+function renderMust() {
+  const seen = store.get("seen", []);
+  $("#must").innerHTML = D.mustWatch.map(([t, y, d], i) => `<label class="${seen.includes(i) ? "seen" : ""}"><input type="checkbox" id="mw${i}" data-mw="${i}"${seen.includes(i) ? " checked" : ""}><span><b>${esc(t)}</b><small>${y} · ${esc(d)}</small></span></label>`).join("");
+  $("#mustc").textContent = `Visti ${seen.length} di ${D.mustWatch.length}`;
+}
+$("#must").addEventListener("change", e => { const c = e.target.closest("[data-mw]"); if (!c) return; let seen = store.get("seen", []); const i = +c.dataset.mw; seen = c.checked ? [...new Set([...seen, i])] : seen.filter(x => x !== i); store.set("seen", seen); c.closest("label").classList.toggle("seen", c.checked); $("#mustc").textContent = `Visti ${seen.length} di ${D.mustWatch.length}`; });
+renderMust();
+$("#lmov").innerHTML = D.movements.map(d => `<div><span class="y" style="font-size:16px">${esc(d.y)}</span><h3>${esc(d.n)}</h3><span class="w">${esc(d.who)}</span><p>${esc(d.d)}</p></div>`).join("");
+$("#nobel").innerHTML = D.nobelIt.map(a => `<div class="person"><span class="y">Nobel ${a.y}</span><h3>${esc(a.n)}</h3><p>${esc(a.d)}</p></div>`).join("");
+
+/* ---------- storia del paese ---------- */
+let pa2 = null, terr = null;
+const loadTerr = () => terr || (terr = fetch("terr.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }));
+const PALC = ["var(--storia)", "var(--geo)", "var(--cin)", "var(--sci)"];
+function renderPaese() {
+  const box = $("#paesebox"), m = Object.values(M).find(x => x.a2 === pa2);
+  if (!m) { box.innerHTML = ""; return; }
+  const h = D.hist[pa2], cur = D.countries[pa2];
+  const nameRe = new RegExp("\\b" + m.n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
+  const evs = EV.filter(e => nameRe.test(e.t + " " + e.d)).slice(0, 10);
+  box.innerHTML = `<button class="back" data-go="mondo"><svg class="ico"><use href="#i-left"/></svg>Mondo</button>
+    <div class="phead">${flagImg(m.a2, "flagimg")}<div><p class="mut small">Storia · ${esc(m.sr || m.r)}</p><h1>${esc(m.n)}</h1></div></div>
+    <p class="intro">${esc(h ? h.i : `Questa pagina racconta la storia del territorio attraverso le mappe: chi ha governato questo territorio, epoca per epoca, dal 3000 a.C. a oggi.`)}</p>
+    ${h ? `<div class="sec"><h2>Le tappe principali</h2><span class="mut small">${h.e.length} tappe</span></div>
+    <div class="steps">${h.e.map(([y, t, d]) => `<div class="step"><span class="y">${fmtY(y)}</span><div class="b"><h3>${esc(t)}</h3><p>${esc(d)}</p>${y >= -3500 ? `<button class="chip lk" data-hy="${nearY(y)}"><svg class="ico" style="width:16px;height:16px"><use href="#i-globe"/></svg>Il mondo nel ${fmtY(nearY(y))}</button>` : ""}</div></div>`).join("")}</div>` : ""}
+    <div class="sec"><h2>Chi governava questo territorio</h2></div>
+    <p class="mut small" style="margin:-4px 0 8px">Dalle mappe storiche: le barre mostrano quanta parte dell'attuale ${esc(m.n)} era sotto ciascuno stato o popolo. Tocca una riga per vedere la mappa.</p>
+    <div class="rule" id="rule"><p class="mut">Carico le mappe&hellip;</p></div>
+    ${evs.length ? `<div class="sec"><h2>Nella linea del tempo</h2></div><div class="evl">${evs.map(e => `<button data-ev="${e.i}"><b>${esc(e.w || fmtY(e.y))}</b>${esc(e.t)}</button>`).join("")}</div>` : ""}
+    ${!h && cur ? `<div class="sec"><h2>Da sapere</h2></div><ul>${cur.f.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+    ${!h ? `<p class="mut small" style="margin-top:20px">Le tappe dettagliate sono disponibili per ${Object.keys(D.hist).length} paesi; per gli altri arriveranno con i prossimi contenuti.</p>` : ""}
+    <p class="credits">Confini storici approssimativi da historical-basemaps di André Ourednik (GPL-3.0).</p>`;
+  hydrate(box);
+  box.scrollTop = 0; $("#v-paese").scrollTop = 0;
+  loadTerr().then(T => {
+    const rows = T.t[pa2] || [], out = [];
+    rows.forEach((r, i) => {
+      const key = r.map(x => x[0] + "|" + x[1]).join(";");
+      const last = out[out.length - 1];
+      if (last && last.key === key) last.to = T.years[i]; else out.push({ key, from: T.years[i], to: T.years[i], r });
+    });
+    $("#rule").innerHTML = out.map(o => {
+      const tot = o.r.reduce((s, x) => s + x[2], 0);
+      return `<button class="rrow" data-hy="${o.from}"><span class="y">${o.from === o.to ? fmtY(o.from) : fmtY(o.from) + " – " + fmtY(o.to)}</span><span class="pol">${o.r.length ? `<span class="bar2">${o.r.map((x, j) => `<i style="width:${x[2]}%;background:${PALC[j]}"></i>`).join("")}</span><span class="nm">${o.r.map((x, j) => `<span><span style="color:${PALC[j]}">&#9679;</span> ${esc(hname(x[0]))}${x[1] ? ` <small>(${esc(hname(x[1]))})</small>` : ""}</span>`).join(", ")}</span>` : `<span class="nm mut">Nessun dato sulle mappe</span>`}</span></button>`;
+    }).join("");
+  }).catch(() => { $("#rule").innerHTML = `<p class="mut">Non riesco a caricare le mappe storiche.</p>`; });
+}
+$("#paesebox").addEventListener("click", e => {
+  const hy = e.target.closest("[data-hy]");
+  if (hy) { pendingHist = +hy.dataset.hy; go("mondo"); if (G) setMode("hist", pendingHist); return; }
+  const ev = e.target.closest("[data-ev]");
+  if (ev) { const x = EV.find(v => v.i === +ev.dataset.ev); if (!active.has(x.l)) setLanes(D.lanes.map(l => l.id)); go("storia"); setTimeout(() => select(x, true), 60); }
+});
+
+
+/* ---------- curiosità ---------- */
+const CUC = ["#a3d13a", "#f0a400", "#7d4dff", "#0f8f8a", "#ef427c"];
+const CU = (D.cur || []).flatMap((g, gi) => g.items.map((it, ii) => ({ g: gi, id: `${g.id}-${ii}`, t: it[0], s: it[1], d: it[2], o: it[3], k: norm(it.join(" ")) })));
+$("#n-cur") && ($("#n-cur").textContent = CU.length + " modi di dire, parole e perché");
+$("#cunav").innerHTML = (D.cur || []).map(g => `<button class="chip" data-to="cu-${g.id}">${esc(g.n)}</button>`).join("");
+function renderCur() {
+  const q = norm($("#cuq").value.trim());
+  let h = "", n = 0;
+  (D.cur || []).forEach((g, gi) => {
+    const its = CU.filter(c => c.g === gi && (!q || c.k.includes(q)));
+    if (!its.length) return;
+    n += its.length;
+    h += `<div class="cugrp" id="cu-${g.id}"><div class="sec"><h2>${esc(g.n)}</h2><span class="mut small">${its.length}</span></div><p>${esc(g.d)}</p><div class="cugrid">` +
+      its.map(c => `<button class="cu" data-cu="${c.id}" style="--cc:${CUC[gi % CUC.length]}" aria-expanded="false"><h3>${esc(c.t)}</h3>${c.s ? `<span class="tr">«${esc(c.s)}»</span>` : ""}<span class="tap">Tocca per scoprire</span><span class="cub"><span><b>Significa</b><p>${esc(c.d)}</p></span><span><b>Da dove viene</b><p>${esc(c.o)}</p></span></span></button>`).join("") + `</div></div>`;
+  });
+  $("#culist").innerHTML = h || `<p class="mut">Nessun risultato. Prova con un'altra parola.</p>`;
+  $("#cucount").textContent = q ? `${n} risultat${n === 1 ? "o" : "i"}` : "";
+  $("#cunav").style.display = q ? "none" : "";
+}
+$("#cuq").addEventListener("input", renderCur);
+$("#culist").addEventListener("click", e => { const b = e.target.closest("[data-cu]"); if (!b) return; const o = b.classList.toggle("open"); b.setAttribute("aria-expanded", o); });
+$("#curnd").addEventListener("click", () => {
+  if ($("#cuq").value) { $("#cuq").value = ""; renderCur(); }
+  const c = CU[Math.floor(Math.random() * CU.length)], b = $(`[data-cu="${c.id}"]`); if (!b) return;
+  b.classList.add("open"); b.setAttribute("aria-expanded", true); b.classList.remove("flash"); void b.offsetWidth; b.classList.add("flash");
+  b.scrollIntoView({ behavior: "smooth", block: "center" });
+});
+renderCur();
+
+
+/* ---------- geopolitica ---------- */
+let gpSel = null;
+async function renderGeo() {
+  const box = $("#gpbox");
+  if (!Object.keys(CNAME).length) { try { const w = await loadWorld(); Object.values(w.meta).forEach(m => { if (m.a2) CNAME[m.a2] = m.n; }); } catch (e) {} }
+  CNAME.PS = CNAME.PS || "Palestina"; CNAME.TW = CNAME.TW || "Taiwan"; CNAME.SD = CNAME.SD || "Sudan";
+  const flags = c => `<span class="fl">${c.map(a => flagImg(a, "")).join("")}</span>`;
+  if (!gpSel) {
+    box.innerHTML = `<button class="back" data-go="home"><svg class="ico"><use href="#i-left"/></svg>Esplora</button>
+      <div class="hero" style="--c:var(--geop)"><h1>Geopolitica</h1><p>Le crisi più importanti di oggi, spiegate partendo dalle radici: che cosa sta succedendo, perché è importante e la lunga storia dei rapporti tra i paesi coinvolti.</p></div>
+      <p class="gpupd">Situazione aggiornata a ${esc(D.geoUpd)}. Le crisi cambiano in fretta.</p>
+      <div class="gpl">${D.geo.map(g => `<button class="gpc" data-gp="${g.id}" style="--sc:${g.sc}">${flags(g.c)}<span class="gst">${esc(g.st)}</span><h3>${esc(g.n)}</h3><p>${esc(g.q)}</p></button>`).join("")}</div>`;
+  } else {
+    const g = D.geo.find(x => x.id === gpSel);
+    box.innerHTML = `<div class="gpd" style="--sc:${g.sc}"><button class="back" id="gpback"><svg class="ico"><use href="#i-left"/></svg>Geopolitica</button>
+      <div class="gphead">${flags(g.c)}<span class="gst">${esc(g.st)}</span><h1>${esc(g.n)}</h1><p>${esc(g.q)}</p></div>
+      <h2>Che cosa succede oggi</h2><div class="gpnow">${g.now.map(t => `<p>${esc(t)}</p>`).join("")}</div>
+      <h2>I nodi da sciogliere</h2><div class="gpkey">${g.key.map(t => { const i = t.indexOf(":"); return `<div>${i > 0 ? `<b>${esc(t.slice(0, i))}</b>${esc(t.slice(i))}` : esc(t)}</div>`; }).join("")}</div>
+      <h2>Le radici: la storia dei rapporti</h2><div class="steps gptl">${g.h.map(([y, t, d]) => `<div class="step"><span class="y">${esc(fmtY(y))}</span><div class="b"><h3>${esc(t)}</h3><p>${esc(d)}</p></div></div>`).join("")}</div>
+      <div class="gpacts">${g.c.length > 1 ? `<button class="btn" id="gpcmp">Confronta questi paesi nella storia</button>` : ""}<button class="chip" id="gptl">Vedi il periodo sulla linea del tempo</button></div>
+      <p class="gpnote">Situazione aggiornata a ${esc(D.geoUpd)}. I numeri sulle vittime vengono da fonti ufficiali e organizzazioni internazionali e possono essere contestati dalle parti in conflitto.</p></div>`;
+    $("#gpback").onclick = () => { gpSel = null; renderGeo(); $("#v-geopolitica").scrollTop = 0; };
+    const cb = $("#gpcmp"); if (cb) cb.onclick = () => { cmpSel = g.c.slice(0, 3); cmpPair = null; cmpType = null; go("storia"); setTimeout(cmpOpen, 50); };
+    $("#gptl").onclick = () => { go("storia"); setTimeout(() => { const y = g.h[g.h.length - 1][0], ev = EV.filter(e => e.y <= 2026).sort((a, b) => Math.abs(a.y - y) - Math.abs(b.y - y))[0]; if (ev) { if (!active.has(ev.l)) setLanes(D.lanes.map(l => l.id)); tlResize(); const f = fit(Math.max(-3000, g.h[0][0]), 2026); animTo(f.u, f.k); sel = ev; renderDetail(); } }, 80); };
+  }
+  hydrate(box);
+}
+$("#gpbox").addEventListener("click", e => { const b = e.target.closest("[data-gp]"); if (!b) return; gpSel = b.dataset.gp; renderGeo(); $("#v-geopolitica").scrollTop = 0; });
+
+/* ---------- quiz ---------- */
+const prog = () => store.get("prog", {});
+function drawWheel(svg, labels) {
+  const p = prog(), n = CATS.length;
+  let h = "";
+  CATS.forEach((c, i) => {
+    const a0 = (i / n) * 2 * Math.PI - Math.PI / 2, a1 = ((i + 1) / n) * 2 * Math.PI - Math.PI / 2, R = 46;
+    const pt = (a, r) => `${(Math.cos(a) * r).toFixed(2)} ${(Math.sin(a) * r).toFixed(2)}`;
+    const f = Math.min(1, (p[c.id] || 0) / 10), rf = 12 + (R - 12) * f;
+    h += `<path d="M0 0 L${pt(a0, R)} A${R} ${R} 0 0 1 ${pt(a1, R)}Z" fill="${c.c}" opacity=".18"/>`;
+    if (f > 0) h += `<path d="M0 0 L${pt(a0, rf)} A${rf} ${rf} 0 0 1 ${pt(a1, rf)}Z" fill="${c.c}"/>`;
+    h += `<path d="M0 0 L${pt(a0, R)}" stroke="var(--bg)" stroke-width="2.5"/>`;
+  });
+  h += `<circle r="10" fill="var(--bg)"/><circle r="46" fill="none" stroke="var(--line)" stroke-width="1.5"/>`;
+  svg.innerHTML = h;
+}
+let Q = null, qdiff = store.get("qdiff", "2");
+const DIFF = [["1", "Facile", [1, 0, 0], "Domande che quasi tutti conoscono: ottime per iniziare."], ["2", "Media", [1, 1, 0], "Il livello di una buona cultura generale."], ["3", "Difficile", [1, 1, 1], "Per chi vuole mettersi davvero alla prova."], ["rnd", "Casuale", [1, 0, 1], "Ogni domanda ha un livello a sorpresa: facile, media o difficile."]];
+const LVN = { 1: "Facile", 2: "Media", 3: "Difficile" };
+const capLevel = m => (m.r === "Europa" && m.area >= 40000) || m.area >= 1500000 ? 1 : (m.r !== "Europa" && m.area < 60000) || (m.r === "Europa" && m.area < 10000) ? 3 : 2;
+function quizHome() {
+  if (Q && Q.i < Q.list.length) return renderQ();
+  const p = prog(), tot = CATS.reduce((s, c) => s + Math.min(10, p[c.id] || 0), 0);
+  $("#quizbox").innerHTML = `<h1>Quiz</h1><p class="mut" style="margin-top:6px">Una sezione a parte per verificare cosa hai imparato esplorando. Ogni risposta giusta riempie lo spicchio della sua materia.</p>
+  <div class="qhome"><div class="qwheel"><svg viewBox="-50 -50 100 100" id="bigwheel" role="img" aria-label="Ruota delle materie"></svg><b>${tot} / ${CATS.length * 10}</b><div class="legend">${CATS.map(c => `<span style="--c:${c.c}"><i></i>${esc(c.n)} ${Math.min(10, p[c.id] || 0)}/10</span>`).join("")}</div></div>
+  <div class="modes">
+    <div class="diffbox"><h3>Difficoltà</h3><div class="diff" role="radiogroup" aria-label="Difficoltà">${DIFF.map(([k, n, dots]) => `<button role="radio" aria-checked="${qdiff === k}" class="${qdiff === k ? "on" : ""}" data-qd="${k}"><i>${dots.map(f => `<b class="${f ? "f" : ""}"></b>`).join("")}</i>${n}</button>`).join("")}</div><p class="diffnote">${esc(DIFF.find(d => d[0] === qdiff)[3])}</p></div>
+    <button class="mode" data-m="mix" style="--c:var(--ink)"><span class="sw" style="color:var(--bg)"><svg class="ico"><use href="#i-quiz"/></svg></span><span><b>Partita mista</b><small>10 domande da tutte le materie</small></span></button>
+    <button class="mode" data-m="cap" style="--c:var(--geo)"><span class="sw"><svg class="ico"><use href="#i-globe"/></svg></span><span><b>Capitali del mondo</b><small>10 domande su oltre 170 paesi</small></span></button>
+    ${CATS.map(c => `<button class="mode" data-m="${c.id}" style="--c:${c.c}"><span class="sw"><svg class="ico"><use href="#${ICON[c.id]}"/></svg></span><span><b>${esc(c.n)}</b><small>${D.quiz.filter(q => q.c === c.id && (qdiff === "rnd" || q.d === +qdiff)).length} domande${qdiff === "rnd" ? " di ogni livello" : ""}</small></span></button>`).join("")}
+  </div></div>`;
+  drawWheel($("#bigwheel"), true);
+}
+$("#quizbox").addEventListener("click", e => {
+  const dq = e.target.closest("[data-qd]"); if (dq) { qdiff = dq.dataset.qd; store.set("qdiff", qdiff); Q = null; return quizHome(); }
+  const m = e.target.closest("[data-m]"); if (m) return startQuiz(m.dataset.m);
+  const a = e.target.closest("[data-a]"); if (a && Q && !Q.done) return answer(+a.dataset.a);
+  if (e.target.closest("#qnext")) { Q.i++; Q.done = false; return Q.i < Q.list.length ? renderQ() : renderEnd(); }
+  if (e.target.closest("#qhome")) { Q = null; quizHome(); }
+  if (e.target.closest("#qagain")) startQuiz(Q.mode);
+});
+async function startQuiz(mode) {
+  let list;
+  if (mode === "cap") {
+    $("#quizbox").innerHTML = `<p class="mut">Carico i paesi&hellip;</p>`;
+    try {
+      const w = await loadWorld(), all = Object.values(w.meta).filter(m => m.cap && m.r !== "Antartide");
+      const pool = qdiff === "rnd" ? all : all.filter(m => capLevel(m) === +qdiff);
+      list = shuffle(pool).slice(0, 10).map(m => {
+        const d = capLevel(m), sub = all.filter(o => o !== m && o.sr === m.sr), reg = all.filter(o => o !== m && o.r === m.r), oth = all.filter(o => o !== m && o.r !== m.r);
+        const src = d === 1 ? oth : d === 3 && sub.length >= 3 ? sub : reg.length >= 3 ? reg : all.filter(o => o !== m);
+        return { c: "geografia", d, q: `Qual è la capitale di ${m.n}?`, a: [m.cap, ...shuffle(src).slice(0, 3).map(o => o.cap)], x: `${m.n} · ${m.sr || m.r}` }; });
+    } catch (e) { $("#quizbox").innerHTML = `<p>Non riesco a caricare i paesi.</p><button class="btn" id="qhome">Torna ai quiz</button>`; Q = { list: [], i: 0, mode }; return; }
+  } else {
+    const base = (mode === "mix" ? D.quiz : D.quiz.filter(q => q.c === mode));
+    if (qdiff === "rnd") list = shuffle(base).slice(0, 10);
+    else { const lv = base.filter(q => q.d === +qdiff); list = shuffle(lv).slice(0, 10); if (list.length < 10) list = list.concat(shuffle(base.filter(q => !list.includes(q) && Math.abs(q.d - +qdiff) === 1)).slice(0, 10 - list.length)); }
+  }
+  Q = { mode, list: list.map(q => ({ ...q, o: shuffle(q.a.map((t, j) => ({ t, ok: j === 0 }))) })), i: 0, score: 0, done: false };
+  renderQ();
+}
+function renderQ() {
+  const q = Q.list[Q.i], c = catOf(q.c);
+  $("#quizbox").innerHTML = `<div class="play" style="--c:${c.c}"><button class="back" id="qhome"><svg class="ico"><use href="#i-left"/></svg>Esci</button>
+  <div class="bar"><i style="width:${(Q.i / Q.list.length) * 100}%"></i></div>
+  <div class="qcard ${q.c}"><small>${esc(c.n)} · domanda ${Q.i + 1} di ${Q.list.length}${q.d ? `<span class="lvl">${LVN[q.d]}</span>` : ""}</small><h2>${esc(q.q)}</h2></div>
+  <div class="ans">${q.o.map((o, j) => `<button data-a="${j}">${esc(o.t)}</button>`).join("")}</div>
+  <div class="expl" id="expl"></div></div>`;
+}
+function answer(j) {
+  const q = Q.list[Q.i], ok = q.o[j].ok; Q.done = true;
+  document.querySelectorAll("[data-a]").forEach((b, i) => { if (q.o[i].ok) b.classList.add("ok"); else if (i === j) b.classList.add("no"); b.disabled = true; });
+  if (ok) { Q.score++; const p = prog(); p[q.c] = (p[q.c] || 0) + 1; store.set("prog", p); }
+  const ex = $("#expl"); ex.style.display = "block";
+  ex.innerHTML = `<b>${ok ? "Esatto!" : "Risposta giusta: " + esc(q.a[0])}</b><p class="mut small" style="margin-top:4px">${esc(q.x || "")}</p><button class="btn" id="qnext">${Q.i + 1 < Q.list.length ? "Avanti" : "Vedi il risultato"}</button>`;
+}
+function renderEnd() {
+  const s = Q.score, n = Q.list.length, msg = s === n ? "Perfetto, nessun errore." : s >= n * 0.7 ? "Ottimo lavoro." : s >= n * 0.4 ? "Buona base: esplora un po' e riprova." : "Un buon punto di partenza: le sezioni Esplora ti aspettano.";
+  $("#quizbox").innerHTML = `<div class="play" style="text-align:center;padding-top:30px"><p class="mut">Risultato · ${qdiff === "rnd" ? "difficoltà casuale" : "livello " + LVN[qdiff].toLowerCase()}</p><div class="score">${s}/${n}</div><h2 style="margin-top:10px">${msg}</h2><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" id="qagain">Rigioca</button><button class="btn" id="qhome" style="background:var(--card);color:var(--ink)">Torna ai quiz</button></div></div>`;
+}
+
+route();
+}
+</script>
+</body>
+</html>
