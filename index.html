@@ -66,7 +66,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .tile p{font-size:14px;opacity:.92;position:relative}
 .tile svg.art{position:absolute;inset:0;width:100%;height:100%}
 .tile.storia{--c:var(--storia);color:#2a1c00}
-.tile.geo{--c:var(--geo)}.tile.sci{--c:var(--sci)}.tile.cin{--c:var(--cin)}.tile.arte{--c:var(--arte)}
+.tile.geo{--c:var(--geo)}.tile.scie{--c:var(--sci)}.tile.cin{--c:var(--cin)}.tile.arte{--c:var(--arte)}
 .sec{margin:8px 0 12px;display:flex;justify-content:space-between;align-items:baseline;gap:12px}
 .cards{display:flex;gap:12px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
 .cards::-webkit-scrollbar{display:none}
@@ -108,7 +108,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 #v-storia .th h1{font-size:22px!important;line-height:1.1}
 #v-storia .th .chip{min-height:32px;padding:0 12px;font-size:13.5px}
 #v-storia .th .seg button{min-height:30px;padding:0 12px;font-size:13.5px}
-#v-storia.v #eras{display:none}
+#eras{display:none!important}
 .erav{position:absolute;left:0;width:22px;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:11.5px;font-weight:600;color:var(--storia-ink);writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;cursor:pointer}
 .erav:nth-child(odd){background:color-mix(in srgb,var(--storia) 22%,transparent)}
 .erav:nth-child(even){background:color-mix(in srgb,var(--storia) 10%,transparent)}
@@ -142,6 +142,38 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 /* etichette paesi sul globo */
 .glbl{font:600 11px/1.1 Inter,sans-serif;color:#fff;letter-spacing:.01em;text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 6px rgba(0,0,0,.7);white-space:nowrap;pointer-events:none;transition:opacity .25s}
 .glbl.b{font-size:13px;font-weight:700}
+
+/* navigazione linea del tempo */
+.eranav{position:relative;height:34px;border-radius:12px;overflow:hidden;display:flex;background:var(--card);touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
+.eranav .es{position:relative;height:100%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--storia-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 3px;border-right:1px solid var(--bg)}
+.eranav .es:nth-child(odd){background:color-mix(in srgb,var(--storia) 20%,transparent)}
+.eranav .es:nth-child(even){background:color-mix(in srgb,var(--storia) 9%,transparent)}
+.eranav .es.cur{color:var(--ink)}
+.enwin{position:absolute;top:2px;bottom:2px;border-radius:9px;border:2.5px solid var(--ink);box-shadow:0 0 0 2px var(--bg);pointer-events:none;min-width:8px;transition:none}
+.ynow{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:6;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:18px;padding:6px 14px;font:700 15px Sora,Inter,sans-serif;white-space:nowrap;opacity:0;transition:opacity .35s}
+.ynow small{font:600 12px Inter,sans-serif;opacity:.75;margin-left:6px}
+.ynow.on{opacity:.94;transition:opacity .1s}
+.erab{position:absolute;left:0;right:0;pointer-events:none}
+.erab:nth-of-type(odd){background:linear-gradient(90deg,color-mix(in srgb,var(--storia) 10%,transparent),transparent 70%)}
+.erab:nth-of-type(even){background:linear-gradient(90deg,color-mix(in srgb,var(--storia) 4%,transparent),transparent 70%)}
+.erab::before{content:"";position:absolute;left:0;right:0;top:0;border-top:1px solid color-mix(in srgb,var(--storia) 35%,transparent)}
+.erawm{position:absolute;right:10px;z-index:0;font:800 30px/1 Sora,Inter,sans-serif;letter-spacing:-.02em;color:color-mix(in srgb,var(--storia) 22%,transparent);pointer-events:none;white-space:nowrap;text-transform:uppercase}
+.spine{position:absolute;top:0;bottom:0;width:2px;background:linear-gradient(var(--line),color-mix(in srgb,var(--storia) 60%,var(--line)),var(--line))}
+.tickv2{position:absolute;left:0;height:0;pointer-events:none}
+.tickv2 b{position:absolute;right:9px;top:-8px;font-size:10.5px;letter-spacing:-.1px;font-weight:600;color:var(--mut);white-space:nowrap;line-height:16px}
+.tickv2 i{position:absolute;right:0;top:-1px;width:7px;height:2px;background:var(--mut);opacity:.6}
+.tlguide{display:none;position:absolute;left:12px;right:12px;bottom:12px;z-index:25;background:var(--bg);border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.35);padding:18px 18px 14px;max-height:80%;overflow-y:auto}
+.tlguide.on{display:block;animation:gup .35s ease-out}
+@keyframes gup{from{transform:translateY(20px);opacity:0}}
+.tlguide h3{font:700 19px Sora,Inter,sans-serif;margin-bottom:10px}
+.tlguide ul{list-style:none;display:grid;gap:12px;padding:0;margin:0}
+.tlguide li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;align-items:start;font-size:14.5px;line-height:1.4}
+.tlguide .gi{width:38px;height:38px;border-radius:12px;background:color-mix(in srgb,var(--storia) 22%,transparent);display:grid;place-items:center;color:var(--storia-ink)}
+.tlguide .gi svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.gbtns{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
+.gbtns .btn{margin:0}
+.gnever{min-height:44px;padding:0 12px;color:var(--mut);font-weight:600;font-size:14px}
+@media(min-width:900px){.tlguide{left:auto;right:20px;width:420px}}
 /* mondo */
 #v-mondo{background:#050913;color:#eef2fa;position:relative}
 #v-mondo.on{display:block;overflow:hidden}
@@ -532,7 +564,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
         </svg>
         <h2>Geografia</h2><p>Il mondo in 3D</p>
       </button>
-      <button class="tile sci" data-go="scienza">
+      <button class="tile scie" data-go="scienza">
         <svg class="art" viewBox="0 0 200 150" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="150" cy="45" r="28" fill="#ffffffcc"/><ellipse cx="150" cy="45" rx="56" ry="12" fill="none" stroke="#fff" stroke-width="3" transform="rotate(-15 150 45)"/><circle cx="60" cy="30" r="6" fill="#ffffff88"/><circle cx="95" cy="70" r="4" fill="#ffffff88"/></svg>
         <h2>Scienza</h2><p>Pianeti e scoperte</p>
       </button>
@@ -575,17 +607,29 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   <div class="th">
     <div class="top"><div><h1 style="font-size:26px">Linea del tempo</h1><span class="mut small" id="tlcount"></span></div><div class="tbtns"><button class="ibtn" id="tsbtn" aria-label="Cerca un evento"><svg class="ico"><use href="#i-search"/></svg></button><div class="seg"><button class="on" data-tm="line">Linea</button><button data-tm="list">Elenco</button></div></div></div>
     <div class="tsrow" id="tsrow"><div class="cusearch"><svg class="ico"><use href="#i-search"/></svg><input id="tsq" type="search" placeholder="Cerca un evento: Napoleone, peste, Cina…" autocomplete="off" aria-label="Cerca un evento"></div><button class="ibtn" id="tsx" aria-label="Chiudi la ricerca"><svg class="ico"><use href="#i-x"/></svg></button></div>
-    <div class="row" id="eras"></div>
+    <div class="row" id="eras" hidden></div>
+    <div class="eranav" id="eranav" aria-label="Epoche: tocca per saltare, trascina per scorrere"></div>
     <div class="row" id="lanes"></div>
   </div>
   <div class="tl" id="tl">
     <div id="tlin"></div>
     <div class="zoom"><button id="zin" aria-label="Avvicina">+</button><button id="zout" aria-label="Allontana">&minus;</button></div>
-    <div class="hint" id="hint">Trascina per muoverti, pizzica per zoomare</div>
+    <div class="hint" id="hint" hidden></div>
+    <div class="ynow" id="ynow"></div>
   </div>
   <div class="detail" id="detail"></div>
   <div class="tlist" id="tlist"></div>
   <div class="tres" id="tres"></div>
+  <div class="tlguide" id="tlguide" role="dialog" aria-label="Come muoverti nella linea del tempo">
+    <h3>Come viaggiare nel tempo</h3>
+    <ul>
+      <li><span class="gi"><svg viewBox="0 0 24 24"><path d="M12 3v18M7 8l5-5 5 5M7 16l5 5 5-5"/></svg></span><span><b>Scorri su e giù</b> per andare avanti e indietro nella storia. Con uno slancio la linea continua da sola.</span></li>
+      <li><span class="gi"><svg viewBox="0 0 24 24"><path d="M5 5l5 5M19 19l-5-5M5 5v4M5 5h4M19 19v-4M19 19h-4"/></svg></span><span><b>Pizzica, fai doppio tocco o usa + e −</b> per zoomare: più ti avvicini, più eventi compaiono.</span></li>
+      <li><span class="gi"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="6" rx="3"/><rect x="9" y="7" width="6" height="10" rx="2"/></svg></span><span><b>La barra delle epoche</b> in alto ti dice dove sei: toccala per saltare, trascinala per scorrere veloce.</span></li>
+      <li><span class="gi"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="3"/><path d="M13 9h8M13 15h6"/></svg></span><span><b>Tocca un evento</b> per leggerlo. Il numero <b>+N</b> indica altri eventi vicini: toccalo per avvicinarti.</span></li>
+    </ul>
+    <div class="gbtns"><button class="btn" id="tlgok">Ho capito</button><button class="gnever" id="tlgnever">Non mostrarlo più</button></div>
+  </div>
   <div class="cmp" id="cmp" aria-label="Confronta paesi">
     <div class="wrap">
       <button class="back" id="cmpx"><svg class="ico"><use href="#i-left"/></svg>Linea del tempo</button>
@@ -767,7 +811,7 @@ function route() {
   document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
   const tab = v === "paese" ? "mondo" : ["storia", "mondo", "quiz"].includes(v) ? v : "home";
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.go === tab));
-  if (v === "storia") { tlResize(); if (!shown.storia) { shown.storia = 1; setTimeout(() => $("#hint").style.opacity = 0, 3500); } }
+  if (v === "storia") { tlResize(); setTimeout(showGuide, 350); }
   if (v === "mondo") initGlobe();
   if (v === "quiz") quizHome();
   if (v === "home") drawWheel($("#miniwheel"), false);
@@ -816,6 +860,7 @@ const mctx = document.createElement("canvas").getContext("2d");
 const tw = (t, px) => { mctx.font = `500 ${px}px Inter, system-ui, sans-serif`; return mctx.measureText(t).width; };
 function draw() {
   clampView();
+  navUpd();
   if (vert) return drawV();
   const lanes = D.lanes.filter(l => active.has(l.id));
   const n = Math.max(1, lanes.length), lh = Math.max(64, (H - TOP) / n);
@@ -869,15 +914,16 @@ const LOD = { 1: 0, 2: 0.45, 3: 1.6 };
 const lodOK = e => e === sel || k / (2060 - e.y) >= LOD[e.p || 2];
 function drawV() {
   const lanes = D.lanes.filter(l => active.has(l.id));
-  const ERW = 22, R0 = ERW + 52, CW = lanes.length > 4 ? 12 : 16, R1 = R0 + lanes.length * CW, LX = R1 + 12, LW = W - LX - 8;
+  const ERW = 0, R0 = ERW + 78, CW = lanes.length > 4 ? 12 : 16, R1 = R0 + lanes.length * CW, LX = R1 + 12, LW = W - LX - 8;
   const colX = id => R0 + lanes.findIndex(l => l.id === id) * CW + CW / 2;
   let h = "";
   D.eras.forEach((e, i) => {
-    const a = Math.max(0, X(e.a)), b = Math.min(H, X(e.b));
-    if (b > a) h += `<div class="erav" data-era="${i}" style="top:${a}px;height:${b - a}px">${b - a > tw(e.n, 11.5) + 16 ? esc(e.n) : ""}</div>`;
+    const ra = X(e.a), rb = X(e.b), a = Math.max(0, ra), b = Math.min(H, rb);
+    if (b > a) { h += `<div class="erab" style="top:${a}px;height:${b - a}px"></div>`; if (b - a > 46) h += `<div class="erawm" style="top:${Math.min(b - 36, Math.max(a, 0) + 8)}px">${esc(e.n)}</div>`; }
   });
+  h += `<div class="spine" style="left:${R0 - 10}px"></div>`;
   const acc = [];
-  for (const t of ticksAll) { const y = X(t.y); if (y < 8 || y > H - 8) continue; if (acc.every(o => Math.abs(o - y) > 42)) { acc.push(y); h += `<div class="tickv" style="top:${y}px"><b>${fmtY(t.y)}</b></div>`; } }
+  for (const t of ticksAll) { const y = X(t.y); if (y < 8 || y > H - 8) continue; if (acc.every(o => Math.abs(o - y) > 40)) { acc.push(y); h += `<div class="tickv2" style="top:${y}px;width:${R0 - 10}px"><b>${t.y === 1 ? "1 d.C." : fmtY(t.y)}</b><i></i></div>`; } }
   lanes.forEach(l => h += `<div class="colv" style="left:${colX(l.id)}px;--lc:${LC[l.id]}"></div>`);
   const all = EV.filter(e => active.has(e.l)).map(e => ({ e, y: X(e.y) })).filter(o => o.y > -30 && o.y < H + 30);
   const vis = all.filter(o => lodOK(o.e)), lodHid = all.filter(o => !lodOK(o.e));
@@ -930,13 +976,13 @@ function animTo(tu, tk) {
   const step = now => { const p = Math.min(1, (now - t0) / dur), e = 1 - (1 - p) ** 3; k = Math.exp(lk0 + (lk1 - lk0) * e); const cu = su + L / sk / 2, tc = tu + L / tk / 2, c = cu + (tc - cu) * e; u0 = c - L / k / 2; draw(); if (p < 1) anim = requestAnimationFrame(step); };
   anim = requestAnimationFrame(step);
 }
-const pts = new Map(); let moved = 0, last = null;
-tl.addEventListener("pointerdown", e => { if (e.target.closest(".zoom")) return; tl.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = 0; last = null; cancelAnimationFrame(anim); });
+const pts = new Map(); let moved = 0, last = null, vel = 0, vt = 0, fling = 0, lastTap = null;
+tl.addEventListener("pointerdown", e => { if (e.target.closest(".zoom")) return; tl.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = 0; last = null; vel = 0; vt = performance.now(); cancelAnimationFrame(anim); cancelAnimationFrame(fling); if (guide.classList.contains("on")) guide.classList.remove("on"); });
 tl.addEventListener("pointermove", e => {
   if (!pts.has(e.pointerId)) return;
   const p = pts.get(e.pointerId), dx = e.clientX - p.x, dy = e.clientY - p.y;
   moved += Math.abs(dx) + Math.abs(dy);
-  if (pts.size === 1) { u0 -= (vert ? dy : dx) / k; req(); }
+  if (pts.size === 1) { const d = vert ? dy : dx, now = performance.now(), dt = Math.max(1, now - vt); u0 -= d / k; req(); vel = 0.75 * (d / dt) + 0.25 * vel; vt = now; }
   p.x = e.clientX; p.y = e.clientY;
   if (pts.size === 2) {
     const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y), rc = tl.getBoundingClientRect(), mx = vert ? (a.y + b.y) / 2 - rc.top : (a.x + b.x) / 2 - rc.left;
@@ -946,8 +992,18 @@ tl.addEventListener("pointermove", e => {
 });
 const up = e => {
   if (!pts.has(e.pointerId)) return;
+  const wasPinch = pts.size > 1;
   pts.delete(e.pointerId); last = null;
-  if (moved < 8 && pts.size === 0) { const el = document.elementFromPoint(e.clientX, e.clientY); const cl = el && el.closest("[data-cx]"); if (cl) { zoomAt(+cl.dataset.cx, 2.6); return; } const er = el && el.closest(".erav"); if (er) { const r = D.eras[+er.dataset.era], f = fit(r.a, Math.min(r.b, 2028)); animTo(f.u, f.k); return; } const t = el && el.closest("[data-i]"); if (t) select(EV.find(v => v.i === +t.dataset.i), false); }
+  if (moved >= 8 && pts.size === 0 && !wasPinch && Math.abs(vel) > 0.25 && performance.now() - vt < 80) {
+    let v = vel, t0 = performance.now();
+    const stepF = now => { const dt = now - t0; t0 = now; u0 -= v * dt / k; v *= Math.pow(0.94, dt / 16); draw(); if (Math.abs(v) > 0.03) fling = requestAnimationFrame(stepF); };
+    fling = requestAnimationFrame(stepF); return;
+  }
+  if (moved < 8 && pts.size === 0) {
+    const now = performance.now(), rc = tl.getBoundingClientRect(), pos = vert ? e.clientY - rc.top : e.clientX - rc.left;
+    const onItem = document.elementFromPoint(e.clientX, e.clientY)?.closest("[data-i],[data-cx]");
+    if (!onItem && lastTap && now - lastTap.t < 320 && Math.abs(lastTap.p - pos) < 40) { lastTap = null; const ua = u0 + pos / k, tk = k * 2.2; const L0 = L; animTo(ua - pos / tk, tk); return; }
+    lastTap = { t: now, p: pos }; const el = document.elementFromPoint(e.clientX, e.clientY); const cl = el && el.closest("[data-cx]"); if (cl) { zoomAt(+cl.dataset.cx, 2.6); return; } const er = el && el.closest(".erav"); if (er) { const r = D.eras[+er.dataset.era], f = fit(r.a, Math.min(r.b, 2028)); animTo(f.u, f.k); return; } const t = el && el.closest("[data-i]"); if (t) select(EV.find(v => v.i === +t.dataset.i), false); }
 };
 tl.addEventListener("pointerup", up); tl.addEventListener("pointercancel", up);
 tl.addEventListener("wheel", e => { e.preventDefault(); const rc = tl.getBoundingClientRect(); if (vert) { if (e.ctrlKey) zoomAt(e.clientY - rc.top, Math.exp(-e.deltaY * 0.01)); else { u0 += e.deltaY / k; req(); } return; } const px = e.clientX - rc.left; if (e.ctrlKey || Math.abs(e.deltaY) > Math.abs(e.deltaX)) zoomAt(px, Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0018))); else { u0 += e.deltaX / k; req(); } }, { passive: false });
@@ -1021,6 +1077,47 @@ document.querySelectorAll("[data-tm]").forEach(b => b.onclick = () => {
 });
 $("#tlist").addEventListener("click", e => { const b = e.target.closest("[data-li]"); if (!b) return; const ev = EV.find(v => v.i === +b.dataset.li); lopen = lopen === ev ? null : ev; sel = ev; b.classList.toggle("on", lopen === ev); document.querySelectorAll("#tlist .li.on").forEach(x => { if (x !== b) x.classList.remove("on"); }); renderDetail(); });
 
+
+
+/* barra delle epoche, anno corrente, guida */
+const EN = $("#eranav");
+/* segmenti quasi uguali: mappa a tratti tra posizione nella barra e tempo */
+const ENW = D.eras.map((e, i) => i === D.eras.length - 1 ? 1.3 : 1), ENT = ENW.reduce((a, b) => a + b, 0);
+const ENB = D.eras.map(e => U(Math.max(e.a, -340000))).concat([UMAX]); ENB[0] = UMIN;
+const ENX = ENW.reduce((acc, w) => (acc.push(acc[acc.length - 1] + w / ENT), acc), [0]);
+const fOfU = u => { if (u <= ENB[0]) return 0; for (let i = 0; i < ENW.length; i++) if (u < ENB[i + 1]) return ENX[i] + (u - ENB[i]) / (ENB[i + 1] - ENB[i]) * (ENX[i + 1] - ENX[i]); return 1; };
+const uOfF = f => { f = Math.max(0, Math.min(1, f)); for (let i = 0; i < ENW.length; i++) if (f <= ENX[i + 1]) return ENB[i] + (f - ENX[i]) / (ENX[i + 1] - ENX[i]) * (ENB[i + 1] - ENB[i]); return UMAX; };
+const uOfX = x => uOfF(x / EN.clientWidth);
+EN.innerHTML = D.eras.map((e, i) => `<div class="es" data-en="${i}" style="width:${ENW[i] / ENT * 100}%">${esc(e.n.replace("Età ", "").replace(/^./, c => c.toUpperCase()))}</div>`).join("") + `<div class="enwin" id="enwin"></div>`;
+let ynT = 0, navReady = false;
+function navUpd() {
+  const w = EN.clientWidth; if (!w) return;
+  const a = fOfU(u0) * w, b = fOfU(u0 + L / k) * w, ww = Math.max(8, b - a);
+  const win = $("#enwin"); win.style.left = Math.max(0, Math.min(w - ww, a)) + "px"; win.style.width = ww + "px";
+  const uc = u0 + L / 2 / k, yc = 2060 - Math.exp(-uc), span = Math.exp(-u0) - Math.exp(-(u0 + L / k));
+  const era = D.eras.find(r => yc >= r.a && yc < r.b);
+  EN.querySelectorAll(".es").forEach((el, i) => el.classList.toggle("cur", D.eras[i] === era));
+  if (!navReady) { navReady = true; return; }
+  const g = Math.pow(10, Math.floor(Math.log10(Math.max(1, (2060 - yc) / 4)))), yr = Math.round(yc / g) * g;
+  const yn = $("#ynow"); yn.innerHTML = `${esc(yr === 0 ? "1" : fmtY(yr))}<small>${esc(era ? era.n : "")}</small>`;
+  yn.classList.add("on"); clearTimeout(ynT); ynT = setTimeout(() => yn.classList.remove("on"), 900);
+}
+let enDown = null;
+EN.addEventListener("pointerdown", e => { EN.setPointerCapture(e.pointerId); enDown = { x: e.clientX, m: 0 }; cancelAnimationFrame(anim); cancelAnimationFrame(fling); });
+EN.addEventListener("pointermove", e => {
+  if (!enDown) return; enDown.m += Math.abs(e.clientX - enDown.x); enDown.x = e.clientX;
+  if (enDown.m > 5) { const x = e.clientX - EN.getBoundingClientRect().left; u0 = uOfX(x) - L / 2 / k; req(); }
+});
+EN.addEventListener("pointerup", e => {
+  if (enDown && enDown.m <= 5) { const fx = (e.clientX - EN.getBoundingClientRect().left) / EN.clientWidth, i = Math.max(0, ENX.findIndex(v => v > fx) - 1); { const r = D.eras[Math.min(i, D.eras.length - 1)], f = fit(r.a, Math.min(r.b, 2028)); animTo(f.u, f.k); } }
+  enDown = null;
+});
+EN.addEventListener("pointercancel", () => enDown = null);
+const guide = $("#tlguide");
+let guideSeen = false;
+function showGuide() { if (guideSeen || store.get("tlguide-off", false)) return; guideSeen = true; guide.classList.add("on"); }
+$("#tlgok").onclick = () => guide.classList.remove("on");
+$("#tlgnever").onclick = () => { store.set("tlguide-off", true); guide.classList.remove("on"); };
 
 /* ricerca eventi */
 const evKey = e => (e.k = e.k || norm([e.t, e.d, e.w || "", fmtY(e.y), D.lanes.find(l => l.id === e.l).n].join(" ")));
