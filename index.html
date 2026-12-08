@@ -123,6 +123,41 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .labv.p3 b{font-weight:500}
 .dotv.sel{width:16px;height:16px;margin:-8px 0 0 -8px;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--lc);z-index:4}
 .tlsvg{position:absolute;inset:0;pointer-events:none;z-index:1}
+.erab2{position:absolute;left:0;right:0;pointer-events:none;background:color-mix(in srgb,var(--storia) 3%,transparent)}
+.erab2.alt{background:color-mix(in srgb,var(--storia) 8%,transparent)}
+.erald{position:absolute;left:0;right:0;height:0;border-top:1px dashed color-mix(in srgb,var(--storia) 45%,transparent);pointer-events:none}
+.erav2{position:absolute;left:0;display:flex;align-items:flex-start;justify-content:center;pointer-events:none;background:color-mix(in srgb,var(--storia) 16%,transparent);overflow:hidden}
+.erav2 span{position:sticky;top:0;writing-mode:vertical-rl;transform:rotate(180deg);font:700 10.5px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--storia-ink);padding:10px 0;white-space:nowrap}
+.tlspine{position:absolute;top:0;bottom:0;width:2px;background:color-mix(in srgb,var(--ink) 22%,transparent);pointer-events:none}
+.tickv3{position:absolute;height:0;pointer-events:none}
+.tickv3 b{position:absolute;right:10px;top:-8px;font-size:10.5px;letter-spacing:-.1px;font-weight:600;color:var(--mut);white-space:nowrap;line-height:16px}
+.tickv3::after{content:"";position:absolute;right:0;top:-1px;width:7px;height:2px;background:color-mix(in srgb,var(--ink) 30%,transparent)}
+.hidv{position:absolute;width:6px;height:2px;margin:-1px 0 0 -3px;background:color-mix(in srgb,var(--ink) 22%,transparent);border-radius:1px;pointer-events:none}
+.dotv2{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--lc);box-shadow:0 0 0 2.5px var(--bg);z-index:2}
+.dotv2.p1{width:13px;height:13px;margin:-6.5px 0 0 -6.5px}
+.dotv2.p3{width:8px;height:8px;margin:-4px 0 0 -4px}
+.dotv2.sel{width:16px;height:16px;margin:-8px 0 0 -8px;box-shadow:0 0 0 2.5px var(--bg),0 0 0 5px var(--lc);z-index:4}
+.labv2{position:absolute;z-index:3;display:flex;align-items:center;gap:8px;padding:0 6px 0 11px;border-radius:12px;background:var(--card);cursor:pointer;overflow:hidden}
+.labv2::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--lc)}
+.labv2 .tx{flex:1;min-width:0;line-height:1.2}
+.labv2 small{display:block;font-size:11.5px;color:var(--mut);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:2px}
+.labv2 small em,.labv2 b em{font-style:normal;font-weight:700;color:var(--lc);margin-right:6px}
+.labv2 b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.labv2.p1{background:color-mix(in srgb,var(--lc) 9%,var(--card))}
+.labv2.p1 b{font-size:15.5px;font-weight:700}
+.labv2.p3{background:transparent;border:1px solid var(--line)}
+.labv2.p3::before{width:3px}
+.labv2.p3 b{font-size:13px;font-weight:500;color:color-mix(in srgb,var(--ink) 85%,transparent)}
+.labv2.p3 b em{font-size:12px}
+.labv2.sel{background:color-mix(in srgb,var(--lc) 24%,var(--bg));box-shadow:0 0 0 2px var(--lc)}
+.detail:not(.open) #toyear,.detail:not(.open) #tomap{display:none}
+.tlempty{position:absolute;z-index:3;display:grid;gap:6px;padding:14px;border-radius:16px;background:var(--card);border:1px dashed var(--line)}
+.tlempty b{font-size:15px}
+.tlempty span{font-size:12.5px;color:var(--mut)}
+.tlempty button{text-align:left;font-size:13.5px;font-weight:600;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--lc) 12%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tlempty button em{font-style:normal;color:var(--lc);margin:0 4px}
+.more2{flex:none;height:24px;min-width:28px;padding:0 7px;border-radius:12px;background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--mut);font:600 11.5px Inter,sans-serif;display:grid;place-items:center}
+
 .labv{position:absolute;z-index:3;display:flex;align-items:center;gap:6px;height:38px;padding:0 6px 0 9px;border-radius:9px;background:var(--card);border-left:3px solid var(--lc);cursor:pointer}
 .labv .tx{flex:1;min-width:0;line-height:1.2}
 .labv small{display:block;font-size:11px;color:var(--lc);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -894,7 +929,9 @@ const UMIN = U(-340000), UMAX = U(2032);
 let W = 300, H = 300, L = 300, vert = false, u0 = U(-3500), k = 60, sel = EV.find(e => e.y === 1492), active = new Set(D.lanes.map(l => l.id));
 const TOP = 50;
 function clampView() {
-  const kMin = L / (UMAX - UMIN), kMax = L / (U(2030) - U(2010));
+  /* zoom massimo: circa 6 anni sullo schermo, in qualunque epoca */
+  const uc = u0 + L / 2 / k, yc = Math.min(2026, 2060 - Math.exp(-uc));
+  const kMin = L / (UMAX - UMIN), kMax = Math.max(L / (U(2030) - U(2010)), L * (2060 - yc) / 6);
   k = Math.max(kMin, Math.min(kMax, k));
   u0 = Math.max(UMIN, Math.min(UMAX - L / k, u0));
 }
@@ -902,18 +939,16 @@ function fit(a, b) { const m = 0.06; const ua = U(a), ub = U(b), span = ub - ua;
 let raf = 0;
 const req = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); };
 const X = y => (U(y) - u0) * k;
-const ticksAll = (() => {
-  const t = [];
-  const add = (y, p) => t.push({ y, p });
-  [-300000, -100000, -50000, -20000, -10000, -5000].forEach(y => add(y, 0));
-  for (let y = -4000; y <= 2000; y += 1000) add(y === 0 ? 1 : y, 0);
-  for (let y = -3500; y <= 1500; y += 500) if (y % 1000) add(y, 1);
-  for (let y = -3000; y <= 2000; y += 100) if (y % 500) add(y, 2);
-  for (let y = 1450; y <= 2000; y += 50) if (y % 100) add(y, 3);
-  for (let y = 1800; y <= 2020; y += 10) if (y % 50) add(y, 4);
-  for (let y = 1900; y <= 2025; y += 5) if (y % 10) add(y, 5);
-  return t.sort((a, b) => a.p - b.p);
-})();
+/* tacche calcolate sull'intervallo visibile: più zoomi, più sono fitte (fino al singolo anno) */
+const TSTEPS = [100000, 50000, 20000, 10000, 5000, 1000, 500, 100, 50, 10, 5, 1];
+function ticksVis() {
+  const ya = 2060 - Math.exp(-u0), yb = Math.min(2030, 2060 - Math.exp(-(u0 + L / k))), t = [];
+  TSTEPS.forEach((st, p) => {
+    if ((yb - ya) / st > 300) return;
+    for (let y = Math.ceil(ya / st) * st; y <= yb; y += st) if (y >= -300000 && !t.some(o => o.y === (y === 0 ? 1 : y))) t.push({ y: y === 0 ? 1 : y, p });
+  });
+  return t;
+}
 const mctx = document.createElement("canvas").getContext("2d");
 const tw = (t, px) => { mctx.font = `500 ${px}px Inter, system-ui, sans-serif`; return mctx.measureText(t).width; };
 function draw() {
@@ -928,7 +963,7 @@ function draw() {
     if (b > a) h += `<div class="era" style="left:${a}px;width:${b - a}px">${b - a > 70 ? esc(e.n) : ""}</div>`;
   }
   const acc = [];
-  for (const t of ticksAll) { const x = X(t.y); if (x < 0 || x > W - 30) continue; if (acc.every(o => Math.abs(o - x) > 66)) { acc.push(x); h += `<div class="tick" style="left:${x}px">${fmtY(t.y)}</div>`; } }
+  for (const t of ticksVis()) { const x = X(t.y); if (x < 0 || x > W - 30) continue; if (acc.every(o => Math.abs(o - x) > 66)) { acc.push(x); h += `<div class="tick" style="left:${x}px">${fmtY(t.y)}</div>`; } }
   const two = lh >= 92, LBH = 32;
   lanes.forEach((l, li) => {
     const top = TOP + li * lh, cy = two ? top + lh / 2 : top + lh - 17, c = LC[l.id];
@@ -971,54 +1006,57 @@ function draw() {
 const LOD = { 1: 0, 2: 0.45, 3: 1.6 };
 const lodOK = e => e === sel || k / (2060 - e.y) >= LOD[e.p || 2];
 function drawV() {
-  const lanes = D.lanes.filter(l => active.has(l.id));
-  const ERW = 0, R0 = ERW + 78, CW = lanes.length > 4 ? 12 : 16, R1 = R0 + lanes.length * CW, LX = R1 + 12, LW = W - LX - 8;
-  const colX = id => R0 + lanes.findIndex(l => l.id === id) * CW + CW / 2;
-  let h = "";
+  const ES = 16, AX = 80, LX = AX + 16, LW = W - LX - 10;
+  let h = "", svg = "";
   D.eras.forEach((e, i) => {
     const ra = X(e.a), rb = X(e.b), a = Math.max(0, ra), b = Math.min(H, rb);
-    if (b > a) { h += `<div class="erab" style="top:${a}px;height:${b - a}px"></div>`; if (b - a > 46) h += `<div class="erawm" style="top:${Math.min(b - 36, Math.max(a, 0) + 8)}px">${esc(e.n)}</div>`; }
+    if (b <= a) return;
+    h += `<div class="erab2${i % 2 ? " alt" : ""}" style="top:${a}px;height:${b - a}px"></div>`;
+    if (ra > 0) h += `<div class="erald" style="top:${ra}px"></div>`;
+    if (b - a > 70) { const lab = e.n.replace("Età ", "").replace(/^./, c => c.toUpperCase()); h += `<div class="erav2" style="top:${a}px;height:${b - a}px;width:${ES}px"><span>${esc(lab)}</span></div>`; }
   });
-  h += `<div class="spine" style="left:${R0 - 10}px"></div>`;
+  h += `<div class="tlspine" style="left:${AX - 1}px"></div>`;
   const acc = [];
-  for (const t of ticksAll) { const y = X(t.y); if (y < 8 || y > H - 8) continue; if (acc.every(o => Math.abs(o - y) > 40)) { acc.push(y); h += `<div class="tickv2" style="top:${y}px;width:${R0 - 10}px"><b>${t.y === 1 ? "1 d.C." : fmtY(t.y)}</b><i></i></div>`; } }
-  lanes.forEach(l => h += `<div class="colv" style="left:${colX(l.id)}px;--lc:${LC[l.id]}"></div>`);
+  for (const t of ticksVis()) { const y = X(t.y); if (y < 10 || y > H - 10) continue; if (acc.every(o => Math.abs(o - y) > 42)) { acc.push(y); h += `<div class="tickv3" style="top:${y}px;left:${ES}px;width:${AX - ES}px"><b>${t.y === 1 ? "1 d.C." : fmtY(t.y)}</b></div>`; } }
   const all = EV.filter(e => active.has(e.l)).map(e => ({ e, y: X(e.y) })).filter(o => o.y > -30 && o.y < H + 30);
   const vis = all.filter(o => lodOK(o.e)), lodHid = all.filter(o => !lodOK(o.e));
-  const LBH = 38, G = 5, MAXD = 34;
+  const HT = { 1: 50, 2: 42, 3: 32 }, G = 6, MAXD = 40;
   const placed = [];
-  const free = t => t >= 2 && t + LBH <= H - 2 && placed.every(b => t + LBH + G <= b.t || t >= b.t + LBH + G);
-  const slot = want => {
-    if (free(want)) return want;
+  const free = (t, hh) => t >= 2 && t + hh <= H - 2 && placed.every(b => t + hh + G <= b.t || t >= b.t + b.h + G);
+  const slot = (want, hh) => {
+    if (free(want, hh)) return want;
     let best = null;
-    const c = Math.max(2, Math.min(H - LBH - 2, want));
-    const cand = [c];
-    for (const b of placed) cand.push(b.t + LBH + G, b.t - LBH - G);
-    for (const t of cand) if (Math.abs(t - want) <= MAXD && free(t) && (best == null || Math.abs(t - want) < Math.abs(best - want))) best = t;
+    const cand = [Math.max(2, Math.min(H - hh - 2, want))];
+    for (const b of placed) cand.push(b.t + b.h + G, b.t - hh - G);
+    for (const t of cand) if (Math.abs(t - want) <= MAXD && free(t, hh) && (best == null || Math.abs(t - want) < Math.abs(best - want))) best = t;
     return best;
   };
   const order = vis.filter(o => o.y > -4 && o.y < H + 4).sort((a, b) => (b.e === sel) - (a.e === sel) || a.e.p - b.e.p || a.y - b.y);
   const unl = [];
   for (const o of order) {
-    const want = o.y - LBH / 2;
-    const t = o.e === sel ? Math.max(2, Math.min(H - LBH - 2, want)) : slot(want);
-    if (t == null) unl.push(o); else placed.push({ o, t, hid: [] });
+    const hh = o.e === sel ? Math.max(HT[o.e.p], 46) : HT[o.e.p], want = o.y - hh / 2;
+    const t = o.e === sel ? Math.max(2, Math.min(H - hh - 2, want)) : slot(want, hh);
+    if (t == null) unl.push(o); else placed.push({ o, t, h: hh, hid: [] });
   }
-  for (const o of unl.concat(lodHid, vis.filter(o => !(o.y > -4 && o.y < H + 4)))) {
-    if (o.y < -4 || o.y > H + 4) continue;
-    let nb = null; for (const b of placed) if (!nb || Math.abs(b.o.y - o.y) < Math.abs(nb.o.y - o.y)) nb = b;
-    if (nb && Math.abs(nb.o.y - o.y) < 90) nb.hid.push(o);
-  }
-  let svg = "";
-  for (const o of vis) {
-    const x = colX(o.e.l), isSel = o.e === sel;
-    h += `<div class="dotv p${o.e.p}${isSel ? " sel" : ""}" data-i="${o.e.i}" style="left:${x}px;top:${o.y}px;--lc:${LC[o.e.l]}"></div>`;
-  }
+  const rest = unl.concat(lodHid).filter(o => o.y > -4 && o.y < H + 4);
+  for (const o of rest) { let nb = null; for (const b of placed) if (!nb || Math.abs(b.o.y - o.y) < Math.abs(nb.o.y - o.y)) nb = b; if (nb && Math.abs(nb.o.y - o.y) < 90) nb.hid.push(o); }
+  /* eventi nascosti: piccole tacche grigie sull'asse, per far capire dove c'è altro da scoprire */
+  for (const o of rest) h += `<i class="hidv" style="left:${AX}px;top:${o.y}px"></i>`;
+  const lane = id => D.lanes.find(l => l.id === id).n;
   for (const b of placed) {
-    const e = b.o.e, c = LC[e.l], x = colX(e.l), my = b.t + LBH / 2;
-    svg += `<path d="M${x + 6} ${b.o.y}H${R1 + 2}L${LX} ${my}" stroke="${c}" stroke-opacity=".7" stroke-width="1.5" fill="none"/>`;
-    const n = b.hid.length, cy = n ? (b.o.y + b.hid.reduce((s, o) => s + o.y, 0)) / (n + 1) : 0;
-    h += `<div class="labv p${e.p}${e === sel ? " sel" : ""}" data-i="${e.i}" style="left:${LX}px;top:${b.t}px;width:${LW}px;--lc:${c}"><span class="tx"><small>${esc(e.w || fmtY(e.y))}</small><b>${esc(e.t)}</b></span>${n ? `<span class="more" data-cx="${cy}" aria-label="altri ${n} eventi, avvicina">+${n}</span>` : ""}</div>`;
+    const e = b.o.e, c = LC[e.l], my = b.t + b.h / 2, isSel = e === sel;
+    svg += `<path d="M${AX + 5} ${b.o.y}C${AX + 11} ${b.o.y} ${LX - 7} ${my} ${LX} ${my}" stroke="${c}" stroke-opacity="${isSel ? 1 : 0.55}" stroke-width="${isSel ? 2 : 1.5}" fill="none"/>`;
+    h += `<div class="dotv2 p${e.p}${isSel ? " sel" : ""}" data-i="${e.i}" style="left:${AX}px;top:${b.o.y}px;--lc:${c}"></div>`;
+    const n = b.hid.length, cy = n ? (b.o.y + b.hid.reduce((s2, o) => s2 + o.y, 0)) / (n + 1) : 0;
+    const yr = esc(e.w || fmtY(e.y));
+    h += `<div class="labv2 p${e.p}${isSel ? " sel" : ""}" data-i="${e.i}" style="left:${LX}px;top:${b.t}px;width:${LW}px;height:${b.h}px;--lc:${c}">` +
+      (e.p === 3 && !isSel ? `<span class="tx"><b><em>${yr}</em>${esc(e.t)}</b></span>` : `<span class="tx"><small><em>${yr}</em>${esc(lane(e.l))}</small><b>${esc(e.t)}</b></span>`) +
+      (n ? `<span class="more2" data-cx="${cy}" aria-label="altri ${n} eventi qui vicino, avvicina">+${n}</span>` : "") + `</div>`;
+  }
+  if (!placed.length) {
+    const ya = 2060 - Math.exp(-u0), yb = 2060 - Math.exp(-(u0 + L / k)), pool = EV.filter(e => active.has(e.l));
+    const bef = pool.filter(e => e.y < ya).pop(), aft = pool.find(e => e.y > yb);
+    h += `<div class="tlempty" style="left:${LX}px;width:${LW}px;top:${H / 2 - 70}px"><b>Nessun evento in questo tratto</b><span>Il più vicino:</span>${bef ? `<button data-i="${bef.i}" data-jmp="1" style="--lc:${LC[bef.l]}">↑ <em>${esc(fmtY(bef.y))}</em> ${esc(bef.t)}</button>` : ""}${aft ? `<button data-i="${aft.i}" data-jmp="1" style="--lc:${LC[aft.l]}">↓ <em>${esc(fmtY(aft.y))}</em> ${esc(aft.t)}</button>` : ""}</div>`;
   }
   tlin.innerHTML = h + `<svg class="tlsvg" width="${W}" height="${H}">${svg}</svg>`;
   $("#tlcount").textContent = EV.filter(e => active.has(e.l)).length + " eventi";
@@ -1061,7 +1099,7 @@ const up = e => {
     const now = performance.now(), rc = tl.getBoundingClientRect(), pos = vert ? e.clientY - rc.top : e.clientX - rc.left;
     const onItem = document.elementFromPoint(e.clientX, e.clientY)?.closest("[data-i],[data-cx]");
     if (!onItem && lastTap && now - lastTap.t < 320 && Math.abs(lastTap.p - pos) < 40) { lastTap = null; const ua = u0 + pos / k, tk = k * 2.2; const L0 = L; animTo(ua - pos / tk, tk); return; }
-    lastTap = { t: now, p: pos }; const el = document.elementFromPoint(e.clientX, e.clientY); const cl = el && el.closest("[data-cx]"); if (cl) { zoomAt(+cl.dataset.cx, 2.6); return; } const er = el && el.closest(".erav"); if (er) { const r = D.eras[+er.dataset.era], f = fit(r.a, Math.min(r.b, 2028)); animTo(f.u, f.k); return; } const t = el && el.closest("[data-i]"); if (t) select(EV.find(v => v.i === +t.dataset.i), false); }
+    lastTap = { t: now, p: pos }; const el = document.elementFromPoint(e.clientX, e.clientY); const cl = el && el.closest("[data-cx]"); if (cl) { zoomAt(+cl.dataset.cx, 2.6); return; } const er = el && el.closest(".erav"); if (er) { const r = D.eras[+er.dataset.era], f = fit(r.a, Math.min(r.b, 2028)); animTo(f.u, f.k); return; } const t = el && el.closest("[data-i]"); if (t) select(EV.find(v => v.i === +t.dataset.i), !!t.dataset.jmp); }
 };
 tl.addEventListener("pointerup", up); tl.addEventListener("pointercancel", up);
 tl.addEventListener("wheel", e => { e.preventDefault(); const rc = tl.getBoundingClientRect(); if (vert) { if (e.ctrlKey) zoomAt(e.clientY - rc.top, Math.exp(-e.deltaY * 0.01)); else { u0 += e.deltaY / k; req(); } return; } const px = e.clientX - rc.left; if (e.ctrlKey || Math.abs(e.deltaY) > Math.abs(e.deltaX)) zoomAt(px, Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0018))); else { u0 += e.deltaX / k; req(); } }, { passive: false });
@@ -1161,7 +1199,7 @@ function navUpd() {
   const era = D.eras.find(r => yc >= r.a && yc < r.b);
   EN.querySelectorAll(".es").forEach((el, i) => el.classList.toggle("cur", D.eras[i] === era));
   if (!navReady) { navReady = true; return; }
-  const g = Math.pow(10, Math.floor(Math.log10(Math.max(1, (2060 - yc) / 4)))), yr = Math.round(yc / g) * g;
+  const g = Math.pow(10, Math.floor(Math.log10(Math.max(1, Math.min((2060 - yc) / 4, span / 3))))), yr = Math.round(yc / g) * g;
   const yn = $("#ynow"); yn.innerHTML = `${esc(yr === 0 ? "1" : fmtY(yr))}<small>${esc(era ? era.n : "")}</small>`;
   yn.classList.add("on"); clearTimeout(ynT); ynT = setTimeout(() => yn.classList.remove("on"), 900);
 }
