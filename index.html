@@ -4,7 +4,9 @@
 <meta charset="utf-8">
 <script>
 window.LANGS = { it: "Italiano", en: "English", de: "Deutsch", fr: "Français", es: "Español", zh: "中文", ar: "العربية" };
-(function () { var l = null; try { l = JSON.parse(localStorage.getItem("orbis-lang")); } catch (e) {} if (!l || !LANGS[l]) { var n = (navigator.language || "it").slice(0, 2).toLowerCase(); l = LANGS[n] ? n : "en"; } window.LANG = l; document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr"; })();
+/* lingue già complete: le altre restano nascoste finché la traduzione non è finita */
+window.READY = ["it", "en"];
+(function () { var l = null; try { l = JSON.parse(localStorage.getItem("orbis-lang")); } catch (e) {} if (!l || READY.indexOf(l) < 0) { var n = (navigator.language || "it").slice(0, 2).toLowerCase(); l = READY.indexOf(n) >= 0 ? n : "en"; } window.LANG = l; document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr"; })();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MENS</title>
@@ -664,7 +666,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   <div class="wrap">
     <div class="top">
       <div class="brand"><img class="bmark" src="img/icons/icon-192.png" alt="">MENS</div>
-      <span class="tright"><span class="mut small" id="streak"></span><button class="langbtn" id="langbtn" aria-label="Lingua" hidden><svg class="ico"><use href="#i-globe"/></svg><b id="langcode"></b></button></span>
+      <span class="tright"><span class="mut small" id="streak"></span><button class="langbtn" id="langbtn" aria-label="Lingua"><svg class="ico"><use href="#i-globe"/></svg><b id="langcode"></b></button></span>
     </div>
     <h1>Cosa esploriamo oggi?</h1>
     <p class="mut" style="margin-top:6px">Un atlante tascabile di cultura generale. Tocca una materia e perditi dentro.</p>
@@ -938,7 +940,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 const I18 = window.I18N || { ui: {}, pat: [], data: {} };
 const LOC = { it: "it-IT", en: "en-GB", de: "de-DE", fr: "fr-FR", es: "es-ES", zh: "zh-CN", ar: "ar" }[LANG] || "it-IT";
 const NUMLOC = LANG === "ar" ? "ar-u-nu-latn" : LOC;
-const PATS = (I18.pat || []).map(([re, to]) => [new RegExp("^" + re + "$"), to]);
+const PATS = (I18.pat || []).map(([re, to]) => [new RegExp("^" + re + "$"), to, /^(\(\.\+\)[^()]*)+$/.test(re)]);
 const BCX = { it: " a.C.", en: " BC", de: " v. Chr.", fr: " av. J.-C.", es: " a. C.", zh: "", ar: " ق.م" }[LANG] || " a.C.";
 const yrIt = (n, bc) => { const v = +String(n).replace(/\./g, ""); const f = v >= 10000 ? v.toLocaleString(NUMLOC) : String(v); return LANG === "zh" ? (bc ? "公元前" + f + "年" : f + "年") : f + (bc ? BCX : ""); };
 const YRE = /^(c\. )?(\d[\d.]*)(?:–(\d[\d.]*))?( a\.C\.)?$/;
@@ -946,7 +948,7 @@ const trYr = s => { const m = YRE.exec(s); if (!m || (!m[4] && !m[1])) return nu
 const tr1 = s => (I18.ui && I18.ui[s]) || (I18.data && I18.data[s]) || null;
 const tr = (s, v) => {
   let r = LANG === "it" ? s : tr1(s);
-  if (r == null && PATS.length) for (const [re, to] of PATS) if (re.test(s)) { r = s.replace(re, to).replace(/⟦(.*?)⟧/g, (m, x) => tr(x)); break; }
+  if (r == null && PATS.length) for (const [re, to, all] of PATS) if (re.test(s)) { let ch = !to.includes("⟦"), un = false; const o = s.replace(re, to).replace(/⟦(.*?)⟧/g, (m, x) => { const y = tr(x); if (y !== x) ch = true; else un = true; return y; }); if (ch && !(all && un)) { r = o; break; } }
   if (r == null) r = trYr(s);
   if (r == null && s.includes(" · ")) { const ps = s.split(" · "), o = ps.map(x => tr(x)); if (o.some((x, i) => x !== ps[i])) r = o.join(" · "); }
   if (r == null) r = s;
@@ -992,6 +994,7 @@ const CATS = [
 const ICON = { storia: "i-time", geografia: "i-globe", scienza: "i-atom", cinema: "i-film", arte: "i-brush" };
 const LC = { eu: "#3b6cf6", me: "#d08a00", af: "#d9542b", as: "#e0457b", am: "#14a06a", wo: "#7d4dff" };
 const BC = { it: " a.C.", en: " BC", de: " v. Chr.", fr: " av. J.-C.", es: " a. C.", zh: "", ar: " ق.م" }[LANG];
+const eraLab = i => { const n = (window.ORBIS_IT || D).eras[i].n.replace("Età ", "").replace(/^./, c => c.toUpperCase()); return tr(n); };
 const gY = n => n >= 10000 ? n.toLocaleString(NUMLOC) : String(n);
 const fmtY = y => y < 0 ? (LANG === "zh" ? "公元前" + gY(-y) + "年" : gY(-y) + BC) : (LANG === "zh" ? y + "年" : String(y));
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -1032,7 +1035,7 @@ addEventListener("hashchange", route);
 
 /* ---------- home ---------- */
 $("#langcode").textContent = LANG.toUpperCase();
-$("#langlist").innerHTML = Object.entries(window.LANGS).map(([k, n]) => `<button data-lang="${k}" class="${k === LANG ? "on" : ""}" lang="${k}"><span>${n}</span><small>${k.toUpperCase()}</small></button>`).join("");
+$("#langlist").innerHTML = Object.entries(window.LANGS).filter(([k]) => READY.includes(k)).map(([k, n]) => `<button data-lang="${k}" class="${k === LANG ? "on" : ""}" lang="${k}"><span>${n}</span><small>${k.toUpperCase()}</small></button>`).join("");
 $("#langbtn").onclick = () => $("#langsheet").classList.add("on");
 $("#langsheet").addEventListener("click", e => { const b = e.target.closest("[data-lang]"); if (b) { store.set("lang", b.dataset.lang); location.reload(); return; } if (e.target.id === "langsheet") $("#langsheet").classList.remove("on"); });
 $("#n-storia").textContent = D.events.length + " eventi, " + D.lanes.length + " aree del mondo";
@@ -1151,11 +1154,11 @@ function drawV() {
     if (b <= a) return;
     h += `<div class="erab2${i % 2 ? " alt" : ""}" style="top:${a}px;height:${b - a}px"></div>`;
     if (ra > 0) h += `<div class="erald" style="top:${ra}px"></div>`;
-    if (b - a > 70) { const lab = e.n.replace("Età ", "").replace(/^./, c => c.toUpperCase()); h += `<div class="erav2" style="top:${a}px;height:${b - a}px;width:${ES}px"><span>${esc(lab)}</span></div>`; }
+    if (b - a > 70) { const lab = eraLab(i); h += `<div class="erav2" style="top:${a}px;height:${b - a}px;width:${ES}px"><span>${esc(lab)}</span></div>`; }
   });
   h += `<div class="tlspine" style="left:${AX - 1}px"></div>`;
   const acc = [];
-  for (const t of ticksVis()) { const y = X(t.y); if (y < 10 || y > H - 10) continue; if (acc.every(o => Math.abs(o - y) > 42)) { acc.push(y); h += `<div class="tickv3" style="top:${y}px;left:${ES}px;width:${AX - ES}px"><b>${t.y === 1 ? "1 d.C." : fmtY(t.y)}</b></div>`; } }
+  for (const t of ticksVis()) { const y = X(t.y); if (y < 10 || y > H - 10) continue; if (acc.every(o => Math.abs(o - y) > 42)) { acc.push(y); h += `<div class="tickv3" style="top:${y}px;left:${ES}px;width:${AX - ES}px"><b>${t.y === 1 ? tr("1 d.C.") : fmtY(t.y)}</b></div>`; } }
   const all = EV.filter(e => active.has(e.l)).map(e => ({ e, y: X(e.y) })).filter(o => o.y > -30 && o.y < H + 30);
   const vis = all.filter(o => lodOK(o.e)), lodHid = all.filter(o => !lodOK(o.e));
   const HT = { 1: 50, 2: 42, 3: 32 }, G = 6, MAXD = 40;
@@ -1327,7 +1330,7 @@ const ENX = ENW.reduce((acc, w) => (acc.push(acc[acc.length - 1] + w / ENT), acc
 const fOfU = u => { if (u <= ENB[0]) return 0; for (let i = 0; i < ENW.length; i++) if (u < ENB[i + 1]) return ENX[i] + (u - ENB[i]) / (ENB[i + 1] - ENB[i]) * (ENX[i + 1] - ENX[i]); return 1; };
 const uOfF = f => { f = Math.max(0, Math.min(1, f)); for (let i = 0; i < ENW.length; i++) if (f <= ENX[i + 1]) return ENB[i] + (f - ENX[i]) / (ENX[i + 1] - ENX[i]) * (ENB[i + 1] - ENB[i]); return UMAX; };
 const uOfX = x => uOfF(x / EN.clientWidth);
-EN.innerHTML = D.eras.map((e, i) => `<div class="es" data-en="${i}" style="width:${ENW[i] / ENT * 100}%">${esc(e.n.replace("Età ", "").replace(/^./, c => c.toUpperCase()))}</div>`).join("") + `<div class="enwin" id="enwin"></div>`;
+EN.innerHTML = D.eras.map((e, i) => `<div class="es" data-en="${i}" style="width:${ENW[i] / ENT * 100}%">${esc(eraLab(i))}</div>`).join("") + `<div class="enwin" id="enwin"></div>`;
 let ynT = 0, navReady = false;
 function navUpd() {
   const w = EN.clientWidth; if (!w) return;
@@ -1389,7 +1392,7 @@ function renderYear() {
 }
 const YQ = [[-10000, "10.000 a.C."], [-2500, "2500 a.C."], [-500, "500 a.C."], [-44, "44 a.C."], [1, "Anno 1"], [476, "476"], [800, "800"], [1000, "1000"], [1348, "1348"], [1492, "1492"], [1517, "1517"], [1648, "1648"], [1789, "1789"], [1815, "1815"], [1861, "1861"], [1914, "1914"], [1939, "1939"], [1969, "1969"], [1989, "1989"], [2001, "2001"]];
 $("#yquick").innerHTML = YQ.map(([y, t]) => `<button class="chip" data-yq="${y}">${esc(t)}</button>`).join("");
-$("#ysegs").innerHTML = D.eras.map((e, i) => `<div style="width:${ENW[i] / ENT * 100}%">${esc(e.n.replace("Età ", "").replace(/^./, c => c.toUpperCase()))}</div>`).join("");
+$("#ysegs").innerHTML = D.eras.map((e, i) => `<div style="width:${ENW[i] / ENT * 100}%">${esc(eraLab(i))}</div>`).join("");
 $("#yquick").addEventListener("click", e => { const b = e.target.closest("[data-yq]"); if (b) yearPick(+b.dataset.yq); });
 $("#yprev").onclick = () => { const g = yStep(yv - 1); yearPick(Math.round(yv / g) * g === yv ? yv - g : Math.floor(yv / g) * g); };
 $("#ynext").onclick = () => { const g = yStep(yv); yearPick(Math.round(yv / g) * g === yv ? yv + g : Math.ceil(yv / g) * g); };
@@ -1890,7 +1893,7 @@ $("#paesebox").addEventListener("click", e => {
 
 /* ---------- curiosità ---------- */
 const CUC = ["#a3d13a", "#f0a400", "#7d4dff", "#0f8f8a", "#ef427c"];
-const CU = (D.cur || []).flatMap((g, gi) => g.items.map((it, ii) => ({ g: gi, id: `${g.id}-${ii}`, t: it[0], s: it[1], d: it[2], o: it[3], k: norm(it.join(" ")) })));
+const CU = (D.cur || []).flatMap((g, gi) => g.items.map((it, ii) => ({ g: gi, id: `${g.id}-${ii}`, t: it[0], s: it[1] || (I18.lit && I18.lit[it[0]]) || "", d: it[2], o: it[3], k: norm(it.join(" ")) })));
 $("#n-cur") && ($("#n-cur").textContent = CU.length + " modi di dire, parole e perché");
 $("#cunav").innerHTML = (D.cur || []).map(g => `<button class="chip" data-to="cu-${g.id}">${esc(g.n)}</button>`).join("");
 function renderCur() {
