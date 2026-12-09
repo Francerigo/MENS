@@ -199,7 +199,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .erab:nth-of-type(even){background:linear-gradient(90deg,color-mix(in srgb,var(--storia) 4%,transparent),transparent 70%)}
 .erab::before{content:"";position:absolute;left:0;right:0;top:0;border-top:1px solid color-mix(in srgb,var(--storia) 35%,transparent)}
 .erawm{position:absolute;right:10px;z-index:0;font:800 30px/1 Sora,Inter,sans-serif;letter-spacing:-.02em;color:color-mix(in srgb,var(--storia) 22%,transparent);pointer-events:none;white-space:nowrap;text-transform:uppercase}
-.spine{position:absolute;top:0;bottom:0;width:2px;background:linear-gradient(var(--line),color-mix(in srgb,var(--storia) 60%,var(--line)),var(--line))}
 .tickv2{position:absolute;left:0;height:0;pointer-events:none}
 .tickv2 b{position:absolute;right:9px;top:-8px;font-size:10.5px;letter-spacing:-.1px;font-weight:600;color:var(--mut);white-space:nowrap;line-height:16px}
 .tickv2 i{position:absolute;right:0;top:-1px;width:7px;height:2px;background:var(--mut);opacity:.6}
@@ -506,10 +505,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .ystep{height:58px;border-radius:18px;background:var(--card);display:grid;place-items:center;align-content:center;gap:0;color:var(--ink)}
 .ystep small{font-size:11px;font-weight:600;color:var(--mut);line-height:1}
 .ystep:active{transform:scale(.96)}
-.ybig{text-align:center;display:grid;justify-items:center;gap:2px}
-.ybig button{font-size:40px;font-weight:800;letter-spacing:-1px;line-height:1.05;color:var(--ink);border-bottom:2px dashed color-mix(in srgb,var(--storia) 60%,transparent);padding:0 4px}
-.ybig input{font:inherit;font-size:26px;font-weight:700;text-align:center;width:100%;max-width:260px;height:48px;border-radius:14px;border:2px solid var(--storia);background:var(--card);color:var(--ink)}
-.ybig span{font-size:13.5px;font-weight:600;color:var(--storia-ink)}
+.yrbig{text-align:center;display:grid;justify-items:center;gap:2px}
+.yrbig button{font-size:40px;font-weight:800;letter-spacing:-1px;line-height:1.05;color:var(--ink);border-bottom:2px dashed color-mix(in srgb,var(--storia) 60%,transparent);padding:0 4px}
+.yrbig input{font:inherit;font-size:26px;font-weight:700;text-align:center;width:100%;max-width:260px;height:48px;border-radius:14px;border:2px solid var(--storia);background:var(--card);color:var(--ink)}
+.yrbig span{font-size:13.5px;font-weight:600;color:var(--storia-ink)}
 .ysl{position:relative;height:40px;margin:14px auto 0;max-width:640px;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
 .ysegs{position:absolute;inset:6px 0;display:flex;border-radius:10px;overflow:hidden}
 .ysegs div{height:100%;display:flex;align-items:center;justify-content:center;font-size:10.5px;font-weight:600;color:var(--storia-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 2px;border-right:1px solid var(--bg)}
@@ -548,6 +547,26 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .detail.open #tomap{display:inline-flex}
 .detail h2{font-size:19px}
 .secnav{margin:-8px 0 18px}
+.stabs{position:sticky;top:0;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;margin:-6px -4px 6px;padding:8px 4px;background:var(--bg)}
+.stabs button{display:grid;justify-items:center;gap:4px;padding:10px 2px 9px;border-radius:16px;background:var(--card);font-size:12.5px;font-weight:600;color:var(--mut);border:1.5px solid transparent}
+.stabs svg{width:26px;height:26px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.stabs button.on{color:var(--sci-ink);background:color-mix(in srgb,var(--sci) 14%,var(--card));border-color:var(--sci)}
+.sintro{color:var(--mut);font-size:15px;margin:2px 0 14px}
+.sgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,160px),1fr));gap:10px}
+.scard{display:grid;gap:6px;align-content:start;text-align:left;min-height:132px;padding:14px;border-radius:18px;background:color-mix(in srgb,var(--c) 14%,var(--card));border-top:5px solid var(--c)}
+.scard b{font:700 16px/1.2 Sora,Inter,sans-serif}
+.scard span{font-size:13.5px;color:var(--mut)}
+.scard small{margin-top:auto;font-size:12.5px;font-weight:700;color:var(--c)}
+.sstory h2{font:700 24px/1.2 Sora,Inter,sans-serif;margin:4px 0 2px}
+.stl{list-style:none;margin:16px 0 8px;padding:0 0 0 22px;position:relative}
+.stl::before{content:"";position:absolute;left:6px;top:6px;bottom:6px;width:2px;background:color-mix(in srgb,var(--c) 45%,transparent)}
+.stl li{position:relative;padding:0 0 18px}
+.stl li::before{content:"";position:absolute;left:-21px;top:5px;width:12px;height:12px;border-radius:50%;background:var(--c);box-shadow:0 0 0 3px var(--bg)}
+.stl .sy{display:block;font-size:13px;font-weight:700;color:var(--c)}
+.stl b{display:block;font-size:16px;margin:1px 0 3px}
+.stl p{font-size:14.5px;color:var(--mut);line-height:1.45}
+.sthem{display:none}
+.sthem.on{display:block}
 .ptab{position:relative;display:grid;grid-template-columns:repeat(18,minmax(0,1fr));gap:2px;padding:8px 0;margin-top:6px;touch-action:pan-y;user-select:none;-webkit-user-select:none}
 .ptab .sp{height:8px}
 .lens{position:absolute;z-index:6;width:86px;padding:8px 6px 7px;border-radius:14px;background:var(--ec);color:#14161b;text-align:center;box-shadow:0 8px 24px rgba(0,0,0,.35);pointer-events:none;opacity:0;transition:opacity .15s}
@@ -706,7 +725,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   <div class="tyear" id="tyear">
     <div class="yhero">
       <button class="ystep" id="yprev" aria-label="Indietro"><svg class="ico"><use href="#i-left"/></svg><small id="yprevl"></small></button>
-      <div class="ybig"><button id="ybig" aria-label="Scrivi un anno"></button><input id="yin" inputmode="text" autocomplete="off" placeholder="es. 1492 o 44 a.C." aria-label="Scrivi un anno" hidden><span id="yera"></span></div>
+      <div class="yrbig"><button id="ybig" aria-label="Scrivi un anno"></button><input id="yin" inputmode="text" autocomplete="off" placeholder="es. 1492 o 44 a.C." aria-label="Scrivi un anno" hidden><span id="yera"></span></div>
       <button class="ystep" id="ynext" aria-label="Avanti"><svg class="ico"><use href="#i-right"/></svg><small id="ynextl"></small></button>
     </div>
     <div class="ysl" id="ysl" aria-label="Trascina per cambiare anno"><div class="ysegs" id="ysegs"></div><div class="yth" id="yth"></div></div>
@@ -755,23 +774,41 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   <div class="wrap">
     <button class="back" data-go="home"><svg class="ico"><use href="#i-left"/></svg>Esplora</button>
     <div class="hero" style="--c:var(--sci)"><h1>Scienza</h1><p>Dal sistema solare agli atomi, dal corpo umano al centro della Terra, con le persone e le scoperte che hanno cambiato tutto.</p></div>
-    <div class="row secnav"><button class="chip" data-to="solar">Sistema solare</button><button class="chip" data-to="s-tav">Tavola periodica</button><button class="chip" data-to="s-terra">La Terra</button><button class="chip" data-to="s-corpo">Corpo umano</button><button class="chip" data-to="s-sci">Scienziati</button><button class="chip" data-to="s-disc">Scoperte</button></div>
-    <div class="sec"><h2>Il sistema solare</h2><span class="mut small">Dimensioni in scala</span></div>
-    <div class="solar" id="solar"></div>
-    <div class="pcard" id="pcard"></div>
-    <div class="sec" id="s-tav"><h2>La tavola periodica</h2><span class="mut small">118 elementi</span></div>
-    <div class="row" id="elleg"></div>
-    <p class="pthelp">Tocca un elemento, o fai scorrere il dito lungo una riga per esplorarla.</p>
-    <div class="ptab" id="ptab"></div>
-    <div class="pcard elcard" id="elcard"></div>
-    <div class="sec" id="s-terra"><h2>Dentro la Terra</h2></div>
-    <div class="earthbox"><svg viewBox="0 0 320 170" id="earthsvg" role="img" aria-label="Strati della Terra"></svg><div id="earthtxt"></div></div>
-    <div class="sec" id="s-corpo"><h2>Il corpo umano in numeri</h2></div>
-    <div class="nums" id="body"></div>
-    <div class="sec" id="s-sci"><h2>Grandi scienziati</h2><span class="mut small">Scorri</span></div>
-    <div class="cards" id="scis"></div>
-    <div class="sec" id="s-disc" style="margin-top:24px"><h2>Le grandi scoperte</h2></div>
-    <div class="disc" id="disc"></div>
+    <div class="stabs" id="stabs" role="tablist">
+      <button data-th="spazio" role="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="4.5"/><ellipse cx="12" cy="12" rx="10" ry="3.6" transform="rotate(-20 12 12)"/></svg>Spazio</button>
+      <button data-th="materia" role="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9.5" ry="3.8" transform="rotate(-60 12 12)"/></svg>Materia</button>
+      <button data-th="terra" role="tab"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><circle cx="12" cy="12" r="5.5"/><circle cx="12" cy="12" r="2"/></svg>Terra</button>
+      <button data-th="vita" role="tab"><svg viewBox="0 0 24 24"><path d="M8 3c0 6 8 6 8 12s-8 6-8 6M16 3c0 6-8 6-8 12M9 7h6M9 17h6"/></svg>Vita</button>
+      <button data-th="storie" role="tab"><svg viewBox="0 0 24 24"><path d="M4 5.5C6.5 4 9.5 4 12 6c2.5-2 5.5-2 8-.5V19c-2.5-1.5-5.5-1.5-8 .5-2.5-2-5.5-2-8-.5zM12 6v13.5"/></svg>Storie</button>
+    </div>
+    <p class="sintro" id="sintro"></p>
+    <div class="sthem" data-th="spazio">
+      <div class="sec"><h2>Il sistema solare</h2><span class="mut small">Dimensioni in scala</span></div>
+      <div class="solar" id="solar"></div>
+      <div class="pcard" id="pcard"></div>
+    </div>
+    <div class="sthem" data-th="materia">
+      <div class="sec" id="s-tav"><h2>La tavola periodica</h2><span class="mut small">118 elementi</span></div>
+      <div class="row" id="elleg"></div>
+      <p class="pthelp">Tocca un elemento, o fai scorrere il dito lungo una riga per esplorarla.</p>
+      <div class="ptab" id="ptab"></div>
+      <div class="pcard elcard" id="elcard"></div>
+    </div>
+    <div class="sthem" data-th="terra">
+      <div class="sec" id="s-terra"><h2>Dentro la Terra</h2><span class="mut small">Tocca uno strato</span></div>
+      <div class="earthbox"><svg viewBox="0 0 320 170" id="earthsvg" role="img" aria-label="Strati della Terra"></svg><div id="earthtxt"></div></div>
+    </div>
+    <div class="sthem" data-th="vita">
+      <div class="sec" id="s-corpo"><h2>Il corpo umano in numeri</h2></div>
+      <div class="nums" id="body"></div>
+    </div>
+    <div class="sthem" data-th="storie">
+      <div class="sstories" id="sstories"></div>
+    </div>
+    <div class="sec sbyth" id="s-disc" style="margin-top:24px"><h2 id="sdisch">Le grandi scoperte</h2></div>
+    <div class="disc sbyth" id="disc"></div>
+    <div class="sec sbyth" id="s-sci" style="margin-top:24px"><h2 id="sscih">Gli scienziati</h2><span class="mut small">Scorri</span></div>
+    <div class="cards sbyth" id="scis"></div>
   </div>
 </section>
 
@@ -869,6 +906,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <script src="data8.js"></script>
 <script src="data9.js"></script>
 <script src="data10.js"></script>
+<script src="data11.js"></script>
+<script src="data12.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.34.4/dist/globe.gl.min.js"></script>
 <script>
@@ -1681,8 +1720,38 @@ function renderEarth() {
 document.addEventListener("click", e => { const b = e.target.closest("#v-scienza [data-l]"); if (!b) return; lsel = +b.getAttribute("data-l"); renderEarth(); });
 renderEarth();
 $("#body").innerHTML = D.body.map(b => `<div><span>${esc(b.n)}</span><b>${esc(b.k)}</b><p>${esc(b.d)}</p></div>`).join("");
-$("#scis").innerHTML = D.scientists.map(p => `<div class="sci"><span class="y">${esc(p.y)} · ${esc(p.f)}</span><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p></div>`).join("");
-$("#disc").innerHTML = D.discoveries.map(d => `<div><span class="y">${esc(d.y)}</span><h3>${esc(d.n)}</h3><span class="w">${esc(d.who)}</span><p>${esc(d.d)}</p></div>`).join("");
+/* Scienza per temi */
+const STH = {
+  spazio: { n: "Spazio", i: "Pianeti, stelle e galassie: dal cannocchiale di Galileo alla prima foto di un buco nero.", dh: "Le scoperte sullo spazio", sh: "Chi ha studiato il cielo" },
+  materia: { n: "Materia", i: "Di che cosa è fatto tutto, e quali forze lo tengono insieme: atomi, elementi, energia.", dh: "Le scoperte su materia ed energia", sh: "Fisici e chimici" },
+  terra: { n: "Terra", i: "Il nostro pianeta dall'interno: strati, continenti che si muovono, terremoti e clima.", dh: "Le scoperte sulla Terra", sh: "Chi ha studiato la Terra" },
+  vita: { n: "Vita", i: "Cellule, DNA, evoluzione e corpo umano: come funzionano gli esseri viventi.", dh: "Le scoperte sulla vita", sh: "Biologi e medici" },
+  storie: { n: "Storie", i: "Come ci siamo arrivati: la storia di ogni scienza in poche tappe. Tocca una scheda.", dh: "", sh: "" }
+};
+let ssel = null;
+function renderStories() {
+  const box = $("#sstories"), S = D.sciStories || [];
+  if (!ssel) { box.innerHTML = `<div class="sgrid">${S.map(st => `<button class="scard" data-st="${st.id}" style="--c:${st.c}"><b>${esc(st.n)}</b><span>${esc(st.s)}</span><small>${st.m.length} tappe ›</small></button>`).join("")}</div>`; return; }
+  const st = S.find(x => x.id === ssel);
+  box.innerHTML = `<div class="sstory" style="--c:${st.c}"><button class="back" id="stback"><svg class="ico"><use href="#i-left"/></svg>Tutte le storie</button><h2>${esc(st.n)}</h2><p class="mut">${esc(st.s)}</p><ol class="stl">${st.m.map(([y, w, t, d]) => `<li><span class="sy">${esc(w)}</span><b>${esc(t)}</b><p>${esc(d)}</p></li>`).join("")}</ol></div>`;
+  $("#stback").onclick = () => { ssel = null; renderStories(); $("#v-scienza").scrollTo({ top: $("#stabs").offsetTop - 8 }); };
+}
+$("#sstories").addEventListener("click", e => { const b = e.target.closest("[data-st]"); if (!b) return; ssel = b.dataset.st; renderStories(); $("#v-scienza").scrollTo({ top: $("#stabs").offsetTop - 8 }); });
+let sth = store.get("sci-theme", "spazio"); if (!STH[sth]) sth = "spazio";
+function setSTheme(t) {
+  sth = t; store.set("sci-theme", t);
+  document.querySelectorAll("#stabs [data-th]").forEach(b => { b.classList.toggle("on", b.dataset.th === t); b.setAttribute("aria-selected", b.dataset.th === t); });
+  document.querySelectorAll(".sthem").forEach(el => el.classList.toggle("on", el.dataset.th === t));
+  $("#sintro").textContent = STH[t].i; $("#sdisch").textContent = STH[t].dh; $("#sscih").textContent = STH[t].sh;
+  document.querySelectorAll("#v-scienza .sbyth").forEach(el => el.style.display = t === "storie" ? "none" : "");
+  if (t === "storie") { ssel = null; renderStories(); }
+  $("#disc").innerHTML = D.discoveries.filter(d => d.t === t).map(d => `<div><span class="y">${esc(d.y)}</span><h3>${esc(d.n)}</h3><span class="w">${esc(d.who)}</span><p>${esc(d.d)}</p></div>`).join("");
+  $("#scis").innerHTML = D.scientists.filter(p => p.t === t).map(p => `<div class="sci"><span class="y">${esc(p.y)} · ${esc(p.f)}</span><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p></div>`).join("");
+  $("#scis").scrollLeft = 0;
+  dispatchEvent(new Event("resize"));
+}
+$("#stabs").addEventListener("click", e => { const b = e.target.closest("[data-th]"); if (b && b.dataset.th !== sth) { setSTheme(b.dataset.th); const v = $("#v-scienza"), tb = $("#stabs"); if (tb.getBoundingClientRect().top < 0 || v.scrollTop > tb.offsetTop) v.scrollTo({ top: tb.offsetTop - 8, behavior: "smooth" }); } });
+setSTheme(sth);
 
 /* ---------- arte, cinema, letteratura v4 ---------- */
 $("#works").innerHTML = D.works.map(w => `<div class="wrow"><b>${esc(w.t)}</b><span class="y">${esc(w.y)}</span><span class="m">${esc(w.a)} · ${esc(w.w)}</span></div>`).join("");
