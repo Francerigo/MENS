@@ -1,4 +1,4 @@
-# Orbis
+# MENS
 
 Un atlante tascabile di cultura generale, pensato per il telefono: linea del tempo per aree geografiche, globo 3D con mappe storiche, scienza, arte, cinema, letteratura, musica, curiosità, geopolitica e quiz.
 
@@ -7,7 +7,7 @@ Un atlante tascabile di cultura generale, pensato per il telefono: linea del tem
 1. Apri il sito pubblicato con GitHub Pages dal browser del telefono (Safari su iPhone, Chrome su Android).
 2. iPhone: tocca Condividi, poi "Aggiungi alla schermata Home".
    Android: apri il menu ⋮, poi "Installa app" o "Aggiungi a schermata Home".
-3. Apri Orbis dall'icona: parte a schermo intero.
+3. Apri MENS dall'icona: parte a schermo intero.
 
 ## Crediti
 

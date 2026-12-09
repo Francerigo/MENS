@@ -2,18 +2,23 @@
 <html lang="it">
 <head>
 <meta charset="utf-8">
+<script>
+window.LANGS = { it: "Italiano", en: "English", de: "Deutsch", fr: "Français", es: "Español", zh: "中文", ar: "العربية" };
+(function () { var l = null; try { l = JSON.parse(localStorage.getItem("orbis-lang")); } catch (e) {} if (!l || !LANGS[l]) { var n = (navigator.language || "it").slice(0, 2).toLowerCase(); l = LANGS[n] ? n : "en"; } window.LANG = l; document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr"; })();
+</script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>Orbis</title>
+<title>MENS</title>
 <meta name="theme-color" content="#0f1729">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="Orbis">
+<meta name="apple-mobile-web-app-title" content="MENS">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="img/icons/icon-180.png">
+<link rel="icon" type="image/png" href="img/icons/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;500;600&family=Sora:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE everyday learning app: curious, bright, calm working parts
    IDEA a pocket atlas of general knowledge: each subject is a coloured plate you open and explore
@@ -49,6 +54,19 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .ico{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:6px}
 .brand{font-family:Sora,Inter,sans-serif;font-weight:700;font-size:18px;display:flex;align-items:center;gap:8px}
+.tright{display:flex;align-items:center;gap:10px}
+.langbtn{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border-radius:18px;background:var(--card);font-size:13px;font-weight:700}
+.langbtn .ico{width:18px;height:18px}
+.langsheet{position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.5);display:none;align-items:flex-end;justify-content:center}
+.langsheet.on{display:flex}
+.lsbox{width:min(100%,460px);background:var(--bg);border-radius:24px 24px 0 0;padding:18px 16px max(18px,env(safe-area-inset-bottom));display:grid;gap:6px}
+.lsbox h3{font-size:18px;margin:0 4px 6px}
+#langlist{display:grid;gap:6px}
+#langlist button{display:flex;justify-content:space-between;align-items:center;min-height:50px;padding:0 16px;border-radius:14px;background:var(--card);font-size:16px;font-weight:600}
+#langlist button.on{outline:2px solid var(--geo)}
+#langlist small{color:var(--mut);font-weight:500}
+.bmark{width:30px;height:30px;border-radius:8px}
+.brand{letter-spacing:.14em;font-family:Cinzel,Sora,serif}
 .back{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 14px 0 8px;margin-left:-8px;border-radius:22px;font-weight:500}
 .back:hover{background:var(--card)}
 .chip{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 14px;border-radius:19px;background:var(--card);font-size:14px;font-weight:500;white-space:nowrap;border:1px solid transparent}
@@ -639,11 +657,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <div id="app">
 <main>
 
+<div class="langsheet" id="langsheet" role="dialog" aria-label="Lingua"><div class="lsbox"><h3>Lingua</h3><div id="langlist"></div></div></div>
 <section class="view" id="v-home" aria-label="Esplora">
   <div class="wrap">
     <div class="top">
-      <div class="brand"><svg class="ico" style="color:var(--geo)"><use href="#i-globe"/></svg>Orbis</div>
-      <span class="mut small" id="streak"></span>
+      <div class="brand"><img class="bmark" src="img/icons/icon-192.png" alt="">MENS</div>
+      <span class="tright"><span class="mut small" id="streak"></span><button class="langbtn" id="langbtn" aria-label="Lingua" hidden><svg class="ico"><use href="#i-globe"/></svg><b id="langcode"></b></button></span>
     </div>
     <h1>Cosa esploriamo oggi?</h1>
     <p class="mut" style="margin-top:6px">Un atlante tascabile di cultura generale. Tocca una materia e perditi dentro.</p>
@@ -908,10 +927,42 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <script src="data10.js"></script>
 <script src="data11.js"></script>
 <script src="data12.js"></script>
+<script>if (LANG !== "it") document.write('<script src="i18n/' + LANG + '.js"><\/script>');</script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.34.4/dist/globe.gl.min.js"></script>
 <script>
 {
+/* ---------- lingue ---------- */
+const I18 = window.I18N || { ui: {}, pat: [], data: {} };
+const LOC = { it: "it-IT", en: "en-GB", de: "de-DE", fr: "fr-FR", es: "es-ES", zh: "zh-CN", ar: "ar" }[LANG] || "it-IT";
+const NUMLOC = LANG === "ar" ? "ar-u-nu-latn" : LOC;
+const PATS = (I18.pat || []).map(([re, to]) => [new RegExp("^" + re + "$"), to]);
+const tr = (s, v) => { let r = (I18.ui && I18.ui[s]) || s; if (r === s && PATS.length) for (const [re, to] of PATS) if (re.test(s)) { r = s.replace(re, to); break; } if (v) r = r.replace(/\{(\w+)\}/g, (m, k) => v[k] ?? m); return r; };
+window.tr = tr;
+if (LANG !== "it" && I18.data) {
+  /* copia italiana per le ricerche interne (es. contatti tra paesi), poi traduzione dei contenuti */
+  window.ORBIS_IT = JSON.parse(JSON.stringify(window.ORBIS));
+  const M = I18.data;
+  const walk = o => { if (Array.isArray(o)) { for (let i = 0; i < o.length; i++) { const v = o[i]; if (typeof v === "string") { if (M[v]) o[i] = M[v]; } else if (v && typeof v === "object") walk(v); } } else if (o && typeof o === "object") for (const k of Object.keys(o)) { if (k === "relAlias") continue; const v = o[k]; if (typeof v === "string") { if (M[v]) o[k] = M[v]; } else if (v && typeof v === "object") walk(v); } };
+  walk(window.ORBIS);
+}
+/* traduzione dell'interfaccia: testi fissi e testi creati dagli script */
+const TRA = ["placeholder", "aria-label", "title"];
+const trNode = n => { const t = n.nodeValue, k = t.trim(); if (!k || k.length > 400) return; const v = tr(k); if (v !== k) n.nodeValue = t.replace(k, v); };
+const trEl = root => {
+  if (root.nodeType === 3) return trNode(root);
+  if (root.nodeType !== 1 || root.closest("#tlin,.glbl,script,style")) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement && n.parentElement.closest("#tlin,script,style") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  let n; while ((n = w.nextNode())) trNode(n);
+  const els = [root, ...root.querySelectorAll("[placeholder],[aria-label],[title]")];
+  for (const e of els) for (const a of TRA) { const v = e.getAttribute && e.getAttribute(a); if (v) { const t = tr(v); if (t !== v) e.setAttribute(a, t); } }
+};
+if (LANG !== "it") {
+  document.title = tr(document.title);
+  new MutationObserver(ms => { for (const m of ms) { if (m.type === "childList") m.addedNodes.forEach(trEl); else if (m.type === "characterData") trNode(m.target); else if (m.type === "attributes") { const v = m.target.getAttribute(m.attributeName); if (v) { const t = tr(v); if (t !== v) m.target.setAttribute(m.attributeName, t); } } } })
+    .observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: TRA });
+  trEl(document.body);
+}
 const D = window.ORBIS;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
@@ -925,7 +976,8 @@ const CATS = [
 ];
 const ICON = { storia: "i-time", geografia: "i-globe", scienza: "i-atom", cinema: "i-film", arte: "i-brush" };
 const LC = { eu: "#3b6cf6", me: "#d08a00", af: "#d9542b", as: "#e0457b", am: "#14a06a", wo: "#7d4dff" };
-const fmtY = y => y < 0 ? (-y).toLocaleString("it-IT") + " a.C." : String(y);
+const BC = { it: " a.C.", en: " BC", de: " v. Chr.", fr: " av. J.-C.", es: " a. C.", zh: "", ar: " ق.م" }[LANG];
+const fmtY = y => y < 0 ? (LANG === "zh" ? "公元前" + (-y).toLocaleString(NUMLOC) + "年" : (-y).toLocaleString(NUMLOC) + BC) : (LANG === "zh" ? y + "年" : String(y));
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 let world = null;
 const blobs = {};
@@ -961,6 +1013,10 @@ document.addEventListener("click", e => { const b = e.target.closest("[data-go]"
 addEventListener("hashchange", route);
 
 /* ---------- home ---------- */
+$("#langcode").textContent = LANG.toUpperCase();
+$("#langlist").innerHTML = Object.entries(window.LANGS).map(([k, n]) => `<button data-lang="${k}" class="${k === LANG ? "on" : ""}" lang="${k}"><span>${n}</span><small>${k.toUpperCase()}</small></button>`).join("");
+$("#langbtn").onclick = () => $("#langsheet").classList.add("on");
+$("#langsheet").addEventListener("click", e => { const b = e.target.closest("[data-lang]"); if (b) { store.set("lang", b.dataset.lang); location.reload(); return; } if (e.target.id === "langsheet") $("#langsheet").classList.remove("on"); });
 $("#n-storia").textContent = D.events.length + " eventi, " + D.lanes.length + " aree del mondo";
 const catOf = id => CATS.find(c => c.id === id);
 /* "Lo sapevi?": a ogni apertura 12 curiosità mai viste (o non viste di recente), alternando le materie */
@@ -1285,13 +1341,13 @@ const yStep = y => { const d = 2060 - y; return d > 20000 ? 5000 : d > 6000 ? 10
 const yClamp = y => Math.max(-300000, Math.min(2026, Math.round(y))) || 1;
 const yFmt = y => fmtY(y === 0 ? 1 : y);
 const rangeOf = e => { if (e._r !== undefined) return e._r; const m = (e.w || "").match(/^(?:circa\s)?(\d{3,4})\s*[–-]\s*(\d{2,4})$/); let r = null; if (m) { let b = +m[2]; if (m[2].length < m[1].length) b = +(m[1].slice(0, m[1].length - m[2].length) + m[2]); if (b > +m[1] && +m[1] === e.y) r = [e.y, b]; } return (e._r = r); };
-const relTxt = (e, y) => { const r = rangeOf(e); if (r && y >= r[0] && y <= r[1]) return ["in corso", true]; const d = e.y - y; if (d === 0) return ["proprio quell'anno", true]; const a = Math.abs(d), n = a >= 10000 ? Math.round(a / 1000).toLocaleString("it-IT") + " mila anni" : a.toLocaleString("it-IT") + (a === 1 ? " anno" : " anni"); return [d < 0 ? n + " prima" : n + " dopo", false]; };
+const relTxt = (e, y) => { const r = rangeOf(e); if (r && y >= r[0] && y <= r[1]) return ["in corso", true]; const d = e.y - y; if (d === 0) return ["proprio quell'anno", true]; const a = Math.abs(d), n = a >= 10000 ? Math.round(a / 1000).toLocaleString(NUMLOC) + " mila anni" : a.toLocaleString(NUMLOC) + (a === 1 ? " anno" : " anni"); return [d < 0 ? n + " prima" : n + " dopo", false]; };
 function yearPick(y) { yv = yClamp(y); renderYear(); }
 function renderYear() {
   if (tmode !== "year") return;
   const y = yv, w = winOf(y), era = D.eras.find(r => y >= r.a && y < r.b), g = yStep(y);
   $("#ybig").textContent = yFmt(y); $("#yera").textContent = era ? era.n : "";
-  $("#yprevl").textContent = "−" + g.toLocaleString("it-IT"); $("#ynextl").textContent = "+" + g.toLocaleString("it-IT");
+  $("#yprevl").textContent = "−" + g.toLocaleString(NUMLOC); $("#ynextl").textContent = "+" + g.toLocaleString(NUMLOC);
   $("#ynext").disabled = y >= 2026; $("#yprev").disabled = y <= -300000;
   $("#yth").style.left = (fOfU(U(y)) * 100) + "%";
   $("#yquick").querySelectorAll("[data-yq]").forEach(c => c.classList.toggle("on", +c.dataset.yq === y));
@@ -1415,7 +1471,7 @@ function cmpRender() {
   if (pairs.length) h += `<div class="cmpsum cmppairs"><button class="${!cmpPair ? "on" : ""}" data-pp="">Tutti</button><button class="${cmpPair === "all3" ? "on" : ""}" data-pp="all3">Tutti e tre</button>${pairs.map(p => `<button class="${cmpPair === p.join(" ") ? "on" : ""}" data-pp="${p.join(" ")}">${esc(cname(p[0]))} e ${esc(cname(p[1]))}</button>`).join("")}</div>`;
   if (list.length) h += `<div class="cmpsum"><button class="${!cmpType ? "on" : ""}" data-ty="">${list.length} moment${list.length === 1 ? "o" : "i"}</button>${Object.keys(TYPES).filter(k => counts[k]).map(k => `<button class="${cmpType === k ? "on" : ""}" data-ty="${k}" style="--tc:${TYPES[k][1]}"><i></i>${TYPES[k][0]} ${counts[k]}</button>`).join("")}</div>`;
   h += shown.map(({ x, hit }) => `<div class="cmpi" style="--tc:${TYPES[x.k][1]}"><span class="y">${esc(fmtY(x.y))}</span><div><span class="tg">${TYPES[x.k][0]}</span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p><div class="fl">${x.c.filter(a => CNAME[a]).map(a => `<span style="${hit.includes(a) ? "color:var(--ink);font-weight:600" : ""}">${flagImg(a, "")}${esc(cname(a))}</span>`).join("")}</div>${x.src ? `<div class="src">Dalla storia di ${esc(cname(x.src))}</div>` : ""}${x.ev != null ? `<button class="chip go" data-goev="${x.ev}">Vedi sulla linea del tempo</button>` : ""}</div></div>`).join("");
-  if (!list.length) h += `<p class="cmpnone">Nei contenuti di Orbis non ci sono ancora contatti diretti tra ${S.map(cname).join(S.length === 3 ? ", " : " e ")}. Prova con altri paesi.</p>`;
+  if (!list.length) h += `<p class="cmpnone">Nei contenuti di MENS non ci sono ancora contatti diretti tra ${S.map(cname).join(S.length === 3 ? ", " : " e ")}. Prova con altri paesi.</p>`;
   box.innerHTML = h;
   hydrate($("#cmpsel")); hydrate(box);
 }
@@ -1452,7 +1508,7 @@ let G = null, feats = [], M = {}, csel = null, hov = null, gstarted = false, gmo
 const hcache = {};
 const laneOf = m => m.r === "Europa" ? "eu" : m.r === "Africa" ? "af" : m.r === "Americhe" ? "am" : m.sr === "Asia occidentale" ? "me" : (m.r === "Asia" || m.r === "Oceania") ? "as" : "wo";
 const flagImg = (a2, cls) => /^[A-Z]{2}$/.test(a2) ? `<img class="${cls}" data-src="img/flags/${a2.toLowerCase()}.svg" alt="">` : "";
-const fmtPop = p => p >= 1000 ? (p / 1000).toLocaleString("it-IT", { maximumFractionDigits: 2 }) + " miliardi" : p >= 1 ? p.toLocaleString("it-IT", { maximumFractionDigits: 1 }) + " milioni" : Math.round(p * 1000).toLocaleString("it-IT") + " mila";
+const fmtPop = p => p >= 1000 ? (p / 1000).toLocaleString(NUMLOC, { maximumFractionDigits: 2 }) + " miliardi" : p >= 1 ? p.toLocaleString(NUMLOC, { maximumFractionDigits: 1 }) + " milioni" : Math.round(p * 1000).toLocaleString(NUMLOC) + " mila";
 const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const hname = n => (D.histNames && D.histNames[n]) || n;
 const hcol = (s, a) => { let h = 7; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return `hsla(${h % 360},${55 + h % 25}%,${52 + (h >> 8) % 14}%,${a})`; };
@@ -1548,7 +1604,7 @@ function selectCountry(f) {
   const m = f.m, cur = D.countries[m.a2];
   const alt = m.area > 5e6 ? 1.6 : m.area > 1e6 ? 1.15 : m.area > 2e5 ? 0.8 : 0.6;
   if (m.ll) flyTo(m.ll[0], m.ll[1], alt);
-  const st = [["Capitale", m.cap || "—"], ["Popolazione", cur ? fmtPop(cur.p) : "—"], ["Superficie", Math.round(m.area).toLocaleString("it-IT") + " km²"], ["Lingue", (m.l || []).join(", ") || "—"], ["Valuta", (m.cur || []).join(", ") || "—"], ["Area", m.r]];
+  const st = [["Capitale", m.cap || "—"], ["Popolazione", cur ? fmtPop(cur.p) : "—"], ["Superficie", Math.round(m.area).toLocaleString(NUMLOC) + " km²"], ["Lingue", (m.l || []).join(", ") || "—"], ["Valuta", (m.cur || []).join(", ") || "—"], ["Area", m.r]];
   $("#ccard").innerHTML = `<div class="chead">${flagImg(m.a2, "flagimg")}<div><h2>${esc(m.n)}</h2><p>${esc(m.sr || m.r)}</p></div><button class="close" id="cx" aria-label="Chiudi"><svg class="ico"><use href="#i-x"/></svg></button></div>
     <div class="stats">${st.filter(s => s[1] !== "—" || s[0] !== "Popolazione").map(s => `<div><b>${s[0]}</b><span>${esc(s[1])}</span></div>`).join("")}</div>
     ${cur ? `<span class="sym">Simbolo: ${esc(cur.s)}</span><h3>Da sapere</h3><ul>${cur.f.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p style="color:#aab6cc;font-size:14px;margin-bottom:14px">Scheda essenziale. Le curiosità per questo paese arriveranno con i prossimi contenuti.</p>`}
@@ -1618,7 +1674,7 @@ function renderSolar() {
   $("#solar").innerHTML = `<div class="sun" aria-hidden="true"></div>` + D.planets.map((p, i) => { const s = Math.round(16 + Math.sqrt(p.r) * 20); return `<button class="planet${p.ring ? " ring" : ""}${i === psel ? " on" : ""}" data-p="${i}" style="--pc:${p.c}"><i style="width:${s}px;height:${s}px"${p.tex ? ` data-bg="${p.tex}"` : ""}></i>${esc(p.n)}</button>`; }).join("");
   hydrate($("#solar"));
   const p = D.planets[psel];
-  $("#pcard").innerHTML = `<h3>${esc(p.n)}</h3><div class="k"><span>Distanza dal Sole <b>${esc(p.d)}</b></span><span>Diametro <b>${p.r.toLocaleString("it-IT")} × Terra</b></span></div><p>${esc(p.fa)}</p>`;
+  $("#pcard").innerHTML = `<h3>${esc(p.n)}</h3><div class="k"><span>Distanza dal Sole <b>${esc(p.d)}</b></span><span>Diametro <b>${p.r.toLocaleString(NUMLOC)} × Terra</b></span></div><p>${esc(p.fa)}</p>`;
 }
 $("#solar").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (!b) return; psel = +b.dataset.p; const sl = $("#solar").scrollLeft; renderSolar(); $("#solar").scrollLeft = sl; });
 renderSolar();
