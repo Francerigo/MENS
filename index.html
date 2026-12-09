@@ -72,6 +72,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .cards::-webkit-scrollbar{display:none}
 .fact{flex:0 0 min(78%,320px);scroll-snap-align:start;border-radius:18px;padding:16px;background:var(--card);border-top:5px solid var(--c)}
 .fact b{display:block;font-size:13px;color:var(--mut);font-weight:600;margin-bottom:4px}
+.fmore{flex-basis:150px;display:grid;place-items:center;align-content:center;gap:6px;text-align:center;border-top-color:var(--mut);font-weight:600}
+.fmore small{font-size:12px;color:var(--mut);font-weight:500}
+.fnew{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:0 12px;border-radius:17px;background:var(--card);font-size:13.5px;font-weight:600}
+.fnew .ico{width:16px;height:16px}
 .qbanner{margin-top:24px;display:flex;align-items:center;gap:14px;padding:16px;border-radius:20px;background:var(--card);width:100%;text-align:left}
 .qbanner svg.wheel{width:58px;height:58px;flex:none}
 /* storia */
@@ -606,7 +610,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   <symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.5v.01"/></symbol>
   <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
-  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+  <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h3.5c2 0 3.2 1 4.3 2.7l2.4 4.6c1.1 1.7 2.3 2.7 4.3 2.7H21M3 17h3.5c1.4 0 2.4-.5 3.2-1.4M14 8.4c.8-.9 1.8-1.4 3.2-1.4H21M18 4l3 3-3 3M18 14l3 3-3 3"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
   <symbol id="i-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(-60 12 12)"/></symbol>
   <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/></symbol>
@@ -673,7 +677,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
         <h2>Geopolitica</h2><p>Le crisi di oggi e le loro radici</p>
       </button>
     </div>
-    <div class="sec"><h2>Lo sapevi?</h2><span class="mut small">Scorri</span></div>
+    <div class="sec"><h2>Lo sapevi?</h2><button class="fnew" id="fnew"><svg class="ico"><use href="#i-shuffle"/></svg>Altre</button></div>
     <div class="cards" id="facts"></div>
     <button class="qbanner" data-go="quiz">
       <svg class="wheel" viewBox="-50 -50 100 100" id="miniwheel" aria-hidden="true"></svg>
@@ -864,6 +868,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <script src="data7.js"></script>
 <script src="data8.js"></script>
 <script src="data9.js"></script>
+<script src="data10.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.34.4/dist/globe.gl.min.js"></script>
 <script>
@@ -919,7 +924,27 @@ addEventListener("hashchange", route);
 /* ---------- home ---------- */
 $("#n-storia").textContent = D.events.length + " eventi, " + D.lanes.length + " aree del mondo";
 const catOf = id => CATS.find(c => c.id === id);
-$("#facts").innerHTML = shuffle(D.facts).map(f => `<div class="fact" style="--c:${catOf(f.c).c}"><b>${esc(catOf(f.c).n)}</b>${esc(f.t)}</div>`).join("");
+/* "Lo sapevi?": a ogni apertura 12 curiosità mai viste (o non viste di recente), alternando le materie */
+const FKEY = f => f.t.slice(0, 40);
+function pickFacts(n) {
+  let seen = store.get("facts-seen", []);
+  const fresh = () => D.facts.filter(f => !seen.includes(FKEY(f)));
+  if (fresh().length < n) seen = seen.slice(-Math.floor(D.facts.length / 3));
+  const by = {};
+  shuffle(fresh()).forEach(f => (by[f.c] = by[f.c] || []).push(f));
+  const cats = shuffle(Object.keys(by)), out = [];
+  while (out.length < n && cats.some(c => by[c].length)) for (const c of cats) if (by[c].length && out.length < n) out.push(by[c].shift());
+  store.set("facts-seen", seen.concat(out.map(FKEY)));
+  return out;
+}
+function renderFacts() {
+  const box = $("#facts");
+  box.innerHTML = pickFacts(12).map(f => `<div class="fact" style="--c:${catOf(f.c).c}"><b>${esc(catOf(f.c).n)}</b>${esc(f.t)}</div>`).join("") + `<button class="fact fmore" id="fmore"><svg class="ico"><use href="#i-shuffle"/></svg><span>Altre curiosità</span><small>${D.facts.length} in tutto</small></button>`;
+  box.scrollLeft = 0;
+  $("#fmore").onclick = renderFacts;
+}
+renderFacts();
+$("#fnew").onclick = renderFacts;
 
 /* ---------- timeline ---------- */
 const tl = $("#tl"), tlin = $("#tlin");
