@@ -5,7 +5,7 @@
 <script>
 window.LANGS = { it: "Italiano", en: "English", de: "Deutsch", fr: "Français", es: "Español", zh: "中文", ar: "العربية" };
 /* lingue già complete: le altre restano nascoste finché la traduzione non è finita */
-window.READY = ["it", "en", "de", "fr", "es"];
+window.READY = ["it", "en", "de", "fr", "es", "zh"];
 (function () { var l = null; try { l = JSON.parse(localStorage.getItem("orbis-lang")); } catch (e) {} if (!l || READY.indexOf(l) < 0) { var n = (navigator.language || "it").slice(0, 2).toLowerCase(); l = READY.indexOf(n) >= 0 ? n : "en"; } window.LANG = l; document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr"; })();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -1362,7 +1362,7 @@ const yStep = y => { const d = 2060 - y; return d > 20000 ? 5000 : d > 6000 ? 10
 const yClamp = y => Math.max(-300000, Math.min(2026, Math.round(y))) || 1;
 const yFmt = y => fmtY(y === 0 ? 1 : y);
 const rangeOf = e => { if (e._r !== undefined) return e._r; const m = (e.w || "").match(/^(?:circa\s)?(\d{3,4})\s*[–-]\s*(\d{2,4})$/); let r = null; if (m) { let b = +m[2]; if (m[2].length < m[1].length) b = +(m[1].slice(0, m[1].length - m[2].length) + m[2]); if (b > +m[1] && +m[1] === e.y) r = [e.y, b]; } return (e._r = r); };
-const relTxt = (e, y) => { const r = rangeOf(e); if (r && y >= r[0] && y <= r[1]) return ["in corso", true]; const d = e.y - y; if (d === 0) return ["proprio quell'anno", true]; const a = Math.abs(d), n = a >= 10000 ? Math.round(a / 1000).toLocaleString(NUMLOC) + " mila anni" : a.toLocaleString(NUMLOC) + (a === 1 ? " anno" : " anni"); return [d < 0 ? n + " prima" : n + " dopo", false]; };
+const relTxt = (e, y) => { const r = rangeOf(e); if (r && y >= r[0] && y <= r[1]) return ["in corso", true]; const d = e.y - y; if (d === 0) return ["proprio quell'anno", true]; const a = Math.abs(d); if (LANG === "zh") return [(a >= 10000 ? (a / 10000).toLocaleString(NUMLOC, { maximumFractionDigits: 1 }) + "万" : String(a)) + (d < 0 ? "年前" : "年后"), false]; const n = a >= 10000 ? Math.round(a / 1000).toLocaleString(NUMLOC) + " mila anni" : a.toLocaleString(NUMLOC) + (a === 1 ? " anno" : " anni"); return [d < 0 ? n + " prima" : n + " dopo", false]; };
 function yearPick(y) { yv = yClamp(y); renderYear(); }
 function renderYear() {
   if (tmode !== "year") return;
@@ -1396,7 +1396,7 @@ $("#ysegs").innerHTML = D.eras.map((e, i) => `<div style="width:${ENW[i] / ENT *
 $("#yquick").addEventListener("click", e => { const b = e.target.closest("[data-yq]"); if (b) yearPick(+b.dataset.yq); });
 $("#yprev").onclick = () => { const g = yStep(yv - 1); yearPick(Math.round(yv / g) * g === yv ? yv - g : Math.floor(yv / g) * g); };
 $("#ynext").onclick = () => { const g = yStep(yv); yearPick(Math.round(yv / g) * g === yv ? yv + g : Math.ceil(yv / g) * g); };
-const parseYear = t => { t = norm(t).replace(/\s+/g, " ").trim(); const m = t.match(/(-?)\s*([\d.' ]+)/); if (!m) return null; let n = parseInt(m[2].replace(/[.' ]/g, ""), 10); if (isNaN(n)) return null; if (/mila/.test(t)) n *= 1000; if (m[1] || /a\.? ?c\b|ac\b|bc\b|avanti/.test(t)) n = -n; return n; };
+const parseYear = t => { t = norm(t).replace(/\s+/g, " ").trim(); const m = t.match(/(-?)\s*([\d.' ]+)/); if (!m) return null; let n = parseInt(m[2].replace(/[.' ]/g, ""), 10); if (isNaN(n)) return null; if (/mila/.test(t)) n *= 1000; if (m[1] || /a\.? ?c\b|ac\b|bc\b|avanti|v\.? ?chr|av\.? ?j|前|ق/.test(t)) n = -n; return n; };
 $("#ybig").onclick = () => { const i = $("#yin"); $("#ybig").hidden = true; i.hidden = false; i.value = ""; i.focus(); };
 const yinDone = ok => { const i = $("#yin"); if (i.hidden) return; const v = ok ? parseYear(i.value) : null; i.hidden = true; $("#ybig").hidden = false; if (v != null) yearPick(v); };
 $("#yin").addEventListener("keydown", e => { if (e.key === "Enter") yinDone(true); if (e.key === "Escape") yinDone(false); });
@@ -1530,7 +1530,7 @@ let G = null, feats = [], M = {}, csel = null, hov = null, gstarted = false, gmo
 const hcache = {};
 const laneOf = m => m.r === "Europa" ? "eu" : m.r === "Africa" ? "af" : m.r === "Americhe" ? "am" : m.sr === "Asia occidentale" ? "me" : (m.r === "Asia" || m.r === "Oceania") ? "as" : "wo";
 const flagImg = (a2, cls) => /^[A-Z]{2}$/.test(a2) ? `<img class="${cls}" data-src="img/flags/${a2.toLowerCase()}.svg" alt="">` : "";
-const fmtPop = p => p >= 1000 ? (p / 1000).toLocaleString(NUMLOC, { maximumFractionDigits: 2 }) + " miliardi" : p >= 1 ? p.toLocaleString(NUMLOC, { maximumFractionDigits: 1 }) + " milioni" : Math.round(p * 1000).toLocaleString(NUMLOC) + " mila";
+const fmtPop = p => LANG === "zh" ? (p >= 100 ? (p / 100).toLocaleString(NUMLOC, { maximumFractionDigits: 2, useGrouping: false }) + "亿" : p >= 0.01 ? (p * 100).toLocaleString(NUMLOC, { maximumFractionDigits: 1, useGrouping: false }) + "万" : String(Math.round(p * 1e6))) : p >= 1000 ? (p / 1000).toLocaleString(NUMLOC, { maximumFractionDigits: 2 }) + " miliardi" : p >= 1 ? p.toLocaleString(NUMLOC, { maximumFractionDigits: 1 }) + " milioni" : Math.round(p * 1000).toLocaleString(NUMLOC) + " mila";
 const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 const hname = n => (D.histNames && D.histNames[n]) || n;
 const hcol = (s, a) => { let h = 7; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return `hsla(${h % 360},${55 + h % 25}%,${52 + (h >> 8) % 14}%,${a})`; };
