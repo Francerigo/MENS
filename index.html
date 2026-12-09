@@ -305,6 +305,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 @media(min-width:760px){.qhome{grid-template-columns:260px minmax(0,1fr);align-items:start}}
 .qwheel{background:var(--card);border-radius:24px;padding:18px;display:grid;justify-items:center;gap:10px}
 .qwheel svg{width:min(220px,60vw);height:auto}
+.qreset{font:inherit;font-size:13px;color:var(--mut);background:none;border:1px solid var(--line,rgba(0,0,0,.12));border-radius:999px;padding:6px 14px}
+.qwnote{font-size:12px;color:var(--mut);text-align:center}
 .legend{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;font-size:13px}
 .legend span{display:inline-flex;gap:6px;align-items:center}
 .legend i{width:10px;height:10px;border-radius:50%;background:var(--c)}
@@ -721,7 +723,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       <svg class="wheel" viewBox="-50 -50 100 100" id="miniwheel" aria-hidden="true"></svg>
       <span><b style="display:block;font-weight:600">Mettiti alla prova</b><span class="mut small">Quando vuoi, i quiz sono nella loro sezione. Completa la ruota delle materie.</span></span>
     </button>
-    <p class="credits">Immagini: Terra satellitare NASA Blue Marble; texture dei pianeti di James Hastings-Trew (Planet Pixel Emporium); dipinti di pubblico dominio; bandiere flag-icons (MIT); confini storici da historical-basemaps di André Ourednik (GPL-3.0), approssimativi. Testi di Orbis: prima stesura da rileggere.</p>
+    <p class="credits">Immagini: Terra satellitare NASA Blue Marble; texture dei pianeti di James Hastings-Trew (Planet Pixel Emporium); dipinti di pubblico dominio; bandiere flag-icons (MIT); confini storici da historical-basemaps di André Ourednik (GPL-3.0), approssimativi. Testi di MENS: prima stesura da rileggere.</p>
   </div>
 </section>
 
@@ -937,7 +939,20 @@ const I18 = window.I18N || { ui: {}, pat: [], data: {} };
 const LOC = { it: "it-IT", en: "en-GB", de: "de-DE", fr: "fr-FR", es: "es-ES", zh: "zh-CN", ar: "ar" }[LANG] || "it-IT";
 const NUMLOC = LANG === "ar" ? "ar-u-nu-latn" : LOC;
 const PATS = (I18.pat || []).map(([re, to]) => [new RegExp("^" + re + "$"), to]);
-const tr = (s, v) => { let r = (I18.ui && I18.ui[s]) || s; if (r === s && PATS.length) for (const [re, to] of PATS) if (re.test(s)) { r = s.replace(re, to); break; } if (v) r = r.replace(/\{(\w+)\}/g, (m, k) => v[k] ?? m); return r; };
+const BCX = { it: " a.C.", en: " BC", de: " v. Chr.", fr: " av. J.-C.", es: " a. C.", zh: "", ar: " ق.م" }[LANG] || " a.C.";
+const yrIt = (n, bc) => { const v = +String(n).replace(/\./g, ""); const f = v >= 10000 ? v.toLocaleString(NUMLOC) : String(v); return LANG === "zh" ? (bc ? "公元前" + f + "年" : f + "年") : f + (bc ? BCX : ""); };
+const YRE = /^(c\. )?(\d[\d.]*)(?:–(\d[\d.]*))?( a\.C\.)?$/;
+const trYr = s => { const m = YRE.exec(s); if (!m || (!m[4] && !m[1])) return null; const c = m[1] ? ({ it: "c. ", en: "c. ", de: "ca. ", fr: "v. ", es: "c. ", zh: "约", ar: "حوالي " }[LANG] || "c. ") : ""; return c + (m[3] ? yrIt(m[2], m[4] && LANG !== "zh" ? false : !!m[4]) + "–" + yrIt(m[3], !!m[4]) : yrIt(m[2], !!m[4])); };
+const tr1 = s => (I18.ui && I18.ui[s]) || (I18.data && I18.data[s]) || null;
+const tr = (s, v) => {
+  let r = LANG === "it" ? s : tr1(s);
+  if (r == null && PATS.length) for (const [re, to] of PATS) if (re.test(s)) { r = s.replace(re, to).replace(/⟦(.*?)⟧/g, (m, x) => tr(x)); break; }
+  if (r == null) r = trYr(s);
+  if (r == null && s.includes(" · ")) { const ps = s.split(" · "), o = ps.map(x => tr(x)); if (o.some((x, i) => x !== ps[i])) r = o.join(" · "); }
+  if (r == null) r = s;
+  if (v) r = r.replace(/\{(\w+)\}/g, (m, k) => v[k] ?? m);
+  return r;
+};
 window.tr = tr;
 if (LANG !== "it" && I18.data) {
   /* copia italiana per le ricerche interne (es. contatti tra paesi), poi traduzione dei contenuti */
@@ -977,7 +992,8 @@ const CATS = [
 const ICON = { storia: "i-time", geografia: "i-globe", scienza: "i-atom", cinema: "i-film", arte: "i-brush" };
 const LC = { eu: "#3b6cf6", me: "#d08a00", af: "#d9542b", as: "#e0457b", am: "#14a06a", wo: "#7d4dff" };
 const BC = { it: " a.C.", en: " BC", de: " v. Chr.", fr: " av. J.-C.", es: " a. C.", zh: "", ar: " ق.م" }[LANG];
-const fmtY = y => y < 0 ? (LANG === "zh" ? "公元前" + (-y).toLocaleString(NUMLOC) + "年" : (-y).toLocaleString(NUMLOC) + BC) : (LANG === "zh" ? y + "年" : String(y));
+const gY = n => n >= 10000 ? n.toLocaleString(NUMLOC) : String(n);
+const fmtY = y => y < 0 ? (LANG === "zh" ? "公元前" + gY(-y) + "年" : gY(-y) + BC) : (LANG === "zh" ? y + "年" : String(y));
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
 let world = null;
 const blobs = {};
@@ -989,7 +1005,9 @@ function hydrate(root) {
 const HY = [-3000, -1500, -500, -323, -200, -1, 100, 400, 600, 800, 1000, 1200, 1279, 1400, 1492, 1530, 1650, 1715, 1783, 1815, 1880, 1914, 1920, 1938, 1945, 1960, 1994];
 const nearY = y => HY.reduce((b, h) => Math.abs(h - y) < Math.abs(b - y) ? h : b, HY[0]);
 let pendingHist = null;
-const loadWorld = () => world || (world = fetch("world.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }));
+const DNAMES = LANG !== "it" && Intl.DisplayNames ? new Intl.DisplayNames([LOC], { type: "region" }) : null;
+const locWorld = w => { if (LANG === "it") return w; const M = I18.data || {}, t = v => M[v] || v; Object.values(w.meta).forEach(m => { let n = null; try { n = DNAMES && /^[A-Z]{2}$/.test(m.a2) ? DNAMES.of(m.a2) : null; } catch (e) {} m.n = n && n !== m.a2 ? n : t(m.n); m.cap = m.cap && t(m.cap); m.l = (m.l || []).map(t); m.cur = (m.cur || []).map(t); m.srD = m.sr && t(m.sr); m.rD = tr(m.r); }); return w; };
+const loadWorld = () => world || (world = fetch("world.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(locWorld));
 
 /* ---------- routing ---------- */
 const VIEWS = ["home", "storia", "mondo", "scienza", "cinema", "arte", "letteratura", "musica", "curiosita", "geopolitica", "paese", "quiz"];
@@ -1436,8 +1454,9 @@ function relIndex() {
   const AL = Object.entries(D.relAlias || {}).map(([k, v]) => [k, new RegExp(`\\b(?:${v})\\b`)]);
   const found = (txt, base) => { const set = new Set(base); for (const [k, re] of AL) if (re.test(txt)) set.add(k); return [...set]; };
   const out = (D.rel || []).map(x => ({ ...x, cur: 1 }));
-  for (const [a2, h] of Object.entries(D.hist || {})) for (const [y, t, d] of h.e) { const c = found(norm(t + " " + d), [a2]); if (c.length > 1) out.push({ y, c, k: classify(norm(t + " " + d)), t, d, src: a2 }); }
-  for (const e of EV) { const c = found(norm(e.t + " " + e.d), []); if (c.length > 1) out.push({ y: e.y, c, k: classify(norm(e.t + " " + e.d)), t: e.t, d: e.d, ev: e.i }); }
+  const IT = window.ORBIS_IT || D;
+  for (const [a2, h] of Object.entries(D.hist || {})) h.e.forEach(([y, t, d], j) => { const o = IT.hist && IT.hist[a2] && IT.hist[a2].e[j], s = norm(o ? o[1] + " " + o[2] : t + " " + d); const c = found(s, [a2]); if (c.length > 1) out.push({ y, c, k: classify(s), t, d, src: a2 }); });
+  for (const e of EV) { const o = IT.events[e.i], s = norm(o.t + " " + o.d); const c = found(s, []); if (c.length > 1) out.push({ y: e.y, c, k: classify(s), t: e.t, d: e.d, ev: e.i }); }
   return (RELX = out);
 }
 const cname = a2 => CNAME[a2] || a2;
@@ -1477,7 +1496,7 @@ function cmpRender() {
 }
 async function cmpOpen() {
   $("#cmp").classList.add("on");
-  if (!Object.keys(CNAME).length) { try { const w = await loadWorld(); Object.values(w.meta).forEach(m => { if (m.a2) CNAME[m.a2] = m.n; }); CNAME.PS = CNAME.PS || "Palestina"; } catch (e) {} }
+  if (!Object.keys(CNAME).length) { try { const w = await loadWorld(); Object.values(w.meta).forEach(m => { if (m.a2) CNAME[m.a2] = m.n; }); CNAME.PS = CNAME.PS || tr("Palestina"); } catch (e) {} }
   cmpRender();
 }
 $("#lanes").addEventListener("click", e => { if (e.target.closest("#cmpbtn")) cmpOpen(); });
@@ -1604,8 +1623,8 @@ function selectCountry(f) {
   const m = f.m, cur = D.countries[m.a2];
   const alt = m.area > 5e6 ? 1.6 : m.area > 1e6 ? 1.15 : m.area > 2e5 ? 0.8 : 0.6;
   if (m.ll) flyTo(m.ll[0], m.ll[1], alt);
-  const st = [["Capitale", m.cap || "—"], ["Popolazione", cur ? fmtPop(cur.p) : "—"], ["Superficie", Math.round(m.area).toLocaleString(NUMLOC) + " km²"], ["Lingue", (m.l || []).join(", ") || "—"], ["Valuta", (m.cur || []).join(", ") || "—"], ["Area", m.r]];
-  $("#ccard").innerHTML = `<div class="chead">${flagImg(m.a2, "flagimg")}<div><h2>${esc(m.n)}</h2><p>${esc(m.sr || m.r)}</p></div><button class="close" id="cx" aria-label="Chiudi"><svg class="ico"><use href="#i-x"/></svg></button></div>
+  const st = [["Capitale", m.cap || "—"], ["Popolazione", cur ? fmtPop(cur.p) : "—"], ["Superficie", Math.round(m.area).toLocaleString(NUMLOC) + " km²"], ["Lingue", (m.l || []).join(", ") || "—"], ["Valuta", (m.cur || []).join(", ") || "—"], ["Area", m.rD || m.r]];
+  $("#ccard").innerHTML = `<div class="chead">${flagImg(m.a2, "flagimg")}<div><h2>${esc(m.n)}</h2><p>${esc(m.srD || m.sr || m.r)}</p></div><button class="close" id="cx" aria-label="Chiudi"><svg class="ico"><use href="#i-x"/></svg></button></div>
     <div class="stats">${st.filter(s => s[1] !== "—" || s[0] !== "Popolazione").map(s => `<div><b>${s[0]}</b><span>${esc(s[1])}</span></div>`).join("")}</div>
     ${cur ? `<span class="sym">Simbolo: ${esc(cur.s)}</span><h3>Da sapere</h3><ul>${cur.f.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p style="color:#aab6cc;font-size:14px;margin-bottom:14px">Scheda essenziale. Le curiosità per questo paese arriveranno con i prossimi contenuti.</p>`}
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="cbtn" id="cstory">La sua storia</button><button class="cbtn ghost" id="chist">Eventi dell'area</button></div>`;
@@ -1835,7 +1854,7 @@ function renderPaese() {
   const nameRe = new RegExp("\\b" + m.n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
   const evs = EV.filter(e => nameRe.test(e.t + " " + e.d)).slice(0, 10);
   box.innerHTML = `<button class="back" data-go="mondo"><svg class="ico"><use href="#i-left"/></svg>Mondo</button>
-    <div class="phead">${flagImg(m.a2, "flagimg")}<div><p class="mut small">Storia · ${esc(m.sr || m.r)}</p><h1>${esc(m.n)}</h1></div></div>
+    <div class="phead">${flagImg(m.a2, "flagimg")}<div><p class="mut small">Storia · ${esc(m.srD || m.sr || m.r)}</p><h1>${esc(m.n)}</h1></div></div>
     <p class="intro">${esc(h ? h.i : `Questa pagina racconta la storia del territorio attraverso le mappe: chi ha governato questo territorio, epoca per epoca, dal 3000 a.C. a oggi.`)}</p>
     ${h ? `<div class="sec"><h2>Le tappe principali</h2><span class="mut small">${h.e.length} tappe</span></div>
     <div class="steps">${h.e.map(([y, t, d]) => `<div class="step"><span class="y">${fmtY(y)}</span><div class="b"><h3>${esc(t)}</h3><p>${esc(d)}</p>${y >= -3500 ? `<button class="chip lk" data-hy="${nearY(y)}"><svg class="ico" style="width:16px;height:16px"><use href="#i-globe"/></svg>Il mondo nel ${fmtY(nearY(y))}</button>` : ""}</div></div>`).join("")}</div>` : ""}
@@ -1904,7 +1923,7 @@ let gpSel = null;
 async function renderGeo() {
   const box = $("#gpbox");
   if (!Object.keys(CNAME).length) { try { const w = await loadWorld(); Object.values(w.meta).forEach(m => { if (m.a2) CNAME[m.a2] = m.n; }); } catch (e) {} }
-  CNAME.PS = CNAME.PS || "Palestina"; CNAME.TW = CNAME.TW || "Taiwan"; CNAME.SD = CNAME.SD || "Sudan";
+  CNAME.PS = CNAME.PS || tr("Palestina"); CNAME.TW = CNAME.TW || "Taiwan"; CNAME.SD = CNAME.SD || "Sudan";
   const flags = c => `<span class="fl">${c.map(a => flagImg(a, "")).join("")}</span>`;
   if (!gpSel) {
     box.innerHTML = `<button class="back" data-go="home"><svg class="ico"><use href="#i-left"/></svg>Esplora</button>
@@ -1929,7 +1948,9 @@ async function renderGeo() {
 $("#gpbox").addEventListener("click", e => { const b = e.target.closest("[data-gp]"); if (!b) return; gpSel = b.dataset.gp; renderGeo(); $("#v-geopolitica").scrollTop = 0; });
 
 /* ---------- quiz ---------- */
-const prog = () => store.get("prog", {});
+/* la ruota vale per la sessione: si riparte da zero a ogni apertura dell'app */
+const PROG = {}; try { localStorage.removeItem("orbis-prog"); } catch (e) {}
+const prog = () => PROG;
 function drawWheel(svg, labels) {
   const p = prog(), n = CATS.length;
   let h = "";
@@ -1949,11 +1970,11 @@ const DIFF = [["1", "Facile", [1, 0, 0], "Domande che quasi tutti conoscono: ott
 const LVN = { 1: "Facile", 2: "Media", 3: "Difficile" };
 const capLevel = m => (m.r === "Europa" && m.area >= 40000) || m.area >= 1500000 ? 1 : (m.r !== "Europa" && m.area < 60000) || (m.r === "Europa" && m.area < 10000) ? 3 : 2;
 function quizHome() {
-  if (Q && Q.i < Q.list.length) return renderQ();
-  const p = prog(), tot = CATS.reduce((s, c) => s + Math.min(10, p[c.id] || 0), 0);
+  const p = prog(), tot = CATS.reduce((s, c) => s + Math.min(10, p[c.id] || 0), 0), live = Q && Q.i < Q.list.length;
   $("#quizbox").innerHTML = `<h1>Quiz</h1><p class="mut" style="margin-top:6px">Una sezione a parte per verificare cosa hai imparato esplorando. Ogni risposta giusta riempie lo spicchio della sua materia.</p>
-  <div class="qhome"><div class="qwheel"><svg viewBox="-50 -50 100 100" id="bigwheel" role="img" aria-label="Ruota delle materie"></svg><b>${tot} / ${CATS.length * 10}</b><div class="legend">${CATS.map(c => `<span style="--c:${c.c}"><i></i>${esc(c.n)} ${Math.min(10, p[c.id] || 0)}/10</span>`).join("")}</div></div>
+  <div class="qhome"><div class="qwheel"><svg viewBox="-50 -50 100 100" id="bigwheel" role="img" aria-label="Ruota delle materie"></svg><b>${tot} / ${CATS.length * 10}</b><div class="legend">${CATS.map(c => `<span style="--c:${c.c}"><i></i>${esc(c.n)} ${Math.min(10, p[c.id] || 0)}/10</span>`).join("")}</div>${tot ? `<button class="qreset" id="qreset">Azzera la ruota</button>` : `<p class="qwnote">La ruota riparte da zero ogni volta che apri MENS.</p>`}</div>
   <div class="modes">
+    ${live ? `<button class="mode qresume" id="qresume" style="--c:var(--ink)"><span class="sw" style="color:var(--bg)"><svg class="ico"><use href="#i-quiz"/></svg></span><span><b>Riprendi la partita</b><small>Domanda ${Q.i + 1} di ${Q.list.length}</small></span></button>` : ""}
     <div class="diffbox"><h3>Difficoltà</h3><div class="diff" role="radiogroup" aria-label="Difficoltà">${DIFF.map(([k, n, dots]) => `<button role="radio" aria-checked="${qdiff === k}" class="${qdiff === k ? "on" : ""}" data-qd="${k}"><i>${dots.map(f => `<b class="${f ? "f" : ""}"></b>`).join("")}</i>${n}</button>`).join("")}</div><p class="diffnote">${esc(DIFF.find(d => d[0] === qdiff)[3])}</p></div>
     <button class="mode" data-m="mix" style="--c:var(--ink)"><span class="sw" style="color:var(--bg)"><svg class="ico"><use href="#i-quiz"/></svg></span><span><b>Partita mista</b><small>10 domande da tutte le materie</small></span></button>
     <button class="mode" data-m="cap" style="--c:var(--geo)"><span class="sw"><svg class="ico"><use href="#i-globe"/></svg></span><span><b>Capitali del mondo</b><small>10 domande su oltre 170 paesi</small></span></button>
@@ -1967,6 +1988,8 @@ $("#quizbox").addEventListener("click", e => {
   const a = e.target.closest("[data-a]"); if (a && Q && !Q.done) return answer(+a.dataset.a);
   if (e.target.closest("#qnext")) { Q.i++; Q.done = false; return Q.i < Q.list.length ? renderQ() : renderEnd(); }
   if (e.target.closest("#qhome")) { Q = null; quizHome(); }
+  if (e.target.closest("#qresume")) return renderQ();
+  if (e.target.closest("#qreset")) { for (const k in PROG) delete PROG[k]; drawWheel($("#miniwheel"), false); return quizHome(); }
   if (e.target.closest("#qagain")) startQuiz(Q.mode);
 });
 async function startQuiz(mode) {
@@ -2000,7 +2023,7 @@ function renderQ() {
 function answer(j) {
   const q = Q.list[Q.i], ok = q.o[j].ok; Q.done = true;
   document.querySelectorAll("[data-a]").forEach((b, i) => { if (q.o[i].ok) b.classList.add("ok"); else if (i === j) b.classList.add("no"); b.disabled = true; });
-  if (ok) { Q.score++; const p = prog(); p[q.c] = (p[q.c] || 0) + 1; store.set("prog", p); }
+  if (ok) { Q.score++; PROG[q.c] = (PROG[q.c] || 0) + 1; }
   const ex = $("#expl"); ex.style.display = "block";
   ex.innerHTML = `<b>${ok ? "Esatto!" : "Risposta giusta: " + esc(q.a[0])}</b><p class="mut small" style="margin-top:4px">${esc(q.x || "")}</p><button class="btn" id="qnext">${Q.i + 1 < Q.list.length ? "Avanti" : "Vedi il risultato"}</button>`;
 }
