@@ -5,7 +5,7 @@
 <script>
 window.LANGS = { it: "Italiano", en: "English", de: "Deutsch", fr: "Français", es: "Español", zh: "中文", ar: "العربية" };
 /* lingue già complete: le altre restano nascoste finché la traduzione non è finita */
-window.READY = ["it", "en", "de"];
+window.READY = ["it", "en", "de", "fr"];
 (function () { var l = null; try { l = JSON.parse(localStorage.getItem("orbis-lang")); } catch (e) {} if (!l || READY.indexOf(l) < 0) { var n = (navigator.language || "it").slice(0, 2).toLowerCase(); l = READY.indexOf(n) >= 0 ? n : "en"; } window.LANG = l; document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr"; })();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
