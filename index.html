@@ -5,7 +5,7 @@
 <script>
 window.LANGS = { it: "Italiano", en: "English", de: "Deutsch", fr: "Français", es: "Español", zh: "中文", ar: "العربية" };
 /* lingue già complete: le altre restano nascoste finché la traduzione non è finita */
-window.READY = ["it", "en"];
+window.READY = ["it", "en", "de"];
 (function () { var l = null; try { l = JSON.parse(localStorage.getItem("orbis-lang")); } catch (e) {} if (!l || READY.indexOf(l) < 0) { var n = (navigator.language || "it").slice(0, 2).toLowerCase(); l = READY.indexOf(n) >= 0 ? n : "en"; } window.LANG = l; document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr"; })();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
@@ -948,7 +948,7 @@ const trYr = s => { const m = YRE.exec(s); if (!m || (!m[4] && !m[1])) return nu
 const tr1 = s => (I18.ui && I18.ui[s]) || (I18.data && I18.data[s]) || null;
 const tr = (s, v) => {
   let r = LANG === "it" ? s : tr1(s);
-  if (r == null && PATS.length) for (const [re, to, all] of PATS) if (re.test(s)) { let ch = !to.includes("⟦"), un = false; const o = s.replace(re, to).replace(/⟦(.*?)⟧/g, (m, x) => { const y = tr(x); if (y !== x) ch = true; else un = true; return y; }); if (ch && !(all && un)) { r = o; break; } }
+  if (r == null && PATS.length) for (const [re, to, all] of PATS) if (re.test(s)) { let ch = !all || !to.includes("⟦"), un = false; const o = s.replace(re, to).replace(/⟦(.*?)⟧/g, (m, x) => { const y = tr(x); if (y !== x) ch = true; else un = true; return y; }); if (ch && !(all && un)) { r = o; break; } }
   if (r == null) r = trYr(s);
   if (r == null && s.includes(" · ")) { const ps = s.split(" · "), o = ps.map(x => tr(x)); if (o.some((x, i) => x !== ps[i])) r = o.join(" · "); }
   if (r == null) r = s;
@@ -2036,6 +2036,8 @@ function renderEnd() {
 }
 
 route();
+const fitTiles = () => document.querySelectorAll(".tile h2").forEach(h => { h.style.fontSize = ""; let z = 24; while (h.scrollWidth > h.clientWidth + 1 && z > 16) h.style.fontSize = (--z) + "px"; });
+fitTiles(); addEventListener("resize", fitTiles); if (document.fonts) document.fonts.ready.then(fitTiles);
 }
 </script>
 </body>
