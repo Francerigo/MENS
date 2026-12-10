@@ -2044,5 +2044,6 @@ const fitTiles = () => document.querySelectorAll(".tile h2").forEach(h => { h.st
 fitTiles(); addEventListener("resize", fitTiles); if (document.fonts) document.fonts.ready.then(fitTiles);
 }
 </script>
+<script>if ("serviceWorker" in navigator && location.protocol === "https:" && window.top === window) { try { navigator.serviceWorker.register("sw.js").catch(() => {}); } catch (e) {} }</script>
 </body>
 </html>
