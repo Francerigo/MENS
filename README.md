@@ -4,7 +4,7 @@ Un atlante tascabile di cultura generale, pensato per il telefono: linea del tem
 
 ## Installarla sul telefono
 
-1. Apri il sito pubblicato con GitHub Pages dal browser del telefono (Safari su iPhone, Chrome su Android).
+1. Apri il sito pubblicato con GitHub Pages (https://francerigo.github.io/mens/) dal browser del telefono (Safari su iPhone, Chrome su Android).
 2. iPhone: tocca Condividi, poi "Aggiungi alla schermata Home".
    Android: apri il menu ⋮, poi "Installa app" o "Aggiungi a schermata Home".
 3. Apri MENS dall'icona: parte a schermo intero.

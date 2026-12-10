@@ -1,4 +1,4 @@
-/* Contenuti di Orbis: testi in italiano, date e numeri arrotondati */
+/* Contenuti di MENS: testi in italiano, date e numeri arrotondati */
 window.ORBIS = {};
 
 ORBIS.lanes = [

@@ -1,4 +1,4 @@
-/* Orbis: livelli di difficoltà dei quiz (1 facile, 2 media, 3 difficile) e nuove domande */
+/* MENS: livelli di difficoltà dei quiz (1 facile, 2 media, 3 difficile) e nuove domande */
 (function (O) {
   const lv = "11212131211112121222221311213222111312311223221223322223221121231121122122231233".split("");
   O.quiz.forEach((q, i) => { q.d = +(lv[i] || 2); });

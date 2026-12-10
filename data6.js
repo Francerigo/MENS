@@ -1,4 +1,4 @@
-/* Orbis: curiosità di cultura generale. Ogni voce: [titolo, sottotitolo o traduzione, significato, origine] */
+/* MENS: curiosità di cultura generale. Ogni voce: [titolo, sottotitolo o traduzione, significato, origine] */
 (function (O) {
   O.cur = [
     { id: "modi", n: "Modi di dire", d: "Che cosa vogliono dire e da dove vengono.", items: [

@@ -1,4 +1,4 @@
-/* Orbis: importanza degli eventi (1 grande, 2 medio, 3 di dettaglio) e nuovi eventi */
+/* MENS: importanza degli eventi (1 grande, 2 medio, 3 di dettaglio) e nuovi eventi */
 (function (O) {
   const P1 = [0, 1, 3, 4, 5, 7, 13, 16, 19, 21, 22, 23, 24, 29, 31, 33, 38, 43, 46, 47, 48, 51, 52, 57, 62, 63, 65, 66, 68, 72, 76, 77, 78, 79, 80, 81, 82, 83, 84, 85, 86, 89, 91, 94, 95, 96, 98, 102];
   const P3 = [11, 25, 34, 41, 44, 50, 60, 104, 105, 106, 110, 115, 119, 120, 122, 126, 128, 131, 133, 135, 146, 150, 152];

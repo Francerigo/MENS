@@ -1,4 +1,4 @@
-/* Orbis v2: contenuti aggiuntivi */
+/* MENS v2: contenuti aggiuntivi */
 (function (O) {
   O.events.push(
     { y: -2334, l: "me", t: "Sargon di Akkad", d: "Sargon unifica le città della Mesopotamia e crea quello che è spesso considerato il primo impero della storia.", w: "circa 2334 a.C." },

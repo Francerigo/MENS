@@ -1,4 +1,4 @@
-/* Orbis: storia dei singoli paesi. Ogni tappa: [anno, titolo, descrizione] */
+/* MENS: storia dei singoli paesi. Ogni tappa: [anno, titolo, descrizione] */
 (function (O) {
   O.hist = {
     IT: { i: "Culla di Roma e del Rinascimento, per quattordici secoli l'Italia è stata divisa in tanti stati prima di unirsi nel 1861.", e: [
