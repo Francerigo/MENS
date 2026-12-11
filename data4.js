@@ -239,4 +239,4 @@
     { y: "1920–1940", n: "Ermetismo", who: "Ungaretti, Montale, Quasimodo", d: "Poesie brevi ed essenziali: 'M'illumino d'immenso' di Ungaretti è composta da tre parole." },
     { y: "1945–1955", n: "Neorealismo", who: "Pavese, Vittorini, Calvino, Fenoglio", d: "La guerra, la Resistenza e la ricostruzione raccontate in modo diretto." }
   ];
-})(window.ORBIS);
+})(window.MENS);

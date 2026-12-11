@@ -90,4 +90,4 @@
       ["Perché il pesce d'aprile?", "", "Il primo aprile si fanno scherzi.", "L'origine è incerta. Un'ipotesi molto diffusa la collega alla Francia del 1564, quando il capodanno fu spostato al primo gennaio: chi continuava a festeggiarlo ad aprile riceveva doni finti. Il «pesce» forse perché il Sole esce dalla costellazione dei Pesci."]
     ] }
   ];
-})(window.ORBIS);
+})(window.MENS);

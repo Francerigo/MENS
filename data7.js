@@ -274,4 +274,4 @@
     BO: "bolivia",
     PA: "panama"
   };
-})(window.ORBIS);
+})(window.MENS);

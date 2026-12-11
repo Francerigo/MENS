@@ -244,4 +244,4 @@
     { c: "cinema", t: "Le note do, re, mi derivano dalle sillabe di un inno medievale a san Giovanni, usato da Guido d'Arezzo." },
     { c: "geografia", t: "Il Salto Angel in Venezuela è alto quasi 1 km: l'acqua si nebulizza prima di toccare terra." }
   );
-})(window.ORBIS);
+})(window.MENS);

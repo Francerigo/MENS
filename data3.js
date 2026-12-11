@@ -398,4 +398,4 @@
       [1955, "La neutralità", "Le truppe alleate lasciano il paese, che si dichiara neutrale. Entra nell'Unione europea nel 1995."]
     ] }
   };
-})(window.ORBIS);
+})(window.MENS);

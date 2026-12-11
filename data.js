@@ -1,7 +1,7 @@
 /* Contenuti di MENS: testi in italiano, date e numeri arrotondati */
-window.ORBIS = {};
+window.MENS = {};
 
-ORBIS.lanes = [
+MENS.lanes = [
   { id: "eu", n: "Europa" },
   { id: "me", n: "Medio Oriente" },
   { id: "af", n: "Africa" },
@@ -10,7 +10,7 @@ ORBIS.lanes = [
   { id: "wo", n: "Mondo" }
 ];
 
-ORBIS.eras = [
+MENS.eras = [
   { n: "Preistoria", a: -320000, b: -3200 },
   { n: "Antichità", a: -3200, b: 476 },
   { n: "Medioevo", a: 476, b: 1492 },
@@ -19,7 +19,7 @@ ORBIS.eras = [
 ];
 
 /* y = anno (negativo = a.C.), l = corsia, t = titolo, d = descrizione, w = etichetta data opzionale */
-ORBIS.events = [
+MENS.events = [
   { y: -300000, l: "af", t: "Compare Homo sapiens", d: "I fossili più antichi della nostra specie, trovati a Jebel Irhoud in Marocco, hanno circa 300.000 anni. Da qui gli esseri umani moderni si diffonderanno in tutto il pianeta.", w: "circa 300.000 a.C." },
   { y: -60000, l: "wo", t: "Fuori dall'Africa", d: "Gruppi di Homo sapiens lasciano l'Africa e popolano Asia, Europa e Australia. Le Americhe saranno raggiunte molto più tardi, attraverso lo stretto di Bering.", w: "circa 60.000 a.C." },
   { y: -17000, l: "eu", t: "Le grotte di Lascaux", d: "In Francia cacciatori del Paleolitico dipingono cavalli, tori e cervi sulle pareti delle grotte: è uno dei capolavori dell'arte preistorica.", w: "circa 17.000 a.C." },
@@ -126,7 +126,7 @@ ORBIS.events = [
 ];
 
 /* Schede curate per paese (chiave: codice ISO a 2 lettere). p = popolazione in milioni, circa 2024 */
-ORBIS.countries = {
+MENS.countries = {
   IT: { p: 59, s: "Colosseo", f: ["È tra i paesi con più siti Patrimonio dell'umanità UNESCO al mondo.", "All'interno del suo territorio ci sono due stati indipendenti: San Marino e Città del Vaticano.", "Ha tre vulcani attivi famosi: Etna, Vesuvio e Stromboli."] },
   FR: { p: 68, s: "Torre Eiffel", f: ["È il paese più visitato al mondo dai turisti internazionali.", "Grazie ai territori d'oltremare ha più fusi orari di qualsiasi altro paese: 12.", "La Torre Eiffel doveva essere smontata dopo vent'anni: fu salvata perché utile come antenna radio."] },
   ES: { p: 48, s: "Sagrada Família", f: ["Lo spagnolo è la seconda lingua madre più parlata al mondo, dopo il cinese mandarino.", "La Sagrada Família di Gaudí è in costruzione dal 1882.", "Possiede territori in Africa: Ceuta, Melilla e le Canarie."] },
@@ -181,7 +181,7 @@ ORBIS.countries = {
 };
 
 /* Esplora: sezioni non geografiche */
-ORBIS.planets = [
+MENS.planets = [
   { n: "Mercurio", c: "#a59c94", r: 0.38, d: "0,39 UA", fa: "Il più piccolo e il più vicino al Sole. Un anno dura 88 giorni terrestri, ma un giorno solare ne dura 176." },
   { n: "Venere", c: "#e7c382", r: 0.95, d: "0,72 UA", fa: "Il pianeta più caldo, circa 465 °C, per il suo effetto serra estremo. Ruota al contrario rispetto agli altri." },
   { n: "Terra", c: "#3d8bd8", r: 1, d: "1 UA", fa: "L'unico pianeta conosciuto con acqua liquida in superficie e vita. Un'unità astronomica (UA) è la sua distanza media dal Sole: circa 150 milioni di km." },
@@ -192,7 +192,7 @@ ORBIS.planets = [
   { n: "Nettuno", c: "#4466d6", r: 3.9, d: "30,1 UA", fa: "Il più lontano: ha i venti più veloci del sistema solare, oltre 2000 km/h. Fu scoperto nel 1846 grazie ai calcoli matematici." }
 ];
 
-ORBIS.discoveries = [
+MENS.discoveries = [
   { y: "1543", n: "Eliocentrismo", who: "Niccolò Copernico", d: "Il Sole, non la Terra, è al centro del sistema dei pianeti. Galileo lo confermerà con il cannocchiale." },
   { y: "1687", n: "Gravitazione universale", who: "Isaac Newton", d: "Una sola forza spiega la mela che cade e la Luna che orbita attorno alla Terra." },
   { y: "1859", n: "Evoluzione per selezione naturale", who: "Charles Darwin", d: "Le specie cambiano nel tempo: sopravvivono e si riproducono gli individui più adatti all'ambiente." },
@@ -203,7 +203,7 @@ ORBIS.discoveries = [
   { y: "2012", n: "Bosone di Higgs", who: "CERN, Ginevra", d: "La particella teorizzata nel 1964 viene osservata: spiega perché le particelle elementari hanno massa." }
 ];
 
-ORBIS.cinema = [
+MENS.cinema = [
   { y: "1895", n: "Nasce il cinema", d: "A Parigi i fratelli Lumière proiettano a pagamento i loro primi film: L'uscita dalle officine e L'arrivo di un treno.", k: ["Fratelli Lumière", "Georges Méliès"] },
   { y: "Anni '20", n: "Il grande muto", d: "Charlie Chaplin con Charlot, l'espressionismo tedesco di Metropolis (1927). Nel 1927 Il cantante di jazz introduce il sonoro.", k: ["Il monello", "Metropolis", "Nosferatu"] },
   { y: "Anni '30", n: "Hollywood d'oro", d: "Nascono i grandi studi. Biancaneve (1937) è il primo lungometraggio animato Disney, Via col vento (1939) un kolossal a colori.", k: ["Biancaneve", "Via col vento", "Il mago di Oz"] },
@@ -214,7 +214,7 @@ ORBIS.cinema = [
   { y: "Dal 2000", n: "Saghe, streaming e il mondo", d: "Il Signore degli Anelli e i supereroi dominano il botteghino; Avatar (2009) è il film con il maggiore incasso. Parasite (2019) è il primo film non in inglese a vincere l'Oscar al miglior film.", k: ["Il Signore degli Anelli", "Avatar", "Parasite"] }
 ];
 
-ORBIS.art = [
+MENS.art = [
   { y: "c. 17.000 a.C.", n: "Arte rupestre", who: "Lascaux, Altamira", d: "Animali dipinti con pigmenti naturali sulle pareti delle grotte: le prime immagini dell'umanità.", c: ["#b5532c", "#e8c49a"] },
   { y: "V sec. a.C.", n: "Arte greca classica", who: "Fidia, Policleto", d: "Armonia e proporzione: il corpo umano ideale scolpito nel marmo, il Partenone come modello di perfezione.", c: ["#e9e3d5", "#5c7fa3"] },
   { y: "XII–XIV sec.", n: "Gotico", who: "Notre-Dame, Duomo di Milano", d: "Cattedrali altissime con archi acuti e vetrate colorate che riempiono di luce le navate.", c: ["#2d3d8c", "#c43d3d"] },
@@ -228,7 +228,7 @@ ORBIS.art = [
 ];
 
 /* Quiz: c = categoria, q = domanda, a = risposte (la prima è quella giusta), x = spiegazione */
-ORBIS.quiz = [
+MENS.quiz = [
   { c: "storia", q: "In che anno cadde il Muro di Berlino?", a: ["1989", "1991", "1985", "1961"], x: "Il 9 novembre 1989." },
   { c: "storia", q: "Chi fu il primo imperatore romano?", a: ["Augusto", "Giulio Cesare", "Nerone", "Traiano"], x: "Ottaviano ricevette il titolo di Augusto nel 27 a.C." },
   { c: "storia", q: "Quale evento segna per convenzione l'inizio dell'Età moderna?", a: ["Lo sbarco di Colombo in America", "La Rivoluzione francese", "La caduta dell'Impero romano", "La scoperta della stampa"], x: "Il 1492." },
@@ -271,7 +271,7 @@ ORBIS.quiz = [
   { c: "arte", q: "Chi ha scritto I promessi sposi?", a: ["Alessandro Manzoni", "Giovanni Verga", "Ugo Foscolo", "Giacomo Leopardi"], x: "Edizione definitiva nel 1840–1842." }
 ];
 
-ORBIS.facts = [
+MENS.facts = [
   { c: "geografia", t: "Il Canada ha la costa più lunga del mondo: oltre 200.000 km, contando tutte le isole." },
   { c: "storia", t: "Cleopatra visse più vicina nel tempo allo sbarco sulla Luna che alla costruzione della Grande Piramide." },
   { c: "scienza", t: "La luce del Sole impiega circa 8 minuti e 20 secondi per arrivare sulla Terra." },

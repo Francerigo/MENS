@@ -194,4 +194,4 @@
   E(2025, "eu", 3, "Leone XIV", "Lo statunitense Robert Prevost è il primo papa americano della storia.");
   E(2026, "me", 2, "La guerra con l'Iran", "Stati Uniti e Israele attaccano l'Iran, che blocca lo Stretto di Hormuz: il più grave shock petrolifero da decenni.");
   E(2026, "am", 3, "La cattura di Maduro", "Un'operazione militare statunitense cattura il presidente venezuelano a Caracas.");
-})(window.ORBIS);
+})(window.MENS);
