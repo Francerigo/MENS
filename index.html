@@ -202,6 +202,24 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .glbl{font:600 11px/1.1 Inter,sans-serif;color:#fff;letter-spacing:.01em;text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 6px rgba(0,0,0,.7);white-space:nowrap;pointer-events:none;transition:opacity .25s}
 .glbl.b{font-size:13px;font-weight:700}
 .glbl.t{pointer-events:auto;cursor:pointer;display:flex;align-items:center;gap:4px;padding:4px 2px}
+.glbl.h{font-size:11.5px}
+.glbl.h.b{font-size:13.5px;letter-spacing:.02em}
+.glbl.p{font-style:italic;font-weight:500;color:#e8dcc4;font-size:10.5px}
+.gzoom{position:absolute;inset-inline-end:12px;top:46%;z-index:4;display:grid;gap:8px}
+.gzoom button{width:44px;height:44px;border-radius:50%;background:#0f1729d9;border:1px solid #ffffff2a;color:#fff;display:grid;place-items:center;backdrop-filter:blur(6px)}
+.gzoom button:active{background:#ffffff26}
+.hera{position:absolute;left:10px;right:70px;bottom:10px;z-index:3;background:#0f1729d0;border:1px solid #ffffff1a;border-radius:16px;padding:10px 12px;backdrop-filter:blur(8px);pointer-events:none}
+.hera p{font-size:13.5px;line-height:1.35;color:#e6ecf7}
+.hleg{display:flex;flex-wrap:wrap;gap:4px 12px;margin-top:7px;font-size:11.5px;color:#aab6cc}
+.hleg span{display:inline-flex;align-items:center;gap:5px}
+.hleg i,.hcat i,.rsw{display:inline-block;width:11px;height:11px;border-radius:3px;flex:0 0 11px}
+.hleg i.pp{background:hsla(40,22%,78%,.35);border:1px dashed #e8dcc4aa}
+.hcat{display:flex;align-items:center;gap:7px}
+.hfacts p{font-size:14.5px;color:#dfe6f3;margin-top:8px;line-height:1.4}
+.hfacts b{color:#aab6cc;font-weight:600}
+.hfacts .mut{color:#9aa6bd;font-size:13px}
+.rhd{padding:8px 16px 2px;font-size:11.5px;letter-spacing:.06em;text-transform:uppercase;color:#8d9ab3}
+@media(min-width:900px){.hera{right:auto;width:420px;left:18px;bottom:18px}}
 .glbl.t::before{content:"";flex:0 0 7px;width:7px;height:7px;border-radius:50%;background:#ffd166;box-shadow:0 0 0 2px rgba(0,0,0,.55)}
 
 /* navigazione linea del tempo */
@@ -794,6 +812,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     <div class="row" id="regs"></div>
     <div class="row" id="years" style="display:none"></div>
   </div>
+  <div class="gzoom"><button id="gzin" aria-label="Avvicina"><svg viewBox="0 0 24 24" class="ico"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button><button id="gzout" aria-label="Allontana"><svg viewBox="0 0 24 24" class="ico"><path d="M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button></div>
+  <div class="hera notr" id="hera" style="display:none"><p id="heratx"></p><div class="hleg" id="hleg"></div></div>
   <div class="ccard" id="ccard" aria-live="polite"></div>
 </section>
 
@@ -972,8 +992,8 @@ const TRA = ["placeholder", "aria-label", "title"];
 const trNode = n => { const t = n.nodeValue, k = t.trim(); if (!k || k.length > 400) return; const v = tr(k); if (v !== k) n.nodeValue = t.replace(k, v); };
 const trEl = root => {
   if (root.nodeType === 3) return trNode(root);
-  if (root.nodeType !== 1 || root.closest("#tlin,.glbl,script,style")) return;
-  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement && n.parentElement.closest("#tlin,script,style") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
+  if (root.nodeType !== 1 || root.closest("#tlin,.glbl,.notr,script,style")) return;
+  const w = document.createTreeWalker(root, NodeFilter.SHOW_TEXT, { acceptNode: n => n.parentElement && n.parentElement.closest("#tlin,.notr,script,style") ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT });
   let n; while ((n = w.nextNode())) trNode(n);
   const els = [root, ...root.querySelectorAll("[placeholder],[aria-label],[title]")];
   for (const e of els) for (const a of TRA) { const v = e.getAttribute && e.getAttribute(a); if (v) { const t = tr(v); if (t !== v) e.setAttribute(a, t); } }
@@ -1536,15 +1556,66 @@ const laneOf = m => m.r === "Europa" ? "eu" : m.r === "Africa" ? "af" : m.r === 
 const flagImg = (a2, cls) => /^[A-Z]{2}$/.test(a2) ? `<img class="${cls}" data-src="img/flags/${a2.toLowerCase()}.svg" alt="">` : "";
 const fmtPop = p => LANG === "zh" ? (p >= 100 ? (p / 100).toLocaleString(NUMLOC, { maximumFractionDigits: 2, useGrouping: false }) + "亿" : p >= 0.01 ? (p * 100).toLocaleString(NUMLOC, { maximumFractionDigits: 1, useGrouping: false }) + "万" : String(Math.round(p * 1e6))) : p >= 1000 ? (p / 1000).toLocaleString(NUMLOC, { maximumFractionDigits: 2 }) + " miliardi" : p >= 1 ? p.toLocaleString(NUMLOC, { maximumFractionDigits: 1 }) + " milioni" : Math.round(p * 1000).toLocaleString(NUMLOC) + " mila";
 const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
-const hname = n => (D.histNames && D.histNames[n]) || n;
-const hcol = (s, a) => { let h = 7; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return `hsla(${h % 360},${55 + h % 25}%,${52 + (h >> 8) % 14}%,${a})`; };
+let HN = null, HNP = null;
+const HUI0 = { S: "Stato, regno o impero", C: "Colonia o territorio dipendente", P: "Popoli e culture senza uno stato", Pnote: "Confini indicativi: questi popoli non avevano frontiere precise.", under: "Sotto il controllo di", today: "Oggi corrisponde a", legS: "Stati e imperi", legC: "Colonie (colore della potenza)", legP: "Popoli senza stato", noname: "Territorio senza nome", qh: "Cerca uno stato dell'epoca o un paese di oggi", hthen: "In quell'epoca", hnow: "Paesi di oggi", zin: "Avvicina", zout: "Allontana" };
+const HU = k => (HN && HN._ui && HN._ui[k]) || HUI0[k];
+const loadHN = () => HNP || (HNP = fetch(`maps/names-${LANG}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(j => HN = j).catch(() => { HNP = null; return null; }));
+const HK = s => String(s == null ? "" : s).normalize("NFC").trim();
+function hinfo(n, y) {
+  const k = HK(n), v = HN && (HN[k + "@" + y] || HN[k]);
+  if (v) { const i = v.indexOf("|"); return { c: v.slice(0, i), n: v.slice(i + 1) }; }
+  if (/^[?\s]*$/.test(k)) return { c: "P", n: HU("noname") };
+  const c = /\((UK|GB|FR|USA|France|Portugal|Spain|Netherlands|Italy|Belgium|Denmark)\)/.test(k) ? "C" : /kingdom|empire|sultanate|khanate|caliphate|emirate|states?\b|republic|duchy|principality|confedera|dynasty|city|county|shogunate|imamate|chiefdom/i.test(k) ? "S" : "P";
+  return { c, n: (D.histNames && D.histNames[k]) || k };
+}
+const hname = (n, y) => hinfo(n, y).n;
+const hsub = p => { const s = HK(p.SUBJECTO); return s && s !== HK(p.NAME) && !/^[\d?\s(]/.test(s) ? s : ""; };
+const POW = [["nl", /^(Netherlands|Neterlands|Dutch|United Kingdom of Netherlands)/], ["uk", /^(United Kingdom|UK$|Great Britain|British|England|Kingdom of England|English)/], ["fr", /^(France|French|Kingdom of France)/], ["es", /^(Spain|Spanish|Castil)/], ["pt", /^(Portugal|Portuguese)/], ["ru", /^(Russia|Russian Empire|USSR|Tsardom of Muscovy|Grand Duchy of Moscow)$/], ["ot", /^Ottoman/], ["mo", /^(Mongol Empire|Great Khanate|Chagatai Khanate|Ilkhanate|Golden Horde|Khanate of the Golden Horde)$/], ["rm", /^(Roman Empire|Eastern Roman Empire|Western Roman Empire|Rome|Byzantine Empire)$/], ["de", /^(German Empire|Germany|Prussia)$/], ["it", /^(Italy|Kingdom of Italy)$/], ["jp", /^(Japan|Empire of Japan|Imperial Japan)$/], ["us", /^(United States|USA|United States of America)$/], ["cn", /^(Qing Empire|Manchu Empire|China|Ming Chinese Empire|Ming Empire|Han|Han Empire|Sui Empire|Tang Empire|Song Empire)$/], ["be", /^Belgi/], ["dk", /^(Denmark|Danemark|Denmark-Norway)$/], ["at", /^(Austrian Empire|Austria|Austria Hungary|Austro-Hungarian Empire)$/], ["pe", /^(Achaemenid Empire|Sasanian Empire|Safavid Empire|Persia|Iran)$/], ["ab", /^(Abbasid Caliphate|Umayyad Caliphate)$/], ["mu", /^Mughal Empire$/]];
+const POWC = { uk: [345, 75, 66], fr: [222, 85, 62], es: [48, 90, 58], pt: [148, 58, 45], nl: [27, 95, 58], ru: [14, 55, 52], ot: [172, 62, 42], mo: [32, 40, 52], rm: [275, 55, 60], de: [220, 10, 58], it: [100, 50, 52], jp: [40, 30, 86], us: [197, 80, 62], cn: [40, 85, 45], be: [55, 60, 40], dk: [0, 65, 55], at: [50, 70, 78], pe: [130, 45, 55], ab: [95, 45, 40], mu: [290, 45, 60] };
+const powOf = s => { const k = HK(s); const r = POW.find(x => x[1].test(k)); return r ? r[0] : ""; };
+const hhash = s => { let h = 7; for (const ch of String(s)) h = (h * 31 + ch.charCodeAt(0)) >>> 0; return h; };
+function hgeo(f) {
+  if (f.ar != null) return;
+  const g = f.geometry, polys = g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : [];
+  let tot = 0, best = null, bestA = -1;
+  for (const p of polys) {
+    const r = p[0]; if (!r || r.length < 3) continue;
+    let lat0 = 0; for (const q of r) lat0 += q[1]; lat0 /= r.length;
+    const k = Math.cos(lat0 * Math.PI / 180) || 1e-6;
+    let a = 0, cx = 0, cy = 0;
+    for (let i = 0, j = r.length - 1; i < r.length; j = i++) { const x0 = r[j][0] * k, y0 = r[j][1], x1 = r[i][0] * k, y1 = r[i][1], cr = x0 * y1 - x1 * y0; a += cr; cx += (x0 + x1) * cr; cy += (y0 + y1) * cr; }
+    a /= 2; const A = Math.abs(a) * 12392;
+    tot += A;
+    if (A > bestA && a) { bestA = A; best = { p, c: [cx / (6 * a) / k, cy / (6 * a)] }; }
+  }
+  f.ar = tot; f.lp = null;
+  if (!best) return;
+  let c = best.c; const pf = { geometry: { type: "Polygon", coordinates: best.p } };
+  if (!featIn(c, pf)) {
+    let x0 = 1e9, x1 = -1e9, y0 = 1e9, y1 = -1e9; for (const q of best.p[0]) { x0 = Math.min(x0, q[0]); x1 = Math.max(x1, q[0]); y0 = Math.min(y0, q[1]); y1 = Math.max(y1, q[1]); }
+    let bd = Infinity, bp = null; const n = 16;
+    for (let i = 1; i < n; i++) for (let j = 1; j < n; j++) { const pt = [x0 + (x1 - x0) * i / n, y0 + (y1 - y0) * j / n]; if (featIn(pt, pf)) { const d = (pt[0] - c[0]) ** 2 + (pt[1] - c[1]) ** 2; if (d < bd) { bd = d; bp = pt; } } }
+    if (bp) c = bp;
+  }
+  f.lp = [c[1], c[0]];
+}
+function hprep(fs, y) {
+  for (const f of fs) {
+    const p = f.properties, sub = hsub(p), i = /^[?\s]*$/.test(HK(p.NAME)) && sub ? hinfo(sub, y) : hinfo(p.NAME, y);
+    let c = i.c; if (c !== "C" && sub && powOf(sub) && powOf(sub) !== powOf(p.NAME)) c = "C";
+    const pw = powOf(sub) || powOf(p.NAME), h = hhash(pw || sub || HK(p.NAME));
+    f.hi = { c, n: i.n, sub, pw, hue: h, col: pw ? POWC[pw] : [h % 360, 48 + h % 20, 55 + (h >> 8) % 12] };
+    hgeo(f);
+  }
+}
+const hfill = (f, a) => { const hi = f.hi; if (!hi) return `rgba(255,255,255,${a * .2})`; if (hi.c === "P") return `hsla(${30 + hi.hue % 25},22%,78%,${a * .22})`; const [h, s, l] = hi.col; return `hsla(${h},${s}%,${l}%,${hi.c === "C" ? a * .74 : a})`; };
 function capColor(f) {
-  if (gmode === "hist") { const p = f.properties; return f === hsel ? "rgba(255,209,102,.9)" : f === hov ? hcol(p.SUBJECTO || p.NAME, .9) : hcol(p.SUBJECTO || p.NAME, .62); }
+  if (gmode === "hist") return f === hsel ? "rgba(255,209,102,.9)" : hfill(f, f === hov ? .9 : .68);
   if (f === csel) return "rgba(255,209,102,.8)";
   if (f === hov) return "rgba(255,255,255,.3)";
   return colorMode ? (REGC[f.m.r] || "#9fb3d1") + "b0" : "rgba(255,255,255,0.03)";
 }
-const altOf = f => gmode === "hist" ? (f === hsel ? 0.03 : 0.006) : f === csel ? 0.04 : f === hov ? 0.015 : 0.005;
+const altOf = f => gmode === "hist" ? (f === hsel ? 0.03 : f.hi && f.hi.c === "P" ? 0.004 : 0.008) : f === csel ? 0.04 : f === hov ? 0.015 : 0.005;
 const refresh = () => { if (G) G.polygonCapColor(capColor).polygonAltitude(altOf); };
 function initGlobe() {
   if (gstarted) { if (G) sizeGlobe(); if (G && pendingHist != null) setMode("hist", pendingHist); return; }
@@ -1561,13 +1632,13 @@ function initGlobe() {
       .polygonsData(feats)
       .polygonCapColor(capColor)
       .polygonSideColor(() => "rgba(5,10,25,.35)")
-      .polygonStrokeColor(() => gmode === "hist" ? "rgba(10,15,30,.7)" : "rgba(255,255,255,.6)")
+      .polygonStrokeColor(f => gmode === "hist" ? (f.hi && f.hi.c === "P" ? "rgba(255,255,255,.12)" : "rgba(10,15,30,.75)") : "rgba(255,255,255,.6)")
       .polygonAltitude(altOf)
       .polygonsTransitionDuration(300)
-      .polygonLabel(f => matchMedia("(hover: none)").matches ? "" : `<div style="font:600 14px Inter;background:#0f1729;color:#fff;padding:5px 10px;border-radius:10px">${esc(f.m ? f.m.n : hname(f.properties.NAME))}</div>`)
+      .polygonLabel(f => matchMedia("(hover: none)").matches ? "" : `<div style="font:600 14px Inter;background:#0f1729;color:#fff;padding:5px 10px;border-radius:10px">${esc(f.m ? f.m.n : f.hi ? f.hi.n : hname(f.properties.NAME, hyear))}</div>`)
       .onPolygonHover(f => { hov = f; refresh(); el.style.cursor = f ? "pointer" : "grab"; })
-      .onPolygonClick(f => gmode === "hist" ? selectHist(f) : selectCountry(f))
-      .onGlobeClick(() => closeCard());
+      .onPolygonClick((f, ev) => pickFeat(tapPick(f, ev)))
+      .onGlobeClick((c, ev) => { const t = tapPick(null, ev); if (t) pickFeat(t); else closeCard(); });
     LBL = feats.filter(f => f.m.lp).map(f => { const el = document.createElement("div"); el.className = "glbl" + (f.m.area >= 1000000 ? " b" : "") + (f.m.tiny ? " t" : ""); if (f.m.tiny) el.addEventListener("click", ev => { ev.stopPropagation(); selectCountry(f); }); el.textContent = f.m.n.length > 18 && f.m.area < 400000 ? f.m.n.replace("Repubblica", "Rep.").replace("Democratica", "Dem.") : f.m.n; return { lat: f.m.lp[0], lng: f.m.lp[1], area: f.m.area || 0, va: f.m.tiny ? 160000 : f.m.area || 0, el }; }).sort((a, b) => b.area - a.area); LBL.forEach((l, i) => l.i = i);
     G.htmlElementsData([]).htmlLat(d => d.lat).htmlLng(d => d.lng).htmlAltitude(0.015).htmlElement(d => d.el).htmlTransitionDuration(0)
       .onZoom(updLabelsSoon);
@@ -1575,6 +1646,16 @@ function initGlobe() {
     blobURL("img/earth.jpg").then(u => G.globeImageUrl(u)).catch(() => { mat.color.set("#0b2347"); colorMode = true; refresh(); });
     blobURL("img/earth-bump.jpg").then(u => G.bumpImageUrl(u)).catch(() => {});
     const c = G.controls(); c.autoRotate = true; c.autoRotateSpeed = 0.45; c.addEventListener("start", () => c.autoRotate = false);
+    c.maxDistance = G.getGlobeRadius() * 5;
+    c.addEventListener("change", () => { const a = G.pointOfView().altitude; c.zoomSpeed = 0.7 + a * 0.35; c.rotateSpeed = Math.max(0.035, a * 0.22); });
+    let tapT = 0, tapXY = null, downXY = null;
+    el.addEventListener("pointerdown", ev => { downXY = [ev.clientX, ev.clientY]; });
+    el.addEventListener("pointerup", ev => {
+      if (!downXY || Math.hypot(ev.clientX - downXY[0], ev.clientY - downXY[1]) > 8) { tapT = 0; return; }
+      const t = performance.now();
+      if (t - tapT < 320 && tapXY && Math.hypot(ev.clientX - tapXY[0], ev.clientY - tapXY[1]) < 34) { tapT = 0; gZoomAt(ev.clientX, ev.clientY); }
+      else { tapT = t; tapXY = [ev.clientX, ev.clientY]; }
+    });
     G.pointOfView({ lat: 30, lng: 12, altitude: innerWidth < 600 ? 2.6 : 2.1 });
     const ro = new ResizeObserver(sizeGlobe); ro.observe(el); sizeGlobe();
     $("#gload").style.display = "none";
@@ -1585,24 +1666,64 @@ let LBL = [], lblKey = "";
 function updLabels(alt) {
   if (!G) return;
   if (alt == null) alt = G.pointOfView().altitude;
-  const min = gmode !== "now" || alt > 2.1 ? Infinity : alt > 1.5 ? 450000 : alt > 1.05 ? 150000 : alt > 0.75 ? 50000 : alt > 0.5 ? 10000 : 0;
+  const H = gmode === "hist", SRC = H ? HLBL : LBL, cw = LANG === "zh" ? 11.5 : 6.4;
+  const min = H ? (alt > 2.2 ? 350000 : alt > 1.6 ? 150000 : alt > 1.1 ? 50000 : alt > 0.7 ? 15000 : alt > 0.4 ? 3000 : 0) : alt > 2.1 ? Infinity : alt > 1.5 ? 450000 : alt > 1.05 ? 150000 : alt > 0.75 ? 50000 : alt > 0.5 ? 10000 : 0;
   const pov = G.pointOfView(), R = Math.PI / 180, cl = Math.cos(pov.lat * R);
   const cv = [cl * Math.cos(pov.lng * R), Math.sin(pov.lat * R), cl * Math.sin(pov.lng * R)];
   const set = [], boxes = [], topY = $(".gtop").offsetHeight + 4, rc = $("#globe").getBoundingClientRect();
-  if (min !== Infinity) for (const l of LBL) {
+  const zr = $(".gzoom").getBoundingClientRect(); if (zr.width) boxes.push({ x: zr.left - rc.left + zr.width / 2, y: zr.top - rc.top + zr.height / 2, w: zr.width / 2 + 2, h: zr.height / 2 + 2 });
+  if (min !== Infinity) for (const l of SRC) {
     if (l.va < min) continue;
     const c = Math.cos(l.lat * R), d = c * Math.cos(l.lng * R) * cv[0] + Math.sin(l.lat * R) * cv[1] + c * Math.sin(l.lng * R) * cv[2];
     if (d < 0.25) continue;
-    const p = G.getScreenCoords(l.lat, l.lng, 0.015), w = l.el.textContent.length * (l.el.classList.contains("b") ? 7.6 : 6.4) / 2 + (l.el.classList.contains("t") ? 10 : 4), h = 9;
-    if (p.y < topY || p.y > rc.height - 8 || p.x - w < 0 || p.x + w > rc.width) continue;
-    if (boxes.some(b => Math.abs(b.x - p.x) < b.w + w && Math.abs(b.y - p.y) < b.h + h)) continue;
-    boxes.push({ x: p.x, y: p.y, w, h }); set.push(l);
+    const p = G.getScreenCoords(l.lat, l.lng, 0.015), w = l.el.textContent.length * (l.el.classList.contains("b") ? cw * 1.19 : cw) / 2 + (l.el.classList.contains("t") ? 10 : 4), h = 9;
+    if (p.y < topY || p.y > rc.height - 8 || p.x < 6 || p.x > rc.width - 6) continue;
+    let x = p.x; if (x - w < 4) x = 4 + w; else if (x + w > rc.width - 4) x = rc.width - 4 - w;
+    if (Math.abs(x - p.x) > w * 0.85) continue;
+    if (boxes.some(b => Math.abs(b.x - x) < b.w + w && Math.abs(b.y - p.y) < b.h + h)) continue;
+    boxes.push({ x, y: p.y, w, h }); set.push(l); l.el.style.marginLeft = Math.round(x - p.x) + "px";
   }
   const key = set.map(l => l.i).join(",");
   if (key !== lblKey) { lblKey = key; G.htmlElementsData(set); }
 }
 let lblRaf = 0;
 const updLabelsSoon = () => { if (!lblRaf) lblRaf = requestAnimationFrame(() => { lblRaf = 0; updLabels(); }); };
+let HLBL = [];
+function buildHLabels(fs) {
+  const by = new Map();
+  for (const f of fs) { if (!f.lp || !f.hi) continue; const o = by.get(f.hi.n); if (!o || f.ar > o.ar) by.set(f.hi.n, f); }
+  HLBL = [...by.values()].map(f => {
+    const el = document.createElement("div"), P = f.hi.c === "P", tiny = !P && f.ar < 25000;
+    el.className = "glbl h" + (P ? " p" : "") + (!P && f.ar > 1500000 ? " b" : "") + (tiny ? " t" : "");
+    el.textContent = f.hi.n;
+    if (tiny) el.addEventListener("click", ev => { ev.stopPropagation(); selectHist(f); });
+    return { lat: f.lp[0], lng: f.lp[1], area: f.ar, va: P ? f.ar * 0.12 : tiny ? Math.max(f.ar * 4, 60000) : f.ar, el, f };
+  }).sort((a, b) => b.va - a.va);
+  HLBL.forEach((l, i) => l.i = "h" + hyear + "_" + i);
+  lblKey = "";
+}
+const pickFeat = f => { if (!f) return; if (gmode === "hist") selectHist(f, true); else selectCountry(f); };
+function tapPick(hit, ev) {
+  if (!G || !ev || ev.clientX == null) return hit;
+  const rc = $("#globe").getBoundingClientRect(), x = ev.clientX - rc.left, y = ev.clientY - rc.top;
+  const H = gmode === "hist", pov = G.pointOfView(), R = Math.PI / 180, cl = Math.cos(pov.lat * R);
+  const cv = [cl * Math.cos(pov.lng * R), Math.sin(pov.lat * R), cl * Math.sin(pov.lng * R)];
+  const hitA = hit ? (H ? hit.ar : hit.m && hit.m.area) || 0 : Infinity;
+  const lim = (matchMedia("(pointer: coarse)").matches ? 28 : 18) * (hit ? 0.5 : 1);
+  let best = null, bd = lim;
+  const list = H ? (G.polygonsData() || []).filter(f => f.lp && f.hi && f.hi.c !== "P" && f.ar < 40000) : feats.filter(f => f.m.area < 40000 && (f.m.lp || f.m.ll));
+  for (const f of list) {
+    if (f === hit) continue;
+    const a = H ? f.ar : f.m.area; if (a * 3 > hitA) continue;
+    const q = H ? f.lp : f.m.lp || f.m.ll, c = Math.cos(q[0] * R);
+    if (c * Math.cos(q[1] * R) * cv[0] + Math.sin(q[0] * R) * cv[1] + c * Math.sin(q[1] * R) * cv[2] < 0.2) continue;
+    const p = G.getScreenCoords(q[0], q[1], 0.01), d = Math.hypot(p.x - x, p.y - y);
+    if (d < bd) { bd = d; best = f; }
+  }
+  return best || hit;
+}
+function gZoomBy(k) { if (!G) return; const p = G.pointOfView(); G.controls().autoRotate = false; G.pointOfView({ lat: p.lat, lng: p.lng, altitude: Math.max(0.06, Math.min(4.5, p.altitude * k)) }, 400); }
+function gZoomAt(cx, cy) { if (!G) return; const rc = $("#globe").getBoundingClientRect(), c = G.toGlobeCoords(cx - rc.left, cy - rc.top), p = G.pointOfView(); if (!c) return gZoomBy(0.5); G.controls().autoRotate = false; G.pointOfView({ lat: c.lat, lng: c.lng, altitude: Math.max(0.06, p.altitude * 0.5) }, 500); }
 function sizeGlobe() { const r = $("#globe").getBoundingClientRect(); if (G && r.width) G.width(r.width).height(r.height); }
 function flyTo(lat, lng, alt) { if (!G) return; const narrow = innerWidth < 900; G.pointOfView({ lat: narrow ? lat - alt * 9 : lat, lng: !narrow ? lng + alt * 12 : lng, altitude: alt }, 1100); }
 function setMode(m, y) {
@@ -1611,7 +1732,8 @@ function setMode(m, y) {
   document.querySelectorAll("[data-gm]").forEach(b => b.classList.toggle("on", b.dataset.gm === m));
   $("#regs").style.display = m === "now" ? "" : "none";
   $("#years").style.display = m === "hist" ? "" : "none";
-  $("#q").placeholder = m === "now" ? "Cerca un paese" : "Cerca un paese di oggi: chi lo governava?";
+  $("#q").placeholder = m === "now" ? "Cerca un paese" : HU("qh");
+  $("#hera").style.display = m === "hist" ? "" : "none";
   if (!G) return;
   if (m === "now") { $("#gtitle").textContent = "Il mondo"; G.polygonsData(feats); refresh(); }
   else loadYear(y != null ? y : hyear);
@@ -1621,8 +1743,14 @@ function loadYear(y) {
   $("#gtitle").textContent = "Il mondo nel " + fmtY(y);
   document.querySelectorAll("#years .chip").forEach(c => { const on = +c.dataset.y === y; c.classList.toggle("on", on); if (on) c.scrollIntoView({ inline: "center", block: "nearest" }); });
   const p = hcache[y] || (hcache[y] = fetch(`maps/${y}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(t => topojson.feature(t, t.objects[Object.keys(t.objects)[0]]).features.filter(f => f.geometry && f.properties && f.properties.NAME)));
-  p.then(fs => { if (hyear !== y || gmode !== "hist") return; G.polygonsData(fs); refresh(); if (G.controls().autoRotate) G.pointOfView({ lat: 35, lng: 30, altitude: innerWidth < 600 ? 2.5 : 2 }, 900); })
+  heraSet(y);
+  Promise.all([p, loadHN()]).then(([fs]) => { if (hyear !== y || gmode !== "hist") return; if (fs.hy !== LANG) { hprep(fs, y); fs.hy = LANG; } buildHLabels(fs); heraSet(y); G.polygonsData(fs); refresh(); updLabels(); if (G.controls().autoRotate) G.pointOfView({ lat: 35, lng: 30, altitude: innerWidth < 600 ? 2.5 : 2 }, 900); })
    .catch(() => { delete hcache[y]; $("#gtitle").textContent = "Mappa non disponibile"; });
+}
+function heraSet(y) {
+  $("#heratx").textContent = (HN && HN._era && HN._era[y]) || "";
+  $("#hleg").innerHTML = `<span><i style="background:hsl(222,85%,62%)"></i>${esc(HU("legS"))}</span><span><i style="background:hsla(345,75%,66%,.6)"></i>${esc(HU("legC"))}</span><span><i class="pp"></i>${esc(HU("legP"))}</span>`;
+  $("#q").placeholder = HU("qh"); $("#gzin").setAttribute("aria-label", HU("zin")); $("#gzout").setAttribute("aria-label", HU("zout"));
 }
 function selectCountry(f) {
   if (!f) return;
@@ -1641,13 +1769,19 @@ function selectCountry(f) {
   $("#cstory").onclick = () => { pa2 = m.a2; go("paese"); };
   $("#chist").onclick = () => { setLanes([laneOf(m)]); go("storia"); };
 }
-function selectHist(f) {
+function selectHist(f, fly) {
   if (!f) return;
   hsel = f; G.controls().autoRotate = false; refresh();
-  const p = f.properties, nm = hname(p.NAME), sub = p.SUBJECTO && p.SUBJECTO !== p.NAME ? hname(p.SUBJECTO) : "";
+  const p = f.properties, hi = f.hi || { c: "S", n: hname(p.NAME, hyear), sub: hsub(p), pw: "" };
+  const subN = hi.sub ? hname(hi.sub, hyear) : "", showSub = subN && subN !== hi.n && !(powOf(p.NAME) && powOf(p.NAME) === powOf(hi.sub));
+  if (fly && f.lp) flyTo(f.lp[0], f.lp[1], f.ar > 5e6 ? 1.7 : f.ar > 1e6 ? 1.25 : f.ar > 2e5 ? 0.9 : 0.55);
+  let today = feats.filter(m => { const q = m.m.lp || m.m.ll; return q && featIn([q[1], q[0]], f); }).sort((a, b) => (b.m.area || 0) - (a.m.area || 0));
+  if (!today.length && f.lp) today = feats.filter(m => featIn([f.lp[1], f.lp[0]], m));
+  const tn = today.slice(0, 10).map(m => m.m.n).join(", ") + (today.length > 10 ? ", …" : "");
   const win = hyear < 0 ? 300 : hyear < 1500 ? 100 : 40;
   const evs = EV.filter(e => Math.abs(e.y - hyear) <= win).sort((a, b) => Math.abs(a.y - hyear) - Math.abs(b.y - hyear)).slice(0, 5).sort((a, b) => a.y - b.y);
-  $("#ccard").innerHTML = `<div class="chead"><div><span class="ybig">${fmtY(hyear)}</span><h2>${esc(nm)}</h2>${sub ? `<p>Sotto il controllo di: ${esc(sub)}</p>` : ""}</div><button class="close" id="cx" aria-label="Chiudi"><svg class="ico"><use href="#i-x"/></svg></button></div>
+  $("#ccard").innerHTML = `<div class="chead"><div><span class="ybig">${fmtY(hyear)}</span><h2 class="notr">${esc(hi.n)}</h2><p class="hcat notr"><i style="background:${hi.c === "P" ? "hsla(40,22%,78%,.5)" : hfill(f, .9)}"></i>${esc(HU(hi.c))}</p></div><button class="close" id="cx" aria-label="Chiudi"><svg class="ico"><use href="#i-x"/></svg></button></div>
+    <div class="hfacts notr">${showSub ? `<p><b>${esc(HU("under"))}:</b> ${esc(subN)}</p>` : ""}${tn ? `<p><b>${esc(HU("today"))}:</b> ${esc(tn)}</p>` : ""}${hi.c === "P" ? `<p class="mut">${esc(HU("Pnote"))}</p>` : ""}</div>
     <h3 style="margin-top:14px">Nel mondo in quegli anni</h3>
     <div class="hev">${evs.length ? evs.map(e => `<button data-ev="${e.i}"><b>${esc(e.w || fmtY(e.y))}</b>${esc(e.t)}</button>`).join("") : `<p style="color:#aab6cc">Nessun evento della linea del tempo vicino a questa data.</p>`}</div>
     <p class="credit">Confini approssimativi da historical-basemaps di André Ourednik (GPL-3.0).</p>`;
@@ -1662,6 +1796,8 @@ function selectHist(f) {
 function closeCard() { csel = null; hsel = null; $("#ccard").classList.remove("on"); refresh(); }
 $("#regs").innerHTML = `<button class="chip" id="rnd">Paese a caso</button><button class="chip" id="colors">Colori</button>` + Object.keys(REGV).map(r => `<button class="chip" data-r="${r}">${r}</button>`).join("");
 $("#years").innerHTML = HY.map(y => `<button class="chip" data-y="${y}">${fmtY(y)}</button>`).join("");
+$("#gzin").onclick = () => gZoomBy(0.6);
+$("#gzout").onclick = () => gZoomBy(1.6);
 $("#years").addEventListener("click", e => { const b = e.target.closest("[data-y]"); if (b && G) { closeCard(); loadYear(+b.dataset.y); } });
 document.querySelectorAll("[data-gm]").forEach(b => b.onclick = () => setMode(b.dataset.gm));
 $("#regs").addEventListener("click", e => {
@@ -1673,14 +1809,20 @@ const qi = $("#q"), res = $("#res");
 qi.addEventListener("input", () => {
   const q = norm(qi.value.trim());
   if (!q || !feats.length) { res.style.display = "none"; return; }
-  const hits = feats.filter(f => norm(f.m.n).includes(q)).sort((a, b) => norm(a.m.n).indexOf(q) - norm(b.m.n).indexOf(q)).slice(0, 6);
-  res.innerHTML = hits.length ? hits.map(f => `<button data-id="${esc(f.id)}">${flagImg(f.m.a2, "")}${esc(f.m.n)}</button>`).join("") : `<div style="padding:12px 16px;color:#aab6cc">Nessun paese trovato</div>`;
+  const H = gmode === "hist" && G;
+  const hits = feats.filter(f => norm(f.m.n).includes(q)).sort((a, b) => norm(a.m.n).indexOf(q) - norm(b.m.n).indexOf(q)).slice(0, H ? 4 : 6);
+  let hh = [];
+  if (H) { const by = new Map(); for (const f of G.polygonsData() || []) if (f.hi && norm(f.hi.n).includes(q)) { const o = by.get(f.hi.n); if (!o || f.ar > o.ar) by.set(f.hi.n, f); } hh = [...by.values()].sort((a, b) => norm(a.hi.n).indexOf(q) - norm(b.hi.n).indexOf(q) || b.ar - a.ar).slice(0, 5); HSR = hh; }
+  const nowB = hits.map(f => `<button data-id="${esc(f.id)}">${flagImg(f.m.a2, "")}${esc(f.m.n)}</button>`).join("");
+  res.innerHTML = hits.length || hh.length ? (H ? (hh.length ? `<div class="rhd notr">${esc(HU("hthen"))}</div>` + hh.map((f, i) => `<button class="notr" data-hf="${i}"><i class="rsw" style="background:${hfill(f, .9)}"></i>${esc(f.hi.n)}</button>`).join("") : "") + (hits.length ? `<div class="rhd notr">${esc(HU("hnow"))}</div>` + nowB : "") : nowB) : `<div style="padding:12px 16px;color:#aab6cc">Nessun paese trovato</div>`;
   hydrate(res);
   res.style.display = "block";
 });
 const ringIn = (pt, ring) => { let ins = false; for (let i = 0, j = ring.length - 1; i < ring.length; j = i++) { const [xi, yi] = ring[i], [xj, yj] = ring[j]; if ((yi > pt[1]) !== (yj > pt[1]) && pt[0] < (xj - xi) * (pt[1] - yi) / (yj - yi) + xi) ins = !ins; } return ins; };
 const featIn = (pt, f) => { const g = f.geometry; if (!g) return false; const polys = g.type === "Polygon" ? [g.coordinates] : g.type === "MultiPolygon" ? g.coordinates : []; return polys.some(p => ringIn(pt, p[0]) && !p.slice(1).some(h => ringIn(pt, h))); };
+let HSR = [];
 res.addEventListener("click", e => {
+  const hb = e.target.closest("[data-hf]"); if (hb) { const f = HSR[+hb.dataset.hf]; qi.value = ""; res.style.display = "none"; qi.blur(); if (f) selectHist(f, true); return; }
   const b = e.target.closest("[data-id]"); if (!b) return;
   const f = feats.find(f => String(f.id) === b.dataset.id); qi.value = ""; res.style.display = "none"; qi.blur();
   if (gmode === "hist") {
@@ -1874,7 +2016,7 @@ function renderPaese() {
     <p class="credits">Confini storici approssimativi da historical-basemaps di André Ourednik (GPL-3.0).</p>`;
   hydrate(box);
   box.scrollTop = 0; $("#v-paese").scrollTop = 0;
-  loadTerr().then(T => {
+  Promise.all([loadTerr(), loadHN()]).then(([T]) => {
     const rows = T.t[pa2] || [], out = [];
     rows.forEach((r, i) => {
       const key = r.map(x => x[0] + "|" + x[1]).join(";");
@@ -1883,7 +2025,7 @@ function renderPaese() {
     });
     $("#rule").innerHTML = out.map(o => {
       const tot = o.r.reduce((s, x) => s + x[2], 0);
-      return `<button class="rrow" data-hy="${o.from}"><span class="y">${o.from === o.to ? fmtY(o.from) : fmtY(o.from) + " – " + fmtY(o.to)}</span><span class="pol">${o.r.length ? `<span class="bar2">${o.r.map((x, j) => `<i style="width:${x[2]}%;background:${PALC[j]}"></i>`).join("")}</span><span class="nm">${o.r.map((x, j) => `<span><span style="color:${PALC[j]}">&#9679;</span> ${esc(hname(x[0]))}${x[1] ? ` <small>(${esc(hname(x[1]))})</small>` : ""}</span>`).join(", ")}</span>` : `<span class="nm mut">Nessun dato sulle mappe</span>`}</span></button>`;
+      return `<button class="rrow" data-hy="${o.from}"><span class="y">${o.from === o.to ? fmtY(o.from) : fmtY(o.from) + " – " + fmtY(o.to)}</span><span class="pol">${o.r.length ? `<span class="bar2">${o.r.map((x, j) => `<i style="width:${x[2]}%;background:${PALC[j]}"></i>`).join("")}</span><span class="nm notr">${o.r.map((x, j) => `<span><span style="color:${PALC[j]}">&#9679;</span> ${esc(hname(x[0], o.from))}${x[1] ? ` <small>(${esc(hname(x[1], o.from))})</small>` : ""}</span>`).join(", ")}</span>` : `<span class="nm mut">Nessun dato sulle mappe</span>`}</span></button>`;
     }).join("");
   }).catch(() => { $("#rule").innerHTML = `<p class="mut">Non riesco a caricare le mappe storiche.</p>`; });
 }
