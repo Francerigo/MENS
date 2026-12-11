@@ -1,4 +1,4 @@
-/* Orbis: geopolitica. Situazione verificata a inizio dicembre 2026: le crisi evolvono rapidamente. */
+/* MENS: geopolitica. Situazione verificata a inizio dicembre 2026: le crisi evolvono rapidamente. */
 (function (O) {
   O.geoUpd = "dicembre 2026";
   O.geo = [
@@ -218,4 +218,4 @@
       ]
     }
   ];
-})(window.ORBIS);
+})(window.MENS);

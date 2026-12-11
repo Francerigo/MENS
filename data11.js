@@ -26,9 +26,9 @@
     { t: "terra", n: "Charles Lyell", y: "1797–1875", f: "Scozia", d: "Con i Principi di geologia mostrò che la Terra è antichissima, modellata lentamente da forze che agiscono ancora oggi." },
     { t: "vita", n: "Louis Pasteur", y: "1822–1895", f: "Dole, Francia", d: "Dimostrò che i microbi causano fermentazioni e malattie, inventò la pastorizzazione e il vaccino contro la rabbia." }
   );
-})(window.ORBIS);
+})(window.MENS);
 /* Storie della scienza: piccole linee del tempo per disciplina. m = [anno (numero, negativo a.C.), etichetta data, titolo, testo] */
-window.ORBIS.sciStories = [
+window.MENS.sciStories = [
   { id: "astro", n: "Storia dell'astronomia", s: "Da Eratostene al telescopio James Webb", c: "#5b7cfa", m: [
     [-1600, "circa 1600 a.C.", "I Babilonesi e Venere", "Sacerdoti babilonesi registrano per anni i movimenti di Venere su tavolette d'argilla: tra le più antiche osservazioni astronomiche."],
     [-240, "circa 240 a.C.", "Eratostene misura la Terra", "Confrontando le ombre a mezzogiorno a Siene e ad Alessandria calcola la circonferenza terrestre con un errore piccolissimo."],

@@ -1,4 +1,4 @@
-/* Orbis: livelli di difficoltà dei quiz (1 facile, 2 media, 3 difficile) e nuove domande */
+/* MENS: livelli di difficoltà dei quiz (1 facile, 2 media, 3 difficile) e nuove domande */
 (function (O) {
   const lv = "11212131211112121222221311213222111312311223221223322223221121231121122122231233".split("");
   O.quiz.forEach((q, i) => { q.d = +(lv[i] || 2); });
@@ -83,4 +83,4 @@
   add(3, "arte", "Quale pittore olandese ha dipinto La ragazza con l'orecchino di perla?", ["Jan Vermeer", "Rembrandt", "Frans Hals", "Pieter Bruegel il Vecchio"], "Intorno al 1665, oggi all'Aia.");
   add(3, "arte", "Chi ha scritto Cent'anni di solitudine?", ["Gabriel García Márquez", "Jorge Luis Borges", "Mario Vargas Llosa", "Isabel Allende"], "Del 1967, ambientato nel villaggio immaginario di Macondo.");
   add(3, "arte", "Quale architetto ha progettato il Museo Guggenheim di Bilbao?", ["Frank Gehry", "Renzo Piano", "Zaha Hadid", "Santiago Calatrava"], "Inaugurato nel 1997, rivestito di titanio.");
-})(window.ORBIS);
+})(window.MENS);

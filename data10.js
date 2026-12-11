@@ -258,4 +258,4 @@
     "La Primavera di Botticelli contiene circa 190 specie di fiori, quasi tutte riconoscibili.",
     "La Torre di Babele di Bruegel si ispira al Colosseo, che il pittore aveva visto durante il suo viaggio a Roma."
   ]);
-})(window.ORBIS);
+})(window.MENS);

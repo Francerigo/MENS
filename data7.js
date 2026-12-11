@@ -1,4 +1,4 @@
-/* Orbis: contatti storici tra paesi (guerre, alleanze, trattati, scambi). Codici ISO dei paesi di oggi. */
+/* MENS: contatti storici tra paesi (guerre, alleanze, trattati, scambi). Codici ISO dei paesi di oggi. */
 (function (O) {
   const R = [];
   const r = (y, c, k, t, d) => R.push({ y, c: c.split(" "), k, t, d });
@@ -274,4 +274,4 @@
     BO: "bolivia",
     PA: "panama"
   };
-})(window.ORBIS);
+})(window.MENS);

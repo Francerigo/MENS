@@ -6,7 +6,8 @@
 window.LANGS = { it: "Italiano", en: "English", de: "Deutsch", fr: "Français", es: "Español", zh: "中文", ar: "العربية" };
 /* lingue già complete: le altre restano nascoste finché la traduzione non è finita */
 window.READY = ["it", "en", "de", "fr", "es", "zh", "ar"];
-(function () { var l = null; try { l = JSON.parse(localStorage.getItem("orbis-lang")); } catch (e) {} if (!l || READY.indexOf(l) < 0) { var n = (navigator.language || "it").slice(0, 2).toLowerCase(); l = READY.indexOf(n) >= 0 ? n : "en"; } window.LANG = l; document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr"; })();
+(function () { try { for (var i = localStorage.length - 1; i >= 0; i--) { var k = localStorage.key(i); if (k && k.indexOf("or" + "bis-") === 0) { var nk = "mens-" + k.slice(6); if (localStorage.getItem(nk) === null) localStorage.setItem(nk, localStorage.getItem(k)); localStorage.removeItem(k); } } } catch (e) {} })();
+(function () { var l = null; try { l = JSON.parse(localStorage.getItem("mens-lang")); } catch (e) {} if (!l || READY.indexOf(l) < 0) { var n = (navigator.language || "it").slice(0, 2).toLowerCase(); l = READY.indexOf(n) >= 0 ? n : "en"; } window.LANG = l; document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr"; })();
 </script>
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>MENS</title>
@@ -982,10 +983,10 @@ const tr = (s, v) => {
 window.tr = tr;
 if (LANG !== "it" && I18.data) {
   /* copia italiana per le ricerche interne (es. contatti tra paesi), poi traduzione dei contenuti */
-  window.ORBIS_IT = JSON.parse(JSON.stringify(window.ORBIS));
+  window.MENS_IT = JSON.parse(JSON.stringify(window.MENS));
   const M = I18.data;
   const walk = o => { if (Array.isArray(o)) { for (let i = 0; i < o.length; i++) { const v = o[i]; if (typeof v === "string") { if (M[v]) o[i] = M[v]; } else if (v && typeof v === "object") walk(v); } } else if (o && typeof o === "object") for (const k of Object.keys(o)) { if (k === "relAlias") continue; const v = o[k]; if (typeof v === "string") { if (M[v]) o[k] = M[v]; } else if (v && typeof v === "object") walk(v); } };
-  walk(window.ORBIS);
+  walk(window.MENS);
 }
 /* traduzione dell'interfaccia: testi fissi e testi creati dagli script */
 const TRA = ["placeholder", "aria-label", "title"];
@@ -1004,10 +1005,10 @@ if (LANG !== "it") {
     .observe(document.body, { childList: true, subtree: true, characterData: true, attributes: true, attributeFilter: TRA });
   trEl(document.body);
 }
-const D = window.ORBIS;
+const D = window.MENS;
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
-const store = { get(k, d) { try { const v = localStorage.getItem("orbis-" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem("orbis-" + k, JSON.stringify(v)); } catch (e) {} } };
+const store = { get(k, d) { try { const v = localStorage.getItem("mens-" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem("mens-" + k, JSON.stringify(v)); } catch (e) {} } };
 const CATS = [
   { id: "storia", n: "Storia", c: "var(--storia)" },
   { id: "geografia", n: "Geografia", c: "var(--geo)" },
@@ -1018,7 +1019,7 @@ const CATS = [
 const ICON = { storia: "i-time", geografia: "i-globe", scienza: "i-atom", cinema: "i-film", arte: "i-brush" };
 const LC = { eu: "#3b6cf6", me: "#d08a00", af: "#d9542b", as: "#e0457b", am: "#14a06a", wo: "#7d4dff" };
 const BC = { it: " a.C.", en: " BC", de: " v. Chr.", fr: " av. J.-C.", es: " a. C.", zh: "", ar: " ق.م" }[LANG];
-const eraLab = i => { const n = (window.ORBIS_IT || D).eras[i].n.replace("Età ", "").replace(/^./, c => c.toUpperCase()); return tr(n); };
+const eraLab = i => { const n = (window.MENS_IT || D).eras[i].n.replace("Età ", "").replace(/^./, c => c.toUpperCase()); return tr(n); };
 const gY = n => n >= 10000 ? n.toLocaleString(NUMLOC) : String(n);
 const fmtY = y => y < 0 ? (LANG === "zh" ? "公元前" + gY(-y) + "年" : gY(-y) + BC) : (LANG === "zh" ? y + "年" : String(y));
 const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -1481,7 +1482,7 @@ function relIndex() {
   const AL = Object.entries(D.relAlias || {}).map(([k, v]) => [k, new RegExp(`\\b(?:${v})\\b`)]);
   const found = (txt, base) => { const set = new Set(base); for (const [k, re] of AL) if (re.test(txt)) set.add(k); return [...set]; };
   const out = (D.rel || []).map(x => ({ ...x, cur: 1 }));
-  const IT = window.ORBIS_IT || D;
+  const IT = window.MENS_IT || D;
   for (const [a2, h] of Object.entries(D.hist || {})) h.e.forEach(([y, t, d], j) => { const o = IT.hist && IT.hist[a2] && IT.hist[a2].e[j], s = norm(o ? o[1] + " " + o[2] : t + " " + d); const c = found(s, [a2]); if (c.length > 1) out.push({ y, c, k: classify(s), t, d, src: a2 }); });
   for (const e of EV) { const o = IT.events[e.i], s = norm(o.t + " " + o.d); const c = found(s, []); if (c.length > 1) out.push({ y: e.y, c, k: classify(s), t: e.t, d: e.d, ev: e.i }); }
   return (RELX = out);
@@ -2100,7 +2101,7 @@ $("#gpbox").addEventListener("click", e => { const b = e.target.closest("[data-g
 
 /* ---------- quiz ---------- */
 /* la ruota vale per la sessione: si riparte da zero a ogni apertura dell'app */
-const PROG = {}; try { localStorage.removeItem("orbis-prog"); } catch (e) {}
+const PROG = {}; try { localStorage.removeItem("mens-prog"); } catch (e) {}
 const prog = () => PROG;
 function drawWheel(svg, labels) {
   const p = prog(), n = CATS.length;

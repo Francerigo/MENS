@@ -85,4 +85,4 @@
   E(2010, "as", 2, "La Cina seconda economia", "La Cina supera il Giappone e diventa la seconda economia del mondo, dopo gli Stati Uniti.");
   E(2021, "as", 2, "I talebani tornano a Kabul", "Con il ritiro delle truppe americane, i talebani riprendono il potere in Afghanistan in pochi giorni.");
   E(2023, "as", 2, "L'India supera la Cina", "Secondo le Nazioni Unite l'India diventa il paese più popoloso del mondo. Nello stesso anno una sua sonda atterra vicino al polo sud della Luna.");
-})(window.ORBIS);
+})(window.MENS);
