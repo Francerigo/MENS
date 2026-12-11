@@ -956,6 +956,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <script src="data10.js"></script>
 <script src="data11.js"></script>
 <script src="data12.js"></script>
+<script src="data13.js"></script>
 <script>if (LANG !== "it") document.write('<script src="i18n/' + LANG + '.js"><\/script>');</script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.34.4/dist/globe.gl.min.js"></script>
@@ -1638,11 +1639,12 @@ function initGlobe() {
       .polygonsTransitionDuration(300)
       .polygonLabel(f => matchMedia("(hover: none)").matches ? "" : `<div style="font:600 14px Inter;background:#0f1729;color:#fff;padding:5px 10px;border-radius:10px">${esc(f.m ? f.m.n : f.hi ? f.hi.n : hname(f.properties.NAME, hyear))}</div>`)
       .onPolygonHover(f => { hov = f; refresh(); el.style.cursor = f ? "pointer" : "grab"; })
-      .onPolygonClick((f, ev) => pickFeat(tapPick(f, ev)))
-      .onGlobeClick((c, ev) => { const t = tapPick(null, ev); if (t) pickFeat(t); else closeCard(); });
-    LBL = feats.filter(f => f.m.lp).map(f => { const el = document.createElement("div"); el.className = "glbl" + (f.m.area >= 1000000 ? " b" : "") + (f.m.tiny ? " t" : ""); if (f.m.tiny) el.addEventListener("click", ev => { ev.stopPropagation(); selectCountry(f); }); el.textContent = f.m.n.length > 18 && f.m.area < 400000 ? f.m.n.replace("Repubblica", "Rep.").replace("Democratica", "Dem.") : f.m.n; return { lat: f.m.lp[0], lng: f.m.lp[1], area: f.m.area || 0, va: f.m.tiny ? 160000 : f.m.area || 0, el }; }).sort((a, b) => b.area - a.area); LBL.forEach((l, i) => l.i = i);
+      .polygonGeoJsonGeometry(geoAcc)
+      .onPolygonClick((f, ev) => { if (tapOK()) pickFeat(tapPick(f, ev)); })
+      .onGlobeClick((c, ev) => { if (!tapOK()) return; const t = tapPick(null, ev); if (t) pickFeat(t); else closeCard(); });
+    LBL = feats.filter(f => f.m.lp).map(f => { const el = document.createElement("div"); el.className = "glbl" + (f.m.area >= 1000000 ? " b" : "") + (f.m.tiny ? " t" : ""); if (f.m.tiny) el.addEventListener("click", ev => { ev.stopPropagation(); if (tapOK(true)) selectCountry(f); }); el.textContent = f.m.n.length > 18 && f.m.area < 400000 ? f.m.n.replace("Repubblica", "Rep.").replace("Democratica", "Dem.") : f.m.n; return { lat: f.m.lp[0], lng: f.m.lp[1], area: f.m.area || 0, va: f.m.tiny ? 160000 : f.m.area || 0, el }; }).sort((a, b) => b.area - a.area); LBL.forEach((l, i) => l.i = i);
     G.htmlElementsData([]).htmlLat(d => d.lat).htmlLng(d => d.lng).htmlAltitude(0.015).htmlElement(d => d.el).htmlTransitionDuration(0)
-      .onZoom(updLabelsSoon);
+      .onZoom(() => { updLabelsSoon(); clearTimeout(hiT); hiT = setTimeout(hiUpd, 220); });
     const mat = G.globeMaterial(); mat.shininess = 8;
     blobURL("img/earth.jpg").then(u => G.globeImageUrl(u)).catch(() => { mat.color.set("#0b2347"); colorMode = true; refresh(); });
     blobURL("img/earth-bump.jpg").then(u => G.bumpImageUrl(u)).catch(() => {});
@@ -1651,6 +1653,16 @@ function initGlobe() {
     c.dampingFactor = 0.3;
     const tune = () => { const a = G.pointOfView().altitude; c.zoomSpeed = Math.min(1.1, Math.max(0.1, 1.25 * a / (1 + a))); c.rotateSpeed = Math.max(0.003, a * (0.19 - 0.016 * Math.min(a, 2.5))); };
     c.addEventListener("change", tune); tune();
+    c.addEventListener("change", () => { if (!c.autoRotate && !TG.n) TG.last = performance.now(); });
+    const tgIds = new Set();
+    el.addEventListener("pointerdown", ev => {
+      if (ev.pointerType === "mouse") tgIds.clear();
+      if (!tgIds.size) { TG.max = 0; TG.moved = 0; TG.t = ev.timeStamp; TG.x = ev.clientX; TG.y = ev.clientY; TG.id = ev.pointerId; TG.spin = performance.now() - TG.last < 140; TG.ok = false; }
+      tgIds.add(ev.pointerId); TG.n = tgIds.size; TG.max = Math.max(TG.max, TG.n);
+    }, true);
+    el.addEventListener("pointermove", ev => { if (tgIds.size && ev.pointerId === TG.id) TG.moved = Math.max(TG.moved, Math.hypot(ev.clientX - TG.x, ev.clientY - TG.y)); }, true);
+    const tgUp = ev => { if (!tgIds.has(ev.pointerId)) return; tgIds.delete(ev.pointerId); TG.n = tgIds.size; TG.up = performance.now(); TG.ok = ev.type === "pointerup" && TG.max === 1 && TG.moved < 9 && !TG.spin; };
+    addEventListener("pointerup", tgUp, true); addEventListener("pointercancel", tgUp, true);
     let tapT = 0, tapXY = null, downXY = null;
     el.addEventListener("pointerdown", ev => { downXY = [ev.clientX, ev.clientY]; });
     el.addEventListener("pointerup", ev => {
@@ -1699,11 +1711,46 @@ function buildHLabels(fs) {
     const el = document.createElement("div"), P = f.hi.c === "P", tiny = !P && f.ar < 25000;
     el.className = "glbl h" + (P ? " p" : "") + (!P && f.ar > 1500000 ? " b" : "") + (tiny ? " t" : "");
     el.textContent = f.hi.n;
-    if (tiny) el.addEventListener("click", ev => { ev.stopPropagation(); selectHist(f); });
+    if (tiny) el.addEventListener("click", ev => { ev.stopPropagation(); if (tapOK(true)) selectHist(f); });
     return { lat: f.lp[0], lng: f.lp[1], area: f.ar, va: P ? f.ar * 0.12 : tiny ? Math.max(f.ar * 4, 60000) : f.ar, el, f };
   }).sort((a, b) => b.va - a.va);
   HLBL.forEach((l, i) => l.i = "h" + hyear + "_" + i);
   lblKey = "";
+}
+/* un tocco seleziona solo se è un tocco vero: un dito, fermo, breve, a globo fermo (non durante trascinamenti o zoom a due dita) */
+const TG = { n: 0, max: 0, t: 0, x: 0, y: 0, id: null, moved: 0, last: 0, spin: false, ok: false, up: 0 };
+const tapOK = lbl => TG.up ? TG.ok && performance.now() - TG.up < 1500 : !!lbl;
+/* confini ad alta risoluzione: si caricano quando si zooma e si usano solo per i paesi in vista */
+let HIG = null, hiLoading = false, hiKey = "", hiT = 0;
+const geoAcc = f => f.hon && f.hg ? f.hg : f.geometry;
+function hiLoad() {
+  if (HIG || hiLoading) return; hiLoading = true;
+  fetch("world-hi.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(t => {
+    HIG = {}; topojson.feature(t, t.objects.countries).features.forEach(f => HIG[f.id] = f.geometry);
+    feats.forEach(f => f.hg = HIG[f.id]); hiUpd();
+  }).catch(() => { hiLoading = false; });
+}
+function hiPts(f) {
+  if (f.hpts) return f.hpts;
+  const R = Math.PI / 180, out = [], g = f.geometry, polys = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
+  for (const p of polys) for (const ring of p) for (const [lo, la] of ring) { const c = Math.cos(la * R); out.push(c * Math.cos(lo * R), Math.sin(la * R), c * Math.sin(lo * R)); }
+  return (f.hpts = Float32Array.from(out));
+}
+function hiUpd() {
+  if (!G || gmode === "hist" || !feats.length) return;
+  const pov = G.pointOfView(), a = pov.altitude, deep = a <= 0.9;
+  if (!deep && !hiKey) return;
+  if (deep && !HIG) return hiLoad();
+  const on = [];
+  if (deep) {
+    const R = Math.PI / 180, cl = Math.cos(pov.lat * R), v0 = cl * Math.cos(pov.lng * R), v1 = Math.sin(pov.lat * R), v2 = cl * Math.sin(pov.lng * R);
+    const ct = Math.cos(Math.min(Math.acos(1 / (1 + a)), a * 0.8) + 0.07);
+    for (const f of feats) { if (!f.hg) continue; const P = hiPts(f); for (let i = 0; i < P.length; i += 3) if (P[i] * v0 + P[i + 1] * v1 + P[i + 2] * v2 > ct) { on.push(f); break; } }
+  }
+  const key = on.map(f => f.id).join(",");
+  if (key === hiKey) return;
+  hiKey = key; feats.forEach(f => f.hon = false); on.forEach(f => f.hon = true);
+  G.polygonGeoJsonGeometry(geoAcc);
 }
 const pickFeat = f => { if (!f) return; if (gmode === "hist") selectHist(f, true); else selectCountry(f); };
 function tapPick(hit, ev) {
