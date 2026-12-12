@@ -907,7 +907,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <section class="view" id="v-musica" aria-label="Musica">
   <div class="wrap">
     <button class="back" data-go="home"><svg class="ico"><use href="#i-left"/></svg>Esplora</button>
-    <div class="hero" style="--c:var(--mus);color:#2a1000"><h1>Musica</h1><p>Mille anni di musica, disco dopo disco. Tocca un disco per farlo girare.</p></div>
+    <div class="hero" style="--c:var(--mus);color:#2a1000"><h1>Musica</h1><p>Mille anni di musica, disco dopo disco. Tocca un disco per scoprirne la storia.</p></div>
     <div class="tracks" id="tracks"></div>
   </div>
 </section>
@@ -1049,6 +1049,7 @@ function route() {
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.go === tab));
   if (v === "storia") { tlResize(); setTimeout(showGuide, 350); }
   if (v === "mondo") initGlobe();
+  if (G) { if (v === "mondo") G.resumeAnimation(); else G.pauseAnimation(); }
   if (v === "quiz") quizHome();
   if (v === "home") drawWheel($("#miniwheel"), false);
   if (v === "geopolitica") renderGeo();
@@ -1618,7 +1619,10 @@ function capColor(f) {
   return colorMode ? (REGC[f.m.r] || "#9fb3d1") + "b0" : "rgba(255,255,255,0.03)";
 }
 const altOf = f => gmode === "hist" ? (f === hsel ? 0.03 : f.hi && f.hi.c === "P" ? 0.004 : 0.008) : f === csel ? 0.04 : f === hov ? 0.015 : 0.005;
-const refresh = () => { if (G) G.polygonCapColor(capColor).polygonAltitude(altOf); };
+/* i bordi laterali servono solo al paese sollevato: disegnarli per tutti raddoppia il lavoro */
+let NOSIDE = null;
+const sideMat = f => (gmode === "hist" ? f === hsel : f === csel || f === hov) ? null : NOSIDE;
+const refresh = () => { if (G) G.polygonCapColor(capColor).polygonAltitude(altOf).polygonSideMaterial(sideMat); };
 function initGlobe() {
   if (gstarted) { if (G) sizeGlobe(); if (G && pendingHist != null) setMode("hist", pendingHist); return; }
   gstarted = true;
@@ -1626,13 +1630,17 @@ function initGlobe() {
   loadWorld().then(w => {
     M = w.meta;
     feats = topojson.feature(w.topo, w.topo.objects.countries).features.filter(f => M[f.id]);
-    feats.forEach(f => f.m = M[f.id]);
+    const LT = loTopo(w.topo, 0.08), LG = {}; topojson.feature(LT, LT.objects.countries).features.forEach(f => LG[f.id] = f.geometry);
+    feats.forEach(f => { f.m = M[f.id]; f.lg = f.cur = liteGeo(loFix(LG[f.id], f.geometry), 3000, f.geometry); });
     const el = $("#globe");
-    G = Globe({ animateIn: true })(el)
+    G = Globe({ animateIn: true })(el);
+    NOSIDE = G.globeMaterial().clone(); NOSIDE.visible = false;
+    G
       .backgroundColor("rgba(0,0,0,0)")
       .showAtmosphere(true).atmosphereColor("#7fb2ff").atmosphereAltitude(0.18)
       .polygonsData(feats)
       .polygonCapColor(capColor)
+      .polygonSideMaterial(sideMat)
       .polygonSideColor(() => "rgba(5,10,25,.35)")
       .polygonStrokeColor(f => gmode === "hist" ? (f.hi && f.hi.c === "P" ? "rgba(255,255,255,.12)" : "rgba(10,15,30,.75)") : "rgba(255,255,255,.6)")
       .polygonAltitude(altOf)
@@ -1645,6 +1653,7 @@ function initGlobe() {
     LBL = feats.filter(f => f.m.lp).map(f => { const el = document.createElement("div"); el.className = "glbl" + (f.m.area >= 1000000 ? " b" : "") + (f.m.tiny ? " t" : ""); if (f.m.tiny) el.addEventListener("click", ev => { ev.stopPropagation(); if (tapOK(true)) selectCountry(f); }); el.textContent = f.m.n.length > 18 && f.m.area < 400000 ? f.m.n.replace("Repubblica", "Rep.").replace("Democratica", "Dem.") : f.m.n; return { lat: f.m.lp[0], lng: f.m.lp[1], area: f.m.area || 0, va: f.m.tiny ? 160000 : f.m.area || 0, el }; }).sort((a, b) => b.area - a.area); LBL.forEach((l, i) => l.i = i);
     G.htmlElementsData([]).htmlLat(d => d.lat).htmlLng(d => d.lng).htmlAltitude(0.015).htmlElement(d => d.el).htmlTransitionDuration(0)
       .onZoom(() => { updLabelsSoon(); clearTimeout(hiT); hiT = setTimeout(hiUpd, 220); });
+    G.renderer().setPixelRatio(Math.min(2, devicePixelRatio || 1));
     const mat = G.globeMaterial(); mat.shininess = 8;
     blobURL("img/earth.jpg").then(u => G.globeImageUrl(u)).catch(() => { mat.color.set("#0b2347"); colorMode = true; refresh(); });
     blobURL("img/earth-bump.jpg").then(u => G.bumpImageUrl(u)).catch(() => {});
@@ -1721,36 +1730,84 @@ function buildHLabels(fs) {
 const TG = { n: 0, max: 0, t: 0, x: 0, y: 0, id: null, moved: 0, last: 0, spin: false, ok: false, up: 0 };
 const tapOK = lbl => TG.up ? TG.ok && performance.now() - TG.up < 1500 : !!lbl;
 /* confini ad alta risoluzione: si caricano quando si zooma e si usano solo per i paesi in vista */
-let HIG = null, hiLoading = false, hiKey = "", hiT = 0;
-const geoAcc = f => f.hon && f.hg ? f.hg : f.geometry;
+let HIG = null, hiLoading = false, hiKey = "", hiT = 0, hiQ = [], hiRaf = 0;
+/* Il globo ha tre livelli di dettaglio. Da lontano: confini semplificati e solo le isole grandi (le isolette costano molto da disegnare
+   e da lontano non si vedono). Da vicino, solo per i paesi in vista: confini normali e, per i paesi piccoli e medi, quelli ad alta risoluzione. */
+function loTopo(t, tol) {
+  const tr = t.transform, t2 = tol * tol;
+  const dp = P => {
+    const n = P.length; if (n < 3) return P;
+    const keep = new Uint8Array(n), st = [[0, n - 1]]; keep[0] = keep[n - 1] = 1;
+    while (st.length) {
+      const [a, b] = st.pop(), [ax, ay] = P[a], [bx, by] = P[b], dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy; let md = -1, mi = -1;
+      for (let i = a + 1; i < b; i++) { const [px, py] = P[i]; let u = L ? ((px - ax) * dx + (py - ay) * dy) / L : 0; u = u < 0 ? 0 : u > 1 ? 1 : u; const d = (ax + u * dx - px) ** 2 + (ay + u * dy - py) ** 2; if (d > md) { md = d; mi = i; } }
+      if (md > t2) { keep[mi] = 1; st.push([a, mi], [mi, b]); }
+    }
+    let out = P.filter((p, i) => keep[i]);
+    if (out.length < 5 && n >= 5 && P[0][0] === P[n - 1][0] && P[0][1] === P[n - 1][1]) { const k = Math.floor((n - 1) / 4); out = [P[0], P[k], P[2 * k], P[3 * k], P[n - 1]]; }
+    return out;
+  };
+  const arcs = t.arcs.map(a => { let x = 0, y = 0; return dp(tr ? a.map(p => [(x += p[0]) * tr.scale[0] + tr.translate[0], (y += p[1]) * tr.scale[1] + tr.translate[1]]) : a); });
+  return { type: "Topology", objects: t.objects, arcs };
+}
+/* un anello semplificato troppo (o girato al contrario) coprirebbe tutto il globo: in quel caso si tiene l'originale */
+function loFix(lo, g) {
+  if (!lo || !g || lo.type !== g.type) return g;
+  const sa = r => { let s = 0; for (let i = 0; i < r.length - 1; i++) s += r[i][0] * r[i + 1][1] - r[i + 1][0] * r[i][1]; return s; };
+  const P = x => x.type === "Polygon" ? [x.coordinates] : x.coordinates, lp = P(lo), mp = P(g);
+  if (lp.length !== mp.length) return g;
+  const out = lp.map((poly, i) => poly.length !== mp[i].length ? mp[i] : poly.map((r, j) => { const m = mp[i][j], a = sa(r), b = sa(m); return r.length < 5 || Math.sign(a) !== Math.sign(b) || Math.abs(a) < Math.abs(b) * 0.3 ? m : r; }));
+  return lo.type === "Polygon" ? { type: "Polygon", coordinates: out[0] } : { type: "MultiPolygon", coordinates: out };
+}
+function liteGeo(g, minKm2, ref) {
+  if (!g || g.type !== "MultiPolygon") return g;
+  const rc = ref && ref.type === "MultiPolygon" && ref.coordinates.length === g.coordinates.length ? ref.coordinates : g.coordinates;
+  const R = Math.PI / 180, ar = p => { const r = p[0], n = r.length; if (n < 4) return 0; let s = 0; for (let i = 0; i < n; i++) { const a = r[i], b = r[(i + 1) % n], c = r[(i + 2) % n]; s += (c[0] - a[0]) * R * Math.sin(b[1] * R); } return Math.abs(s) * 6371 * 6371 / 2; };
+  const a = rc.map(ar), tot = a.reduce((x, y) => x + y, 0), ord = a.map((v, i) => [v, i]).sort((x, y) => y[0] - x[0]);
+  /* paesi piccoli fatti di isole: le sei isole maggiori; gli altri: la parte più grande e quelle sopra la soglia */
+  const keep = new Set(ord.filter(([v], k) => k === 0 || (tot < 20000 ? v >= 20 && k < 6 : v >= minKm2)).map(x => x[1]));
+  return keep.size === g.coordinates.length ? g : { type: "MultiPolygon", coordinates: g.coordinates.filter((p, i) => keep.has(i)) };
+}
+const geoAcc = f => f.cur || f.geometry;
 function hiLoad() {
   if (HIG || hiLoading) return; hiLoading = true;
   fetch("world-hi.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(t => {
     HIG = {}; topojson.feature(t, t.objects.countries).features.forEach(f => HIG[f.id] = f.geometry);
-    feats.forEach(f => f.hg = HIG[f.id]); hiUpd();
+    /* i confini fini servono ai paesi piccoli e medi: per i giganti (Russia, Canada, Cina...) bastano quelli normali */
+    feats.forEach(f => { if (HIG[f.id] && f.m.area < 1500000) f.hg = liteGeo(HIG[f.id], 40); }); hiKey = ""; hiUpd();
   }).catch(() => { hiLoading = false; });
 }
 function hiPts(f) {
   if (f.hpts) return f.hpts;
-  const R = Math.PI / 180, out = [], g = f.geometry, polys = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
+  const R = Math.PI / 180, out = [], g = f.lg || f.geometry, polys = g.type === "Polygon" ? [g.coordinates] : g.coordinates;
   for (const p of polys) for (const ring of p) for (const [lo, la] of ring) { const c = Math.cos(la * R); out.push(c * Math.cos(lo * R), Math.sin(la * R), c * Math.sin(lo * R)); }
   return (f.hpts = Float32Array.from(out));
 }
 function hiUpd() {
   if (!G || gmode === "hist" || !feats.length) return;
   const pov = G.pointOfView(), a = pov.altitude, deep = a <= 0.9;
-  if (!deep && !hiKey) return;
-  if (deep && !HIG) return hiLoad();
-  const on = [];
+  if (deep && !HIG) hiLoad();
+  const on = new Set();
   if (deep) {
     const R = Math.PI / 180, cl = Math.cos(pov.lat * R), v0 = cl * Math.cos(pov.lng * R), v1 = Math.sin(pov.lat * R), v2 = cl * Math.sin(pov.lng * R);
     const ct = Math.cos(Math.min(Math.acos(1 / (1 + a)), a * 0.8) + 0.07);
-    for (const f of feats) { if (!f.hg) continue; const P = hiPts(f); for (let i = 0; i < P.length; i += 3) if (P[i] * v0 + P[i + 1] * v1 + P[i + 2] * v2 > ct) { on.push(f); break; } }
+    for (const f of feats) { const P = hiPts(f); for (let i = 0; i < P.length; i += 3) if (P[i] * v0 + P[i + 1] * v1 + P[i + 2] * v2 > ct) { on.add(f); break; } }
   }
-  const key = on.map(f => f.id).join(",");
+  const key = [...on].map(f => f.id).join(",") + (HIG ? "+" : "");
   if (key === hiKey) return;
-  hiKey = key; feats.forEach(f => f.hon = false); on.forEach(f => f.hon = true);
+  hiKey = key;
+  /* si cambiano pochi paesi per volta, un fotogramma dopo l'altro, così il globo non si blocca */
+  hiQ = [];
+  for (const f of feats) { const g = on.has(f) ? f.hg || f.mg || (f.mg = liteGeo(f.geometry, 200)) : f.lg; if (g !== f.cur) hiQ.push([f, g, on.has(f)]); }
+  hiQ.sort((x, y) => y[2] - x[2]);
+  if (!hiRaf) hiRaf = requestAnimationFrame(hiStep);
+}
+function hiStep() {
+  hiRaf = 0; if (!G || gmode === "hist" || !hiQ.length) return;
+  const t0 = performance.now();
+  while (hiQ.length && performance.now() - t0 < 10) { const [f, g, up] = hiQ.shift(); f.cur = g; if (up) break; }
   G.polygonGeoJsonGeometry(geoAcc);
+  if (hiQ.length) hiRaf = requestAnimationFrame(hiStep);
 }
 const pickFeat = f => { if (!f) return; if (gmode === "hist") selectHist(f, true); else selectCountry(f); };
 function tapPick(hit, ev) {
@@ -1785,7 +1842,7 @@ function setMode(m, y) {
   $("#q").placeholder = m === "now" ? "Cerca un paese" : HU("qh");
   $("#hera").style.display = m === "hist" ? "" : "none";
   if (!G) return;
-  if (m === "now") { $("#gtitle").textContent = "Il mondo"; G.polygonsData(feats); refresh(); }
+  if (m === "now") { $("#gtitle").textContent = "Il mondo"; G.polygonsData(feats); refresh(); if (hiQ.length && !hiRaf) hiRaf = requestAnimationFrame(hiStep); }
   else loadYear(y != null ? y : hyear);
 }
 function loadYear(y) {
