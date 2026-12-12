@@ -1,4 +1,4 @@
-/* MENS: geopolitica. Situazione verificata a inizio dicembre 2026: le crisi evolvono rapidamente. */
+/* MENS: geopolitica. Situazione verificata al 12 dicembre 2026: le crisi evolvono rapidamente. */
 (function (O) {
   O.geoUpd = "dicembre 2026";
   O.geo = [
@@ -9,7 +9,7 @@
         "Il 24 febbraio 2022 la Russia ha invaso l'Ucraina su larga scala, dopo aver annesso la Crimea e sostenuto i separatisti del Donbass nel 2014.",
         "La Russia occupa circa il 20% del territorio ucraino: la Crimea, quasi tutto il Luhansk, gran parte del Donetsk e parte delle regioni di Zaporizhzhia e Kherson. Il fronte si sposta lentamente, con enormi perdite: le stime parlano di oltre un milione di morti e feriti complessivi.",
         "Nel 2025 ci sono stati i primi colloqui diretti dal 2022, un vertice Trump-Putin in Alaska e un piano di pace americano, prima in 28 e poi in 20 punti. Nel 2026 due brevi tregue, ad aprile per la Pasqua ortodossa e a maggio, sono state violate quasi subito.",
-        "A dicembre 2026 non c'è un cessate il fuoco. La Russia colpisce città e rete elettrica ucraine, l'Ucraina colpisce con droni raffinerie e fabbriche militari russe."
+        "L'11 dicembre 2026, dopo una telefonata con Trump, Putin ha accettato due brevi tregue per le feste, dal 31 dicembre al 2 gennaio e dal 6 all'8 gennaio, e uno scambio di oltre 3.400 prigionieri; Zelensky ha dato il suo appoggio. Un cessate il fuoco duraturo però non c'è: la Russia colpisce città e rete elettrica ucraine, l'Ucraina colpisce con droni raffinerie e fabbriche militari russe."
       ],
       key: ["Territori: Mosca chiede tutto il Donbass, Kiev non vuole cedere terre non conquistate.", "Sicurezza: l'Ucraina chiede garanzie contro una nuova invasione, la Russia rifiuta l'ingresso nella NATO e truppe europee sul suolo ucraino.", "Identità: il Cremlino nega che gli Ucraini siano un popolo distinto, l'Ucraina difende la propria indipendenza e la scelta europea."],
       h: [
@@ -39,8 +39,8 @@
       now: [
         "Il 7 ottobre 2023 Hamas ha attaccato Israele uccidendo circa 1.200 persone e rapendone 251. Israele ha risposto con una guerra a Gaza che, secondo il ministero della Salute di Gaza controllato da Hamas, ha causato oltre 70.000 morti e ha costretto alla fuga quasi tutta la popolazione.",
         "Nell'ottobre 2025 è entrato in vigore un cessate il fuoco basato sul piano in 20 punti del presidente Trump. Gli ostaggi ancora vivi sono stati liberati e gli aiuti sono aumentati.",
-        "La seconda fase del piano, con disarmo di Hamas, governo tecnico palestinese, forza internazionale e ricostruzione, è in gran parte ferma: Hamas rifiuta di disarmare.",
-        "A dicembre 2026 la tregua regge solo in parte. Gli attacchi israeliani continuano: il 6 dicembre un raid ha ucciso il capo militare di Hamas. In Cisgiordania crescono insediamenti israeliani e violenze."
+        "La seconda fase del piano, con disarmo di Hamas, governo tecnico palestinese, forza internazionale e ricostruzione, è in gran parte ferma: Israele non permette la ricostruzione finché Hamas non avrà consegnato le armi.",
+        "A dicembre 2026 la tregua regge solo in parte. Gli attacchi israeliani continuano: il 6 dicembre un raid ha ucciso il capo militare di Hamas. Il 10 dicembre Gadi Eisenkot è diventato primo ministro al posto di Benjamin Netanyahu. In Cisgiordania crescono insediamenti israeliani e violenze."
       ],
       key: ["Terra: confini, insediamenti in Cisgiordania e status di Gerusalemme.", "Sicurezza: Israele vuole il disarmo di Hamas, i Palestinesi chiedono la fine dell'occupazione.", "Rifugiati e Stato: il diritto al ritorno dei profughi del 1948 e la nascita di uno Stato palestinese, riconosciuto ormai da gran parte dei paesi del mondo."],
       h: [
@@ -59,7 +59,8 @@
         [2014, "Le guerre di Gaza", "Tra il 2008 e il 2021 Israele e Hamas combattono diverse guerre, la più lunga nel 2014."],
         [2020, "Gli accordi di Abramo", "Emirati, Bahrein, Marocco e Sudan normalizzano i rapporti con Israele, lasciando in secondo piano la questione palestinese."],
         [2023, "Il 7 ottobre", "L'attacco di Hamas, il giorno più sanguinoso nella storia di Israele, apre la guerra più distruttiva mai combattuta a Gaza."],
-        [2025, "Il cessate il fuoco", "A ottobre il piano americano porta alla liberazione degli ostaggi e a una tregua, ma il futuro di Gaza resta aperto."]
+        [2025, "Il cessate il fuoco", "A ottobre il piano americano porta alla liberazione degli ostaggi e a una tregua, ma il futuro di Gaza resta aperto."],
+        [2026, "Finisce l'era Netanyahu", "Dopo le elezioni di ottobre, il 10 dicembre l'ex capo di stato maggiore Gadi Eisenkot diventa primo ministro al posto di Benjamin Netanyahu, al governo quasi senza interruzioni dal 2009."]
       ]
     },
     {

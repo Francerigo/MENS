@@ -907,7 +907,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <section class="view" id="v-musica" aria-label="Musica">
   <div class="wrap">
     <button class="back" data-go="home"><svg class="ico"><use href="#i-left"/></svg>Esplora</button>
-    <div class="hero" style="--c:var(--mus);color:#2a1000"><h1>Musica</h1><p>Mille anni di musica in nove dischi. Tocca un disco per farlo girare.</p></div>
+    <div class="hero" style="--c:var(--mus);color:#2a1000"><h1>Musica</h1><p>Mille anni di musica, disco dopo disco. Tocca un disco per farlo girare.</p></div>
     <div class="tracks" id="tracks"></div>
   </div>
 </section>
@@ -2205,8 +2205,11 @@ async function startQuiz(mode) {
     } catch (e) { $("#quizbox").innerHTML = `<p>Non riesco a caricare i paesi.</p><button class="btn" id="qhome">Torna ai quiz</button>`; Q = { list: [], i: 0, mode }; return; }
   } else {
     const base = (mode === "mix" ? D.quiz : D.quiz.filter(q => q.c === mode));
-    if (qdiff === "rnd") list = shuffle(base).slice(0, 10);
-    else { const lv = base.filter(q => q.d === +qdiff); list = shuffle(lv).slice(0, 10); if (list.length < 10) list = list.concat(shuffle(base.filter(q => !list.includes(q) && Math.abs(q.d - +qdiff) === 1)).slice(0, 10 - list.length)); }
+    /* prima le domande non viste di recente, così le partite non si ripetono */
+    const seen = new Set(store.get("qseen", [])), fresh = a => shuffle(a).sort((x, y) => seen.has(x.q) - seen.has(y.q));
+    if (qdiff === "rnd") list = fresh(base).slice(0, 10);
+    else { const lv = base.filter(q => q.d === +qdiff); list = fresh(lv).slice(0, 10); if (list.length < 10) list = list.concat(fresh(base.filter(q => !list.includes(q) && Math.abs(q.d - +qdiff) === 1)).slice(0, 10 - list.length)); }
+    const now = list.map(q => q.q); store.set("qseen", [...seen].filter(t => !now.includes(t)).concat(now).slice(-400));
   }
   Q = { mode, list: list.map(q => ({ ...q, o: shuffle(q.a.map((t, j) => ({ t, ok: j === 0 }))) })), i: 0, score: 0, done: false };
   renderQ();
