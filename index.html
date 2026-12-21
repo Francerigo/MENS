@@ -107,62 +107,61 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .lanecmp{background:var(--storia)!important;color:#2a1c00!important;font-weight:600}
 /* linea del tempo: elenco che si scorre */
 .tl{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;border-top:1px solid var(--line)}
-.tnow{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 12px;border-bottom:1px solid var(--line);background:var(--bg);z-index:4}
-.tnera{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;min-height:40px;padding:0 10px;border-radius:12px;background:color-mix(in srgb,var(--storia) 16%,transparent);text-align:start}
-.tnera b{font:700 17px Sora,Inter,sans-serif;white-space:nowrap}
-.tnera span{flex:1;min-width:0;font-size:14px;font-weight:600;color:var(--storia-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tnera .ico{width:18px;height:18px;align-self:center;flex:none}
+.tl{--e0:#a8794f;--e1:#d39b1c;--e2:#6c78d0;--e3:#24a08f;--e4:#e2654a}
+.tbar{display:flex;align-items:center;gap:10px;padding:8px 12px 4px;background:var(--bg);z-index:4}
+.tbyr{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px}
+.tbyr b{font:800 26px/1.1 Sora,Inter,sans-serif;letter-spacing:-.02em;white-space:nowrap;color:var(--ec)}
+.tbyr b.long{font-size:19px}
+.tbyr span{min-width:0;font-size:14px;font-weight:700;color:var(--ec);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tlod button{min-height:32px;padding:0 11px;font-size:13px}
-.tejump{display:none;position:absolute;left:10px;right:10px;top:54px;z-index:12;background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.3);padding:6px;max-width:420px}
-.tejump.on{display:grid;animation:gup .2s ease-out}
-.tejump button{display:grid;text-align:start;padding:10px 12px;border-radius:12px}
-.tejump button:active,.tejump button:hover{background:var(--card)}
-.tejump b{font-size:16px}
-.tejump span{font-size:12.5px;color:var(--mut)}
-.tls{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 42px 60px 0;-webkit-overflow-scrolling:touch}
+.tstrip{position:relative;display:flex;gap:3px;height:46px;margin:4px 12px 10px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
+.tstrip .ts{flex:1 1 auto;min-width:0;white-space:nowrap;border-radius:12px;background:color-mix(in srgb,var(--ec) 22%,transparent);color:color-mix(in srgb,var(--ec) 70%,var(--ink));display:flex;align-items:center;justify-content:center;font:700 11.5px/1.1 Inter,sans-serif;text-align:center;padding:0 3px;overflow:hidden;transition:background .2s,color .2s}
+.tstrip .ts.cur{background:var(--ec);color:#fff}
+.tsmk{position:absolute;bottom:-9px;height:5px;width:28px;margin-left:-14px;border-radius:3px;background:var(--ink);box-shadow:0 0 0 2.5px var(--bg);pointer-events:none;transition:left .08s linear}
+.tstrip.drag .tsmk{transition:none;height:7px;bottom:-10px}
+.tls{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 12px 70px 0;border-top:1px solid var(--line);-webkit-overflow-scrolling:touch}
 .thint{display:flex;gap:8px;align-items:flex-start;margin:12px 0 4px 12px;padding:12px 6px 12px 14px;border-radius:16px;background:color-mix(in srgb,var(--storia) 14%,transparent);font-size:14px;line-height:1.4}
 .thint p{flex:1}
 .thint .ibtn{width:34px;height:34px;flex:none}
-.terah{display:grid;gap:2px;margin:18px 0 4px 10px;padding:12px 14px;border-radius:16px;background:color-mix(in srgb,var(--storia) 22%,transparent)}
-.terah b{font:700 20px Sora,Inter,sans-serif;color:var(--ink)}
-.terah span{font-size:13px;font-weight:500;color:var(--storia-ink)}
-.tev{position:relative;--sx:88px}
-.tev::before,.tgap::before{content:"";position:absolute;left:var(--sx);top:0;bottom:0;width:2px;margin-left:-1px;background:color-mix(in srgb,var(--ink) 16%,transparent)}
-.thd{display:grid;grid-template-columns:74px 28px minmax(0,1fr);align-items:start;width:100%;padding:9px 8px 9px 0;text-align:start;border-radius:14px}
-.ty{font-size:13px;font-weight:600;color:var(--mut);text-align:end;line-height:1.25;padding-top:2px;overflow-wrap:anywhere}
-.tdot{position:relative;z-index:1;justify-self:center;width:11px;height:11px;margin-top:5px;border-radius:50%;background:var(--lc);box-shadow:0 0 0 3px var(--bg)}
-.tev.p1 .tdot{width:15px;height:15px;margin-top:3px}
-.tev.p3 .tdot{width:8px;height:8px;margin-top:7px}
-.tti{min-width:0}
-.tti small{display:block;font-size:11.5px;font-weight:600;color:var(--lc);line-height:1.3}
-.tti b{display:block;font-size:15.5px;font-weight:600;line-height:1.3}
-.tev.p1 .tti b{font-size:17px;font-weight:700}
-.tev.p1 .ty{color:var(--ink);font-weight:700}
-.tev.p3 .tti b{font-size:14.5px;font-weight:500}
-.tev.open{background:color-mix(in srgb,var(--lc) 9%,transparent);border-radius:16px;margin:4px 0 4px 6px;--sx:82px}
-.tev.open .tdot{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--lc)}
-.tmore{padding:0 12px 14px 102px;display:grid;gap:10px;animation:gup .25s ease-out}
-.tev.open .tmore{padding-left:96px}
-.tmore p{font-size:15px;line-height:1.5;max-width:62ch}
+.terah{position:relative;display:grid;gap:4px;margin:22px 0 10px 12px;padding:16px 16px 15px;border-radius:20px;background:linear-gradient(135deg,var(--ec),color-mix(in srgb,var(--ec) 70%,#000));color:#fff;overflow:hidden}
+.terah::after{content:attr(data-n);position:absolute;right:12px;bottom:-14px;font:800 64px/1 Sora,Inter,sans-serif;opacity:.16;pointer-events:none}
+.terah b{font:800 23px/1.15 Sora,Inter,sans-serif}
+.terah em{font-style:normal;font-size:13px;font-weight:700;opacity:.9}
+.terah p{font-size:14.5px;line-height:1.4;opacity:.95;max-width:46ch}
+.tev,.tmark,.tgap{position:relative;padding-left:40px}
+.tev::before,.tmark::before,.tgap::before{content:"";position:absolute;left:22px;top:0;bottom:0;width:3px;margin-left:-1.5px;background:color-mix(in srgb,var(--ec) 45%,transparent)}
+.tmark{display:flex;align-items:center;gap:10px;padding-top:14px;padding-bottom:6px}
+.tmark b{position:relative;z-index:1;margin-left:-40px;min-width:44px;padding:4px 10px;border-radius:12px;background:var(--ec);color:#fff;font:800 15px/1.2 Sora,Inter,sans-serif;white-space:nowrap}
+.tmark::after{content:"";flex:1;height:1px;background:color-mix(in srgb,var(--ec) 35%,transparent)}
+.tgap{padding-top:2px;padding-bottom:2px;font-size:12.5px;font-style:italic;color:var(--mut)}
+.tgap::before{background:repeating-linear-gradient(to bottom,color-mix(in srgb,var(--ec) 55%,transparent) 0 4px,transparent 4px 9px)}
+.tev{padding-top:5px;padding-bottom:5px}
+.tdot{position:absolute;left:22px;top:22px;z-index:1;width:13px;height:13px;margin:-6.5px 0 0 -6.5px;border-radius:50%;background:var(--lc);box-shadow:0 0 0 3px var(--bg)}
+.tev.p1 .tdot{width:19px;height:19px;margin:-9.5px 0 0 -9.5px;top:24px}
+.tev.p3 .tdot{width:9px;height:9px;margin:-4.5px 0 0 -4.5px;top:18px}
+.tcard{display:block;width:100%;text-align:start;padding:10px 12px 11px 14px;border-radius:16px;background:var(--card);border-inline-start:5px solid var(--lc)}
+.tcard .tmeta{display:flex;align-items:baseline;gap:6px;flex-wrap:wrap;font-size:12.5px;line-height:1.3}
+.tcard .tmeta em{font-style:normal;font-weight:800;color:var(--ink)}
+.tcard .tmeta span{font-weight:600;color:var(--lc)}
+.tcard b{display:block;margin-top:2px;font-size:16px;font-weight:650;line-height:1.3}
+.tcard .tpre{margin-top:4px;font-size:14px;line-height:1.4;color:color-mix(in srgb,var(--ink) 78%,transparent);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tev.p1 .tcard{padding:13px 14px 14px 16px;background:color-mix(in srgb,var(--lc) 15%,var(--card));box-shadow:0 2px 0 color-mix(in srgb,var(--lc) 25%,transparent)}
+.tev.p1 .tcard b{font:750 19px/1.25 Sora,Inter,sans-serif}
+.tev.p1 .tmeta em{font-size:14px}
+.tev.p1 .tmeta::before{content:"★";color:var(--lc);font-size:13px}
+.tev.p3 .tcard{background:transparent;border-inline-start-width:3px;padding:5px 10px 6px 12px}
+.tev.p3 .tcard b{font-size:14.5px;font-weight:500}
+.tev.open .tcard{border-radius:16px 16px 0 0;background:color-mix(in srgb,var(--lc) 18%,var(--card))}
+.tev.open .tpre{display:none}
+.tev.open .tdot{box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--lc)}
+.tmore{display:grid;gap:12px;padding:4px 14px 14px 19px;border-radius:0 0 16px 16px;background:color-mix(in srgb,var(--lc) 18%,var(--card));border-inline-start:5px solid var(--lc);animation:gup .25s ease-out}
+.tmore p{font-size:15.5px;line-height:1.55;max-width:62ch}
 .tmore .meanw{margin:0}
-.tacts{display:flex;flex-wrap:wrap;gap:6px}
-.tacts .chip{min-height:34px;font-size:13.5px;gap:6px}
-.tacts .ico{width:17px;height:17px}
-.tgap{position:relative;padding:4px 0 4px calc(88px + 18px);font-size:12.5px;font-style:italic;color:var(--mut)}
-.tgap::before{background:repeating-linear-gradient(to bottom,color-mix(in srgb,var(--ink) 22%,transparent) 0 4px,transparent 4px 8px)}
-.tscrub{position:absolute;right:0;top:53px;bottom:0;width:40px;z-index:5;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
-.tstrack{position:absolute;top:8px;bottom:8px;right:8px;width:22px;border-radius:11px;overflow:hidden;background:var(--card)}
-.tsseg{position:absolute;left:0;right:0;background:color-mix(in srgb,var(--storia) 30%,transparent);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.tsseg.alt{background:color-mix(in srgb,var(--storia) 12%,transparent)}
-.tsseg span{writing-mode:vertical-rl;transform:rotate(180deg);font:700 9.5px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--storia-ink);white-space:nowrap;visibility:hidden}
-.tsseg.lab span{visibility:visible}
-.tsthumb{position:absolute;right:5px;width:28px;height:30px;margin-top:8px;border-radius:10px;border:3px solid var(--ink);box-shadow:0 0 0 2px var(--bg);pointer-events:none}
-.tsbub{display:none;position:absolute;right:46px;transform:translateY(-50%);background:var(--ink);color:var(--bg);border-radius:16px;padding:8px 14px;white-space:nowrap;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.3)}
-.tsbub b{display:block;font:700 22px Sora,Inter,sans-serif}
-.tsbub span{font-size:12.5px;opacity:.8}
-.tscrub.on .tsbub{display:block}
-.tscrub.on .tstrack{background:color-mix(in srgb,var(--ink) 12%,var(--card))}
-@media(min-width:760px){.tnera{flex:0 1 380px}.tls{padding-right:56px}.tls>*{max-width:760px;margin-inline:auto}.tls>.tev.open{margin-inline:auto}}
+.tacts{display:flex;flex-wrap:wrap;gap:8px}
+.tacts .chip{min-height:40px;font-size:14px;gap:6px;background:var(--bg)}
+.tacts .ico{width:18px;height:18px}
+.tls>.tev,.tls>.tmark,.tls>.tgap{margin-right:0}
+@media(min-width:760px){.tbar,.tstrip{width:min(760px,100% - 24px);margin-inline:auto;padding-inline:0}.tstrip{margin-top:4px;margin-bottom:10px}.tls{padding-right:20px}.tls>*{max-width:760px;margin-inline:auto!important}}
 
 #v-storia .th{gap:6px;padding:max(10px,env(safe-area-inset-top)) 14px 8px}
 #v-storia .th h1{font-size:22px!important;line-height:1.1}
@@ -717,10 +716,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     <div class="row" id="lanes"></div>
   </div>
   <div class="tl" id="tl">
-    <div class="tnow" id="tnow"><button class="tnera" id="tnera" aria-haspopup="true" aria-label="Salta a un'epoca"><b id="tnname" class="notr"></b><span id="tnyr" class="notr"></span><svg class="ico"><use href="#i-down"/></svg></button><div class="seg tlod" role="tablist"><button data-lod="all">Tutti</button><button data-lod="key">Essenziali</button></div></div>
-    <div class="tejump" id="tejump"></div>
+    <div class="tbar"><div class="tbyr notr" id="tbyr"><b id="tnyr"></b><span id="tnname"></span></div><div class="seg tlod" role="tablist"><button data-lod="all">Tutti</button><button data-lod="key">Essenziali</button></div></div>
+    <div class="tstrip" id="tstrip" role="slider" tabindex="0" aria-label="Epoche: tocca per saltare, trascina per scorrere veloce"></div>
     <div class="tls notr" id="tls"></div>
-    <div class="tscrub" id="tscrub" aria-label="Trascina per viaggiare veloce nel tempo"><div class="tstrack" id="tstrack"></div><div class="tsthumb" id="tsthumb"></div><div class="tsbub" id="tsbub"></div></div>
   </div>
   <div class="tyear" id="tyear">
     <div class="yhero">
@@ -1055,20 +1053,27 @@ function meanwhile(e) {
   return `<div class="meanw"><span>${esc(tr("Intanto nel mondo"))}</span>${near.map(v => `<button data-mw="${v.i}" style="--lc:${LC[v.l]}"><i></i><em>${esc(fmtY(v.y))}</em><span>${esc(v.t)}</span></button>`).join("")}</div>`;
 }
 const tevMore = e => `<div class="tmore"><p>${esc(e.d)}</p>${meanwhile(e)}<div class="tacts"><button class="chip" data-toyear="${e.y}">${esc(tr(`Tutto il mondo nel ${fmtY(e.y)}`))}</button>${e.y >= -3500 ? `<button class="chip" data-tomap="${e.y}"><svg class="ico"><use href="#i-globe"/></svg>${esc(tr(`Il mondo nel ${fmtY(e.y)}`))}</button>` : ""}</div></div>`;
-const tevRow = e => `<div class="tev p${e.p || 2}${e === sel ? " open" : ""}" data-te="${e.i}" style="--lc:${LC[e.l]}"><button class="thd" aria-expanded="${e === sel}"><span class="ty">${esc(e.w || fmtY(e.y))}</span><i class="tdot"></i><span class="tti"><small>${esc(laneN(e.l))}</small><b>${esc(e.t)}</b></span></button>${e === sel ? tevMore(e) : ""}</div>`;
+const ERAD = ["Dai primi Homo sapiens alla scrittura: caccia, agricoltura e primi villaggi.", "Nascono scrittura, città e imperi: Egitto, Grecia, Roma, Persia, India e Cina.", "Dalla caduta di Roma a Colombo: regni cristiani, islam, Mongoli e grandi città.", "Scoperte geografiche, Rinascimento, Riforma, imperi coloniali e nuova scienza.", "Rivoluzioni, industria, guerre mondiali, decolonizzazione e mondo globale."];
+/* tacche lungo la linea: millenni nella preistoria recente, secoli, poi decenni dal Novecento */
+const markOf = y => y < -10000 ? null : y < -1000 ? Math.floor(y / 1000) * 1000 : y < 1900 ? Math.floor(y / 100) * 100 : Math.floor(y / 10) * 10;
+const markLab = m => m === 0 ? tr("1 d.C.") : fmtY(m);
+const ec = i => `var(--e${i})`;
+const tevRow = e => { const p = e.p || 2, o = e === sel; return `<div class="tev p${p}${o ? " open" : ""}" data-te="${e.i}" style="--lc:${LC[e.l]};--ec:${ec(eraIx(e.y))}"><i class="tdot"></i><button class="tcard" aria-expanded="${o}"><span class="tmeta"><em>${esc(e.w || fmtY(e.y))}</em><span>${esc(laneN(e.l))}</span></span><b>${esc(e.t)}</b>${p === 1 ? `<span class="tpre">${esc(e.d)}</span>` : ""}</button>${o ? tevMore(e) : ""}</div>`; };
 function tlRender() {
   tlDirty = false;
   const evs = shownEv();
-  let h = "", prev = null, ei = -1;
-  if (!store.get("tlhint-off", false)) h += `<div class="thint"><p><b>${esc(tr("Scorri per viaggiare nel tempo."))}</b> ${esc(tr("Tocca un evento per leggerlo. Per saltare veloce trascina la barra a destra o tocca l'epoca in alto."))}</p><button class="ibtn" id="thintx" aria-label="${esc(tr("Chiudi"))}"><svg class="ico"><use href="#i-x"/></svg></button></div>`;
+  let h = "", prev = null, ei = -1, mk = null;
+  if (!store.get("tlhint-off", false)) h += `<div class="thint"><p><b>${esc(tr("Scorri per viaggiare nel tempo."))}</b> ${esc(tr("Tocca un evento per leggerlo. Per saltare veloce tocca o trascina la barra colorata delle epoche."))}</p><button class="ibtn" id="thintx" aria-label="${esc(tr("Chiudi"))}"><svg class="ico"><use href="#i-x"/></svg></button></div>`;
   for (const e of evs) {
     const ri = eraIx(e.y);
     if (ri !== ei) {
-      ei = ri; prev = null;
+      ei = ri; prev = null; mk = null;
       const n = evs.filter(x => eraIx(x.y) === ri).length;
-      h += `<div class="terah" data-era="${ri}"><b>${esc(D.eras[ri].n)}</b><span>${esc(eraSpan(ri))} · ${esc(tr(n === 1 ? "1 evento" : n + " eventi"))}</span></div>`;
+      h += `<div class="terah" data-era="${ri}" data-n="${ri + 1}" style="--ec:${ec(ri)}"><b>${esc(D.eras[ri].n)}</b><em>${esc(eraSpan(ri))} · ${esc(tr(n === 1 ? "1 evento" : n + " eventi"))}</em><p>${esc(tr(ERAD[ri] || ""))}</p></div>`;
     }
-    if (prev && e.y - prev.y >= 50) h += `<div class="tgap"><span>${esc(gapTxt(e.y - prev.y))}</span></div>`;
+    const m = markOf(e.y);
+    if (m != null && m !== mk) { mk = m; h += `<div class="tmark" style="--ec:${ec(ri)}"><b>${esc(markLab(m))}</b></div>`; prev = null; }
+    if (prev && e.y - prev.y >= 50) h += `<div class="tgap" style="--ec:${ec(ri)}"><span>${esc(gapTxt(e.y - prev.y))}</span></div>`;
     h += tevRow(e); prev = e;
   }
   if (!evs.length) h += `<p class="mut" style="padding:20px">${esc(tr("Nessun evento per le aree scelte."))}</p>`;
@@ -1077,16 +1082,12 @@ function tlRender() {
   document.querySelectorAll("[data-lod]").forEach(b => b.classList.toggle("on", b.dataset.lod === lod));
   tlMeasure();
 }
+let EBOX = [];
 function tlMeasure() {
   TROWS = [...TLS.querySelectorAll(".tev")].map(el => ({ el, top: el.offsetTop, h: el.offsetHeight, e: EV.find(v => v.i === +el.dataset.te) }));
-  const H = TLS.scrollHeight || 1, tk = $("#tstrack");
-  let h = "";
-  TLS.querySelectorAll(".terah").forEach((el, j, all) => {
-    const a = el.offsetTop / H, b = j + 1 < all.length ? all[j + 1].offsetTop / H : 1, i = +el.dataset.era;
-    h += `<div class="tsseg${i % 2 ? " alt" : ""}" style="top:${a * 100}%;height:${(b - a) * 100}%"><span>${esc(eraLab(i))}</span></div>`;
-  });
-  tk.innerHTML = h;
-  requestAnimationFrame(() => tk.querySelectorAll(".tsseg").forEach(s => s.classList.toggle("lab", s.offsetHeight > s.firstChild.scrollWidth + 14)));
+  /* dove inizia e finisce ogni epoca nell'elenco: serve alla barra delle epoche */
+  const hs = [...TLS.querySelectorAll(".terah")], end = TLS.scrollHeight - TLS.clientHeight;
+  EBOX = D.eras.map((r, i) => { const k = hs.findIndex(x => +x.dataset.era === i); if (k < 0) return null; return { a: Math.min(end, hs[k].offsetTop - 4), b: Math.min(end, k + 1 < hs.length ? hs[k + 1].offsetTop - 4 : end) }; });
   tlScroll();
 }
 /* primo evento visibile in cima all'elenco */
@@ -1095,21 +1096,30 @@ const rowAt = y => { let lo = 0, hi = TROWS.length - 1, r = TROWS[0]; while (lo 
 let tsRaf = 0;
 function tlScroll() {
   tsRaf = 0;
-  const r = firstRow();
-  if (r) { $("#tnyr").textContent = fmtY(r.e.y); $("#tnname").textContent = eraLab(eraIx(r.e.y)); }
-  const max = TLS.scrollHeight - TLS.clientHeight, f = max > 0 ? TLS.scrollTop / max : 0, th = $("#tsthumb");
-  th.style.top = `calc(${f * 100}% - ${f * th.offsetHeight}px)`;
+  const r = firstRow(), st = TLS.scrollTop;
+  let i = r ? eraIx(r.e.y) : 0;
+  const hdr = [...TLS.querySelectorAll(".terah")].find(x => x.offsetTop + x.offsetHeight > st && x.offsetTop < st + 40);
+  if (hdr) i = +hdr.dataset.era;
+  tl.style.setProperty("--ec", ec(i));
+  const fr = hdr ? TROWS.find(o => eraIx(o.e.y) === i) || r : r, yt = fr ? fmtY(fr.e.y) : "", yb = $("#tnyr"); yb.textContent = yt; yb.classList.toggle("long", yt.length > 9);
+  $("#tnname").textContent = eraLab(i);
+  STR.querySelectorAll(".ts").forEach((x, j) => x.classList.toggle("cur", j === i));
+  /* posizione del segno sulla barra: epoca + quanto ne hai già percorso */
+  let f = 0; const bx = EBOX[i];
+  if (bx) f = bx.b > bx.a ? Math.max(0, Math.min(1, (st - bx.a) / (bx.b - bx.a))) : 0;
+  if (st >= TLS.scrollHeight - TLS.clientHeight - 2) { i = D.eras.length - 1; f = 1; }
+  const sg = STR.children[i]; if (sg) $("#tsmk").style.left = (sg.offsetLeft + f * sg.offsetWidth) + "px";
 }
-TLS.addEventListener("scroll", () => { if (!tsRaf) tsRaf = requestAnimationFrame(tlScroll); $("#tejump").classList.remove("on"); }, { passive: true });
+TLS.addEventListener("scroll", () => { if (!tsRaf) tsRaf = requestAnimationFrame(tlScroll); }, { passive: true });
 function tlResize() { if (tmode !== "line") return; if (tlDirty) tlRender(); else tlMeasure(); }
 new ResizeObserver(() => { if (TLS.clientWidth && !tlDirty) tlMeasure(); }).observe(TLS);
 function scrollToRow(el, smooth) { if (!el) return; TLS.scrollTo({ top: Math.max(0, el.offsetTop - TLS.clientHeight * 0.22), behavior: smooth && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "auto" }); }
 function setOpen(e) {
   const old = sel && TLS.querySelector(`[data-te="${sel.i}"]`);
-  if (old) { old.classList.remove("open"); old.querySelector(".thd").setAttribute("aria-expanded", "false"); const m = old.querySelector(".tmore"); if (m) m.remove(); }
+  if (old) { old.classList.remove("open"); old.querySelector(".tcard").setAttribute("aria-expanded", "false"); const m = old.querySelector(".tmore"); if (m) m.remove(); }
   sel = e;
   const el = e && TLS.querySelector(`[data-te="${e.i}"]`);
-  if (el) { el.classList.add("open"); el.querySelector(".thd").setAttribute("aria-expanded", "true"); el.insertAdjacentHTML("beforeend", tevMore(e)); }
+  if (el) { el.classList.add("open"); el.querySelector(".tcard").setAttribute("aria-expanded", "true"); el.insertAdjacentHTML("beforeend", tevMore(e)); }
   tlMeasure();
   return el;
 }
@@ -1129,7 +1139,7 @@ TLS.addEventListener("click", ev => {
   const mw = t.closest("[data-mw]"); if (mw) { const x = EV.find(v => v.i === +mw.dataset.mw); if (!active.has(x.l)) setLanes(D.lanes.map(l => l.id)); if (lod === "key" && (x.p || 2) !== 1) { sel = x; tlRender(); } else setOpen(x); return scrollToRow(TLS.querySelector(`[data-te="${x.i}"]`), true); }
   const ty = t.closest("[data-toyear]"); if (ty) return openYear(+ty.dataset.toyear);
   const tm = t.closest("[data-tomap]"); if (tm) { openGlobeYear(+tm.dataset.tomap); return; }
-  const hd = t.closest(".thd"); if (!hd) return;
+  const hd = t.closest(".tcard"); if (!hd) return;
   const e = EV.find(v => v.i === +hd.parentElement.dataset.te), was = sel === e;
   const el = setOpen(was ? null : e);
   if (el && el.getBoundingClientRect().bottom > TLS.getBoundingClientRect().bottom - 20) el.scrollIntoView({ block: "nearest", behavior: "smooth" });
@@ -1140,19 +1150,18 @@ document.querySelectorAll("[data-lod]").forEach(b => b.onclick = () => {
   lod = b.dataset.lod; store.set("tllod", lod); tlRender();
   if (y != null) { const t = TROWS.find(o => o.e.y >= y) || TROWS[TROWS.length - 1]; if (t) TLS.scrollTop = t.top - 8; }
 });
-/* salto rapido alle epoche */
-$("#tejump").innerHTML = D.eras.map((r, i) => `<button data-ej="${i}"><b>${esc(r.n)}</b><span>${esc(eraSpan(i))}</span></button>`).join("");
-$("#tnera").onclick = () => $("#tejump").classList.toggle("on");
-$("#tejump").addEventListener("click", e => { const b = e.target.closest("[data-ej]"); if (!b) return; $("#tejump").classList.remove("on"); jumpEra(+b.dataset.ej); });
-function jumpEra(i) { const h = TLS.querySelector(`.terah[data-era="${i}"]`) || [...TLS.querySelectorAll(".terah")].find(x => +x.dataset.era > i); if (h) TLS.scrollTo({ top: h.offsetTop, behavior: "smooth" }); }
-/* barra a destra: trascina per scorrere veloce, mostra anno ed epoca */
-const SC = $("#tscrub"), BUB = $("#tsbub");
-let scDown = false;
-const scAt = cy => { const rc = SC.getBoundingClientRect(), f = Math.max(0, Math.min(1, (cy - rc.top) / rc.height)); TLS.scrollTop = f * (TLS.scrollHeight - TLS.clientHeight); tlScroll(); const r = rowAt(TLS.scrollTop + 30); if (r) { BUB.innerHTML = `<b>${esc(fmtY(r.e.y))}</b><span>${esc(D.eras[eraIx(r.e.y)].n)}</span>`; BUB.style.top = Math.max(24, Math.min(rc.height - 24, cy - rc.top)) + "px"; } };
-SC.addEventListener("pointerdown", e => { SC.setPointerCapture(e.pointerId); scDown = true; SC.classList.add("on"); scAt(e.clientY); e.preventDefault(); });
-SC.addEventListener("pointermove", e => { if (scDown) scAt(e.clientY); });
-const scUp = () => { scDown = false; SC.classList.remove("on"); };
-SC.addEventListener("pointerup", scUp); SC.addEventListener("pointercancel", scUp);
+/* barra delle epoche: tocca per saltare, trascina per scorrere veloce */
+const STR = $("#tstrip");
+STR.innerHTML = D.eras.map((r, i) => `<div class="ts" style="--ec:${ec(i)}">${esc(eraLab(i))}</div>`).join("") + `<i class="tsmk" id="tsmk"></i>`;
+function jumpEra(i) { const h = TLS.querySelector(`.terah[data-era="${i}"]`) || [...TLS.querySelectorAll(".terah")].find(x => +x.dataset.era > i); if (h) TLS.scrollTo({ top: h.offsetTop - 4, behavior: "smooth" }); }
+let stDown = null;
+const segAt = x => { const segs = [...STR.querySelectorAll(".ts")], rc = STR.getBoundingClientRect(), px = x - rc.left; let i = segs.findIndex(g => px < g.offsetLeft + g.offsetWidth); if (i < 0) i = segs.length - 1; const g = segs[i]; return { i, f: Math.max(0, Math.min(1, (px - g.offsetLeft) / g.offsetWidth)) }; };
+const stAt = x => { let { i, f } = segAt(x), bx = EBOX[i]; if (!bx) { const j = EBOX.findIndex((b, k) => b && k > i); if (j < 0) return; bx = EBOX[j]; f = 0; } TLS.scrollTop = bx.a + f * (bx.b - bx.a); tlScroll(); };
+STR.addEventListener("pointerdown", e => { STR.setPointerCapture(e.pointerId); stDown = { x: e.clientX, m: 0 }; e.preventDefault(); });
+STR.addEventListener("pointermove", e => { if (!stDown) return; stDown.m += Math.abs(e.clientX - stDown.x); stDown.x = e.clientX; if (stDown.m > 6) { STR.classList.add("drag"); stAt(e.clientX); } });
+STR.addEventListener("pointerup", e => { if (stDown && stDown.m <= 6) jumpEra(segAt(e.clientX).i); stDown = null; STR.classList.remove("drag"); });
+STR.addEventListener("pointercancel", () => { stDown = null; STR.classList.remove("drag"); });
+STR.addEventListener("keydown", e => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return; e.preventDefault(); const r = firstRow(); jumpEra(Math.max(0, Math.min(D.eras.length - 1, (r ? eraIx(r.e.y) : 0) + d))); });
 function laneChips() {
   const all = active.size === D.lanes.length;
   $("#lanes").innerHTML = `<button class="chip lanecmp" id="cmpbtn">Confronta paesi</button><button class="chip${all ? " on" : ""}" data-lane="all">Tutte le aree</button>` + D.lanes.map(l => `<button class="chip${!all && active.has(l.id) ? " on" : ""}" data-lane="${l.id}" style="--c:${LC[l.id]}"><i></i>${esc(l.n)}</button>`).join("");
