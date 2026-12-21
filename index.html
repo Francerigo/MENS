@@ -104,102 +104,71 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 #v-storia.on{display:flex;flex-direction:column;overflow:hidden}
 .th{padding:max(12px,env(safe-area-inset-top)) 16px 8px;display:grid;gap:6px;max-width:100%}
 .th .top{margin:0}
-.tl{position:relative;flex:1;overflow:hidden;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab;border-top:1px solid var(--line)}
-.tl:active{cursor:grabbing}
-.era{position:absolute;top:0;height:26px;font-size:12px;font-weight:600;display:flex;align-items:center;padding-inline-start:8px;overflow:hidden;white-space:nowrap;color:var(--storia-ink)}
-.era:nth-child(odd){background:color-mix(in srgb,var(--storia) 22%,transparent)}
-.era:nth-child(even){background:color-mix(in srgb,var(--storia) 10%,transparent)}
-.tick{position:absolute;top:26px;bottom:0;border-left:1px dashed var(--line);font-size:12px;color:var(--mut);padding:4px 0 0 5px;white-space:nowrap}
-.lane{position:absolute;left:0;right:0;border-top:1px solid var(--line)}
-.lane:nth-of-type(even){background:color-mix(in srgb,var(--card) 60%,transparent)}
-.lane span{position:absolute;left:8px;top:4px;font-size:12px;font-weight:600;color:var(--lc);background:var(--bg);padding:1px 7px;border-radius:9px;z-index:3;pointer-events:none}
-.lane::after{content:"";position:absolute;left:0;right:0;top:var(--cy,50%);border-top:2px solid color-mix(in srgb,var(--lc) 35%,transparent)}
-.dot{position:absolute;width:12px;height:12px;margin:-6px 0 0 -6px;border-radius:50%;background:var(--lc);box-shadow:0 0 0 3px var(--bg);z-index:2}
-.dot.sel{z-index:4;width:18px;height:18px;margin:-9px 0 0 -9px;box-shadow:0 0 0 3px var(--bg),0 0 0 6px var(--lc)}
-.lab{position:absolute;z-index:3;max-width:190px;padding:2px 8px 3px;border-radius:8px;background:var(--bg);border:1px solid var(--line);font-size:12.5px;line-height:1.2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lab small{display:block;font-size:11px;color:var(--mut);font-weight:500}
-.lab.sel{border-color:var(--lc);box-shadow:0 0 0 1px var(--lc)}
-.zoom{position:absolute;right:10px;bottom:10px;display:grid;gap:6px;z-index:5}
-.zoom button{width:44px;height:44px;border-radius:50%;background:var(--bg);border:1px solid var(--line);font-size:22px;font-weight:500;display:grid;place-items:center}
-.hint{position:absolute;left:50%;top:60px;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:13px;padding:7px 14px;border-radius:16px;z-index:5;white-space:nowrap;transition:opacity .6s;pointer-events:none}
-.detail{border-top:1px solid var(--line);padding:12px 16px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 12px;background:var(--bg);max-height:45%;overflow-y:auto}
-.detail .meta{font-size:13px;font-weight:600;color:var(--lc);display:flex;gap:8px;align-items:center}
-.detail h2{grid-column:1/2;font-size:21px}
-.detail p{grid-column:1/-1;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;color:var(--ink);font-size:15px;max-width:68ch}
-.nav2{grid-row:1/3;grid-column:2;display:flex;gap:6px;align-self:start}
-.nav2 button{width:44px;height:44px;border-radius:50%;background:var(--card);display:grid;place-items:center}
+.lanecmp{background:var(--storia)!important;color:#2a1c00!important;font-weight:600}
+/* linea del tempo: elenco che si scorre */
+.tl{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;border-top:1px solid var(--line)}
+.tnow{display:flex;align-items:center;gap:8px;padding:6px 10px 6px 12px;border-bottom:1px solid var(--line);background:var(--bg);z-index:4}
+.tnera{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px;min-height:40px;padding:0 10px;border-radius:12px;background:color-mix(in srgb,var(--storia) 16%,transparent);text-align:start}
+.tnera b{font:700 17px Sora,Inter,sans-serif;white-space:nowrap}
+.tnera span{flex:1;min-width:0;font-size:14px;font-weight:600;color:var(--storia-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tnera .ico{width:18px;height:18px;align-self:center;flex:none}
+.tlod button{min-height:32px;padding:0 11px;font-size:13px}
+.tejump{display:none;position:absolute;left:10px;right:10px;top:54px;z-index:12;background:var(--bg);border:1px solid var(--line);border-radius:18px;box-shadow:0 14px 40px rgba(0,0,0,.3);padding:6px;max-width:420px}
+.tejump.on{display:grid;animation:gup .2s ease-out}
+.tejump button{display:grid;text-align:start;padding:10px 12px;border-radius:12px}
+.tejump button:active,.tejump button:hover{background:var(--card)}
+.tejump b{font-size:16px}
+.tejump span{font-size:12.5px;color:var(--mut)}
+.tls{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain;padding:0 42px 60px 0;-webkit-overflow-scrolling:touch}
+.thint{display:flex;gap:8px;align-items:flex-start;margin:12px 0 4px 12px;padding:12px 6px 12px 14px;border-radius:16px;background:color-mix(in srgb,var(--storia) 14%,transparent);font-size:14px;line-height:1.4}
+.thint p{flex:1}
+.thint .ibtn{width:34px;height:34px;flex:none}
+.terah{display:grid;gap:2px;margin:18px 0 4px 10px;padding:12px 14px;border-radius:16px;background:color-mix(in srgb,var(--storia) 22%,transparent)}
+.terah b{font:700 20px Sora,Inter,sans-serif;color:var(--ink)}
+.terah span{font-size:13px;font-weight:500;color:var(--storia-ink)}
+.tev{position:relative;--sx:88px}
+.tev::before,.tgap::before{content:"";position:absolute;left:var(--sx);top:0;bottom:0;width:2px;margin-left:-1px;background:color-mix(in srgb,var(--ink) 16%,transparent)}
+.thd{display:grid;grid-template-columns:74px 28px minmax(0,1fr);align-items:start;width:100%;padding:9px 8px 9px 0;text-align:start;border-radius:14px}
+.ty{font-size:13px;font-weight:600;color:var(--mut);text-align:end;line-height:1.25;padding-top:2px;overflow-wrap:anywhere}
+.tdot{position:relative;z-index:1;justify-self:center;width:11px;height:11px;margin-top:5px;border-radius:50%;background:var(--lc);box-shadow:0 0 0 3px var(--bg)}
+.tev.p1 .tdot{width:15px;height:15px;margin-top:3px}
+.tev.p3 .tdot{width:8px;height:8px;margin-top:7px}
+.tti{min-width:0}
+.tti small{display:block;font-size:11.5px;font-weight:600;color:var(--lc);line-height:1.3}
+.tti b{display:block;font-size:15.5px;font-weight:600;line-height:1.3}
+.tev.p1 .tti b{font-size:17px;font-weight:700}
+.tev.p1 .ty{color:var(--ink);font-weight:700}
+.tev.p3 .tti b{font-size:14.5px;font-weight:500}
+.tev.open{background:color-mix(in srgb,var(--lc) 9%,transparent);border-radius:16px;margin:4px 0 4px 6px;--sx:82px}
+.tev.open .tdot{box-shadow:0 0 0 3px var(--bg),0 0 0 5px var(--lc)}
+.tmore{padding:0 12px 14px 102px;display:grid;gap:10px;animation:gup .25s ease-out}
+.tev.open .tmore{padding-left:96px}
+.tmore p{font-size:15px;line-height:1.5;max-width:62ch}
+.tmore .meanw{margin:0}
+.tacts{display:flex;flex-wrap:wrap;gap:6px}
+.tacts .chip{min-height:34px;font-size:13.5px;gap:6px}
+.tacts .ico{width:17px;height:17px}
+.tgap{position:relative;padding:4px 0 4px calc(88px + 18px);font-size:12.5px;font-style:italic;color:var(--mut)}
+.tgap::before{background:repeating-linear-gradient(to bottom,color-mix(in srgb,var(--ink) 22%,transparent) 0 4px,transparent 4px 8px)}
+.tscrub{position:absolute;right:0;top:53px;bottom:0;width:40px;z-index:5;touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
+.tstrack{position:absolute;top:8px;bottom:8px;right:8px;width:22px;border-radius:11px;overflow:hidden;background:var(--card)}
+.tsseg{position:absolute;left:0;right:0;background:color-mix(in srgb,var(--storia) 30%,transparent);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.tsseg.alt{background:color-mix(in srgb,var(--storia) 12%,transparent)}
+.tsseg span{writing-mode:vertical-rl;transform:rotate(180deg);font:700 9.5px/1 Inter,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--storia-ink);white-space:nowrap;visibility:hidden}
+.tsseg.lab span{visibility:visible}
+.tsthumb{position:absolute;right:5px;width:28px;height:30px;margin-top:8px;border-radius:10px;border:3px solid var(--ink);box-shadow:0 0 0 2px var(--bg);pointer-events:none}
+.tsbub{display:none;position:absolute;right:46px;transform:translateY(-50%);background:var(--ink);color:var(--bg);border-radius:16px;padding:8px 14px;white-space:nowrap;pointer-events:none;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.tsbub b{display:block;font:700 22px Sora,Inter,sans-serif}
+.tsbub span{font-size:12.5px;opacity:.8}
+.tscrub.on .tsbub{display:block}
+.tscrub.on .tstrack{background:color-mix(in srgb,var(--ink) 12%,var(--card))}
+@media(min-width:760px){.tnera{flex:0 1 380px}.tls{padding-right:56px}.tls>*{max-width:760px;margin-inline:auto}.tls>.tev.open{margin-inline:auto}}
 
-/* timeline verticale (telefono) */
 #v-storia .th{gap:6px;padding:max(10px,env(safe-area-inset-top)) 14px 8px}
 #v-storia .th h1{font-size:22px!important;line-height:1.1}
 #v-storia .th .chip{min-height:32px;padding:0 12px;font-size:13.5px}
 #v-storia .th .seg button{min-height:30px;padding:0 12px;font-size:13.5px}
-#eras{display:none!important}
-.erav{position:absolute;left:0;width:22px;display:flex;align-items:center;justify-content:center;overflow:hidden;font-size:11.5px;font-weight:600;color:var(--storia-ink);writing-mode:vertical-rl;transform:rotate(180deg);white-space:nowrap;cursor:pointer}
-.erav:nth-child(odd){background:color-mix(in srgb,var(--storia) 22%,transparent)}
-.erav:nth-child(even){background:color-mix(in srgb,var(--storia) 10%,transparent)}
-.tickv{position:absolute;left:22px;right:0;height:0;border-top:1px dashed color-mix(in srgb,var(--line) 70%,transparent)}
-.tickv b{position:absolute;left:4px;top:-8px;width:44px;font-size:11px;font-weight:500;color:var(--mut);background:var(--bg);line-height:15px;white-space:nowrap;overflow:hidden}
-.colv{position:absolute;top:0;bottom:0;width:2px;margin-left:-1px;background:color-mix(in srgb,var(--lc) 40%,transparent)}
-.dotv{position:absolute;width:8px;height:8px;margin:-4px 0 0 -4px;border-radius:50%;background:var(--lc);box-shadow:0 0 0 2px var(--bg);z-index:2}
-.dotv.p1{width:11px;height:11px;margin:-5.5px 0 0 -5.5px}
-.dotv.p3{width:6px;height:6px;margin:-3px 0 0 -3px}
-.labv.p1 b{font-weight:700;font-size:14px}
-.labv.p3{background:color-mix(in srgb,var(--card) 70%,transparent)}
-.labv.p3 b{font-weight:500}
-.dotv.sel{width:16px;height:16px;margin:-8px 0 0 -8px;box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--lc);z-index:4}
-.tlsvg{position:absolute;inset:0;pointer-events:none;z-index:1}
-.erab2{position:absolute;left:0;right:0;pointer-events:none;background:color-mix(in srgb,var(--storia) 3%,transparent)}
-.erab2.alt{background:color-mix(in srgb,var(--storia) 8%,transparent)}
-.erald{position:absolute;left:0;right:0;height:0;border-top:1px dashed color-mix(in srgb,var(--storia) 45%,transparent);pointer-events:none}
-.erav2{position:absolute;left:0;display:flex;align-items:flex-start;justify-content:center;pointer-events:none;background:color-mix(in srgb,var(--storia) 16%,transparent);overflow:hidden}
-.erav2 span{position:sticky;top:0;writing-mode:vertical-rl;transform:rotate(180deg);font:700 10.5px/1 Inter,sans-serif;letter-spacing:.12em;text-transform:uppercase;color:var(--storia-ink);padding:10px 0;white-space:nowrap}
-.tlspine{position:absolute;top:0;bottom:0;width:2px;background:color-mix(in srgb,var(--ink) 22%,transparent);pointer-events:none}
-.tickv3{position:absolute;height:0;pointer-events:none}
-.tickv3 b{position:absolute;right:10px;top:-8px;font-size:10.5px;letter-spacing:-.1px;font-weight:600;color:var(--mut);white-space:nowrap;line-height:16px}
-.tickv3::after{content:"";position:absolute;right:0;top:-1px;width:7px;height:2px;background:color-mix(in srgb,var(--ink) 30%,transparent)}
-.hidv{position:absolute;width:6px;height:2px;margin:-1px 0 0 -3px;background:color-mix(in srgb,var(--ink) 22%,transparent);border-radius:1px;pointer-events:none}
-.dotv2{position:absolute;width:10px;height:10px;margin:-5px 0 0 -5px;border-radius:50%;background:var(--lc);box-shadow:0 0 0 2.5px var(--bg);z-index:2}
-.dotv2.p1{width:13px;height:13px;margin:-6.5px 0 0 -6.5px}
-.dotv2.p3{width:8px;height:8px;margin:-4px 0 0 -4px}
-.dotv2.sel{width:16px;height:16px;margin:-8px 0 0 -8px;box-shadow:0 0 0 2.5px var(--bg),0 0 0 5px var(--lc);z-index:4}
-.labv2{position:absolute;z-index:3;display:flex;align-items:center;gap:8px;padding:0 6px 0 11px;border-radius:12px;background:var(--card);cursor:pointer;overflow:hidden}
-.labv2::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--lc)}
-.labv2 .tx{flex:1;min-width:0;line-height:1.2}
-.labv2 small{display:block;font-size:11.5px;color:var(--mut);font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-bottom:2px}
-.labv2 small em,.labv2 b em{font-style:normal;font-weight:700;color:var(--lc);margin-inline-end:6px}
-.labv2 b{display:block;font-size:14px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.labv2.p1{background:color-mix(in srgb,var(--lc) 9%,var(--card))}
-.labv2.p1 b{font-size:15.5px;font-weight:700}
-.labv2.p3{background:transparent;border:1px solid var(--line)}
-.labv2.p3::before{width:3px}
-.labv2.p3 b{font-size:13px;font-weight:500;color:color-mix(in srgb,var(--ink) 85%,transparent)}
-.labv2.p3 b em{font-size:12px}
-.labv2.sel{background:color-mix(in srgb,var(--lc) 24%,var(--bg));box-shadow:0 0 0 2px var(--lc)}
-.detail:not(.open) #toyear,.detail:not(.open) #tomap{display:none}
-.tlempty{position:absolute;z-index:3;display:grid;gap:6px;padding:14px;border-radius:16px;background:var(--card);border:1px dashed var(--line)}
-.tlempty b{font-size:15px}
-.tlempty span{font-size:12.5px;color:var(--mut)}
-.tlempty button{text-align:start;font-size:13.5px;font-weight:600;padding:8px 10px;border-radius:10px;background:color-mix(in srgb,var(--lc) 12%,transparent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tlempty button em{font-style:normal;color:var(--lc);margin:0 4px}
-.more2{flex:none;height:24px;min-width:28px;padding:0 7px;border-radius:12px;background:color-mix(in srgb,var(--ink) 9%,transparent);color:var(--mut);font:600 11.5px Inter,sans-serif;display:grid;place-items:center}
 
-.labv{position:absolute;z-index:3;display:flex;align-items:center;gap:6px;height:38px;padding:0 6px 0 9px;border-radius:9px;background:var(--card);border-inline-start:3px solid var(--lc);cursor:pointer}
-.labv .tx{flex:1;min-width:0;line-height:1.2}
-.labv small{display:block;font-size:11px;color:var(--lc);font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.labv b{display:block;font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.labv.sel{background:color-mix(in srgb,var(--lc) 22%,var(--bg));box-shadow:0 0 0 1.5px var(--lc)}
-.labv .more{flex:none;min-width:30px;height:26px;padding:0 7px;border-radius:13px;border:1.5px solid var(--lc);color:var(--lc);font:700 11.5px Inter,sans-serif;display:grid;place-items:center;background:var(--bg)}
-.tl.v .zoom{left:27px;right:auto;bottom:8px}
-.tl.v .zoom button{width:36px;height:36px;font-size:20px;background:color-mix(in srgb,var(--bg) 88%,transparent)}
-.tl.v .hint{top:10px;font-size:12.5px}
-#v-storia .detail{padding:9px 14px 10px;gap:2px 10px;max-height:42%}
-#v-storia .detail h2{font-size:17px;line-height:1.25}
-#v-storia .detail p{font-size:14px;-webkit-line-clamp:2}
-#v-storia .detail .more{min-height:24px;font-size:13.5px}
-#v-storia .nav2 button{width:38px;height:38px}
-#v-storia .detail .meta{font-size:12.5px}
-@media(max-height:720px){#v-storia .detail:not(.open) p{display:none}}
 /* etichette paesi sul globo */
 .glbl{font:600 11px/1.1 Inter,sans-serif;color:#fff;letter-spacing:.01em;text-shadow:0 1px 2px rgba(0,0,0,.95),0 0 6px rgba(0,0,0,.7);white-space:nowrap;pointer-events:none;transition:opacity .25s}
 .glbl.b{font-size:13px;font-weight:700}
@@ -224,37 +193,36 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 @media(min-width:900px){.hera{right:auto;width:420px;left:18px;bottom:18px}}
 .glbl.t::before{content:"";flex:0 0 7px;width:7px;height:7px;border-radius:50%;background:#ffd166;box-shadow:0 0 0 2px rgba(0,0,0,.55)}
 
-/* navigazione linea del tempo */
-.eranav{position:relative;height:34px;border-radius:12px;overflow:hidden;display:flex;background:var(--card);touch-action:none;cursor:pointer;user-select:none;-webkit-user-select:none}
-.eranav .es{position:relative;height:100%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:600;color:var(--storia-ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;padding:0 3px;border-right:1px solid var(--bg)}
-.eranav .es:nth-child(odd){background:color-mix(in srgb,var(--storia) 20%,transparent)}
-.eranav .es:nth-child(even){background:color-mix(in srgb,var(--storia) 9%,transparent)}
-.eranav .es.cur{color:var(--ink)}
-.enwin{position:absolute;top:2px;bottom:2px;border-radius:9px;border:2.5px solid var(--ink);box-shadow:0 0 0 2px var(--bg);pointer-events:none;min-width:8px;transition:none}
-.ynow{position:absolute;left:50%;top:10px;transform:translateX(-50%);z-index:6;pointer-events:none;background:var(--ink);color:var(--bg);border-radius:18px;padding:6px 14px;font:700 15px Sora,Inter,sans-serif;white-space:nowrap;opacity:0;transition:opacity .35s}
-.ynow small{font:600 12px Inter,sans-serif;opacity:.75;margin-inline-start:6px}
-.ynow.on{opacity:.94;transition:opacity .1s}
-.erab{position:absolute;left:0;right:0;pointer-events:none}
-.erab:nth-of-type(odd){background:linear-gradient(90deg,color-mix(in srgb,var(--storia) 10%,transparent),transparent 70%)}
-.erab:nth-of-type(even){background:linear-gradient(90deg,color-mix(in srgb,var(--storia) 4%,transparent),transparent 70%)}
-.erab::before{content:"";position:absolute;left:0;right:0;top:0;border-top:1px solid color-mix(in srgb,var(--storia) 35%,transparent)}
-.erawm{position:absolute;right:10px;z-index:0;font:800 30px/1 Sora,Inter,sans-serif;letter-spacing:-.02em;color:color-mix(in srgb,var(--storia) 22%,transparent);pointer-events:none;white-space:nowrap;text-transform:uppercase}
-.tickv2{position:absolute;left:0;height:0;pointer-events:none}
-.tickv2 b{position:absolute;right:9px;top:-8px;font-size:10.5px;letter-spacing:-.1px;font-weight:600;color:var(--mut);white-space:nowrap;line-height:16px}
-.tickv2 i{position:absolute;right:0;top:-1px;width:7px;height:2px;background:var(--mut);opacity:.6}
-.tlguide{display:none;position:absolute;left:12px;right:12px;bottom:12px;z-index:25;background:var(--bg);border:1px solid var(--line);border-radius:22px;box-shadow:0 18px 50px rgba(0,0,0,.35);padding:18px 18px 14px;max-height:80%;overflow-y:auto}
-.tlguide.on{display:block;animation:gup .35s ease-out}
 @keyframes gup{from{transform:translateY(20px);opacity:0}}
-.tlguide h3{font:700 19px Sora,Inter,sans-serif;margin-bottom:10px}
-.tlguide ul{list-style:none;display:grid;gap:12px;padding:0;margin:0}
-.tlguide li{display:grid;grid-template-columns:38px minmax(0,1fr);gap:12px;align-items:start;font-size:14.5px;line-height:1.4}
-.tlguide .gi{width:38px;height:38px;border-radius:12px;background:color-mix(in srgb,var(--storia) 22%,transparent);display:grid;place-items:center;color:var(--storia-ink)}
-.tlguide .gi svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.gbtns{display:flex;gap:10px;align-items:center;margin-top:16px;flex-wrap:wrap}
-.gbtns .btn{margin:0}
-.gnever{min-height:44px;padding:0 12px;color:var(--mut);font-weight:600;font-size:14px}
-@media(min-width:900px){.tlguide{left:auto;right:20px;width:420px}}
 /* mondo */
+/* barra del tempo del globo */
+.gbot{position:absolute;left:10px;right:10px;bottom:10px;z-index:4;display:grid;gap:8px;pointer-events:none}
+.gbot .hera{position:static;margin-inline-end:58px;width:auto}
+.gtime{pointer-events:auto;background:#0f1729eb;border:1px solid #ffffff24;border-radius:22px;padding:10px 12px 4px;backdrop-filter:blur(10px);box-shadow:0 10px 30px #0007}
+.gtrow{display:flex;align-items:center;gap:10px}
+.gtplay{width:42px;height:42px;flex:none;border-radius:50%;background:#ffd166;color:#1a1300;display:grid;place-items:center}
+.gtplay svg{width:20px;height:20px;fill:currentColor}
+.gtplay .pa,.gtplay.on .pl{display:none}
+.gtplay.on .pa{display:inline}
+.gtlab{flex:1;min-width:0}
+.gtlab b{display:block;font:700 21px/1.1 Sora,Inter,sans-serif;color:#fff}
+.gtlab span{display:block;font-size:12.5px;color:#aab6cc;line-height:1.3}
+.gtime.now .gtlab span{color:#ffd166;font-weight:600}
+.gtnow{flex:none;min-height:34px;padding:0 12px;border-radius:17px;background:#ffffff1c;color:#fff;font-size:13px;font-weight:600}
+.gtime.now .gtnow{display:none}
+.gtsl{position:relative;height:40px;margin:2px 14px 0;touch-action:none;cursor:pointer;outline-offset:6px}
+.gttrack{position:absolute;left:0;right:0;top:18px;height:6px;border-radius:3px;background:#ffffff2e}
+.gtfill{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:linear-gradient(90deg,#ffd16640,#ffd166)}
+#gtticks i{position:absolute;top:-3px;width:2px;height:12px;margin-left:-1px;border-radius:1px;background:#ffffff5c}
+.gtth{position:absolute;top:21px;width:28px;height:28px;margin:-14px 0 0 -14px;border-radius:50%;background:#fff;box-shadow:0 0 0 5px #ffd16680,0 2px 10px #000a;pointer-events:none}
+.gtime.drag .gtth{transform:scale(1.15)}
+.gtime.now:not(.used) .gtth{animation:gtnudge 2.4s ease-in-out infinite}
+@keyframes gtnudge{0%,55%,100%{transform:translateX(0)}25%{transform:translateX(-22px)}}
+.gtends{position:relative;height:22px;margin:0 14px}
+.gtends button{position:absolute;top:0;transform:translateX(-50%);font-size:11px;font-weight:500;color:#8d9ab3;white-space:nowrap;padding:2px 0}
+.gtends button:first-child{transform:none}
+.gtends button:last-child{transform:translateX(-100%);color:#dfe6f3;font-weight:700}
+@media(min-width:900px){.gbot{right:auto;width:480px;left:18px;bottom:18px}.gbot .hera{margin:0}}
 #v-mondo{background:#050913;color:#eef2fa;position:relative}
 #v-mondo.on{display:block;overflow:hidden}
 #v-mondo::before{content:"";position:absolute;inset:0;background-image:radial-gradient(1px 1px at 12% 18%,#fff8,transparent),radial-gradient(1px 1px at 76% 32%,#fff6,transparent),radial-gradient(1.5px 1.5px at 40% 70%,#fff5,transparent),radial-gradient(1px 1px at 88% 82%,#fff7,transparent),radial-gradient(1px 1px at 22% 88%,#fff5,transparent),radial-gradient(1.5px 1.5px at 60% 12%,#fff6,transparent),radial-gradient(1px 1px at 5% 55%,#fff5,transparent),radial-gradient(1px 1px at 95% 50%,#fff5,transparent);pointer-events:none}
@@ -473,7 +441,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .evl b{color:var(--storia-ink);margin-inline-end:8px}
 .clus{position:absolute;min-width:24px;height:24px;margin:-12px 0 0 -12px;padding:0 6px;border-radius:12px;background:var(--bg);border:2px solid var(--lc);color:var(--lc);font:700 12px Inter,sans-serif;display:grid;place-items:center;z-index:2}
 .stem{position:absolute;width:1.5px;height:11px;margin-left:-.75px;background:color-mix(in srgb,var(--lc) 60%,transparent);z-index:1}
-.lab{cursor:pointer}
 .tbtns{display:flex;gap:8px;align-items:center}
 .ibtn{width:40px;height:40px;border-radius:50%;background:var(--card);display:grid;place-items:center;flex:none}
 .tsrow{display:none;gap:8px;align-items:center}
@@ -526,23 +493,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .cmpi .src{font-size:12.5px;color:var(--mut);margin-top:6px}
 .cmpi .go{margin-top:8px}
 .cmpnone{padding:20px 0;color:var(--mut)}
-.lanecmp{background:var(--storia)!important;color:#2a1c00!important;font-weight:600}
 .seg{display:inline-flex;background:var(--card);border-radius:20px;padding:3px;flex:none}
 .seg button{white-space:nowrap;min-height:34px;padding:0 13px;border-radius:17px;font-size:14px;font-weight:600;color:var(--mut)}
 .seg button.on{background:var(--ink);color:var(--bg)}
-.tlist{flex:1;overflow-y:auto;border-top:1px solid var(--line);padding:4px 16px 24px;display:none}
-.tlist h3{position:sticky;top:0;background:var(--bg);padding:14px 0 6px;font-size:15px;color:var(--storia-ink);z-index:1}
-.li{display:grid;grid-template-columns:6.2em minmax(0,1fr);gap:0 12px;padding:10px 0;border-top:1px solid var(--line);text-align:start;width:100%}
-.li .y{font-weight:600;font-size:14px;color:var(--mut);text-align:right;line-height:1.35}
-.li b{font-weight:600;display:block;line-height:1.3}
-.li .ar{font-size:12.5px;font-weight:600;color:var(--lc)}
-.li p{display:none;font-size:15px;margin-top:4px}
-.li.on p{display:block}
-#v-storia.list .tl,#v-storia.list .detail{display:none}
-#v-storia.list .tlist{display:block}
 .tyear{flex:1;overflow-y:auto;border-top:1px solid var(--line);padding:12px 16px 28px;display:none}
 #v-storia.year .tyear{display:block}
-#v-storia.year .tl,#v-storia.year .detail,#v-storia.year #eranav,#v-storia.year #lanes{display:none!important}
+#v-storia.year .tl,#v-storia.year #lanes{display:none!important}
 .yhero{display:grid;grid-template-columns:64px minmax(0,1fr) 64px;align-items:center;gap:6px;max-width:640px;margin:0 auto}
 .ystep{height:58px;border-radius:18px;background:var(--card);display:grid;place-items:center;align-content:center;gap:0;color:var(--ink)}
 .ystep small{font-size:11px;font-weight:600;color:var(--mut);line-height:1}
@@ -675,6 +631,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   <symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.5v.01"/></symbol>
   <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h3.5c2 0 3.2 1 4.3 2.7l2.4 4.6c1.1 1.7 2.3 2.7 4.3 2.7H21M3 17h3.5c1.4 0 2.4-.5 3.2-1.4M14 8.4c.8-.9 1.8-1.4 3.2-1.4H21M18 4l3 3-3 3M18 14l3 3-3 3"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
   <symbol id="i-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(-60 12 12)"/></symbol>
@@ -755,20 +712,16 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 
 <section class="view" id="v-storia" aria-label="Storia">
   <div class="th">
-    <div class="top"><div><h1 style="font-size:26px">Storia</h1><span class="mut small" id="tlcount"></span></div><div class="tbtns"><button class="ibtn" id="tsbtn" aria-label="Cerca un evento"><svg class="ico"><use href="#i-search"/></svg></button><div class="seg"><button class="on" data-tm="line">Linea</button><button data-tm="year">Anno</button><button data-tm="list">Elenco</button></div></div></div>
+    <div class="top"><div><h1 style="font-size:26px">Storia</h1><span class="mut small" id="tlcount"></span></div><div class="tbtns"><button class="ibtn" id="tsbtn" aria-label="Cerca un evento"><svg class="ico"><use href="#i-search"/></svg></button><div class="seg"><button class="on" data-tm="line">Linea</button><button data-tm="year">Anno</button></div></div></div>
     <div class="tsrow" id="tsrow"><div class="cusearch"><svg class="ico"><use href="#i-search"/></svg><input id="tsq" type="search" placeholder="Cerca un evento: Napoleone, peste, Cina…" autocomplete="off" aria-label="Cerca un evento"></div><button class="ibtn" id="tsx" aria-label="Chiudi la ricerca"><svg class="ico"><use href="#i-x"/></svg></button></div>
-    <div class="row" id="eras" hidden></div>
-    <div class="eranav" id="eranav" aria-label="Epoche: tocca per saltare, trascina per scorrere"></div>
     <div class="row" id="lanes"></div>
   </div>
   <div class="tl" id="tl">
-    <div id="tlin"></div>
-    <div class="zoom"><button id="zin" aria-label="Avvicina">+</button><button id="zout" aria-label="Allontana">&minus;</button></div>
-    <div class="hint" id="hint" hidden></div>
-    <div class="ynow" id="ynow"></div>
+    <div class="tnow" id="tnow"><button class="tnera" id="tnera" aria-haspopup="true" aria-label="Salta a un'epoca"><b id="tnname" class="notr"></b><span id="tnyr" class="notr"></span><svg class="ico"><use href="#i-down"/></svg></button><div class="seg tlod" role="tablist"><button data-lod="all">Tutti</button><button data-lod="key">Essenziali</button></div></div>
+    <div class="tejump" id="tejump"></div>
+    <div class="tls notr" id="tls"></div>
+    <div class="tscrub" id="tscrub" aria-label="Trascina per viaggiare veloce nel tempo"><div class="tstrack" id="tstrack"></div><div class="tsthumb" id="tsthumb"></div><div class="tsbub" id="tsbub"></div></div>
   </div>
-  <div class="detail" id="detail"></div>
-  <div class="tlist" id="tlist"></div>
   <div class="tyear" id="tyear">
     <div class="yhero">
       <button class="ystep" id="yprev" aria-label="Indietro"><svg class="ico"><use href="#i-left"/></svg><small id="yprevl"></small></button>
@@ -782,17 +735,6 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     <div class="yfoot" id="yfoot"></div>
   </div>
   <div class="tres" id="tres"></div>
-  <div class="tlguide" id="tlguide" role="dialog" aria-label="Come muoverti nella linea del tempo">
-    <h3>Come viaggiare nel tempo</h3>
-    <ul>
-      <li><span class="gi"><svg viewBox="0 0 24 24"><path d="M12 3v18M7 8l5-5 5 5M7 16l5 5 5-5"/></svg></span><span><b>Scorri su e giù</b> per andare avanti e indietro nella storia. Con uno slancio la linea continua da sola.</span></li>
-      <li><span class="gi"><svg viewBox="0 0 24 24"><path d="M5 5l5 5M19 19l-5-5M5 5v4M5 5h4M19 19v-4M19 19h-4"/></svg></span><span><b>Pizzica, fai doppio tocco o usa + e −</b> per zoomare: più ti avvicini, più eventi compaiono.</span></li>
-      <li><span class="gi"><svg viewBox="0 0 24 24"><rect x="3" y="9" width="18" height="6" rx="3"/><rect x="9" y="7" width="6" height="10" rx="2"/></svg></span><span><b>La barra delle epoche</b> in alto ti dice dove sei: toccala per saltare, trascinala per scorrere veloce.</span></li>
-      <li><span class="gi"><svg viewBox="0 0 24 24"><circle cx="8" cy="12" r="3"/><path d="M13 9h8M13 15h6"/></svg></span><span><b>Tocca un evento</b> per leggerlo. Il numero <b>+N</b> indica altri eventi vicini: toccalo per avvicinarti.</span></li>
-      <li><span class="gi"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></svg></span><span><b>Anno</b>, in alto, ti mostra cosa succedeva nello stesso momento in ogni parte del mondo.</span></li>
-    </ul>
-    <div class="gbtns"><button class="btn" id="tlgok">Ho capito</button><button class="gnever" id="tlgnever">Non mostrarlo più</button></div>
-  </div>
   <div class="cmp" id="cmp" aria-label="Confronta paesi">
     <div class="wrap">
       <button class="back" id="cmpx"><svg class="ico"><use href="#i-left"/></svg>Linea del tempo</button>
@@ -809,13 +751,19 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   <div class="gload" id="gload">Sto preparando il globo&hellip;</div>
   <div id="globe"></div>
   <div class="gtop">
-    <div class="top" style="margin:0"><h1 id="gtitle">Il mondo</h1><div class="gmode" role="tablist"><button class="on" data-gm="now">Oggi</button><button data-gm="hist">Nel tempo</button></div></div>
+    <div class="top" style="margin:0"><h1 id="gtitle">Il mondo</h1></div>
     <div class="search"><svg class="ico"><use href="#i-search"/></svg><input id="q" type="search" placeholder="Cerca un paese" autocomplete="off" aria-label="Cerca un paese"><div class="res" id="res"></div></div>
     <div class="row" id="regs"></div>
-    <div class="row" id="years" style="display:none"></div>
   </div>
   <div class="gzoom"><button id="gzin" aria-label="Avvicina"><svg viewBox="0 0 24 24" class="ico"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button><button id="gzout" aria-label="Allontana"><svg viewBox="0 0 24 24" class="ico"><path d="M5 12h14" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" fill="none"/></svg></button></div>
-  <div class="hera notr" id="hera" style="display:none"><p id="heratx"></p><div class="hleg" id="hleg"></div></div>
+  <div class="gbot">
+    <div class="hera notr" id="hera" style="display:none"><p id="heratx"></p><div class="hleg" id="hleg"></div></div>
+    <div class="gtime" id="gtime">
+      <div class="gtrow"><button class="gtplay" id="gtplay" aria-label="Fai scorrere il tempo"><svg viewBox="0 0 24 24"><path class="pl" d="M8 5v14l11-7z"/><path class="pa" d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z"/></svg></button><div class="gtlab"><b id="gtyr" class="notr">Oggi</b><span id="gtsub"></span></div><button class="gtnow" id="gtnow">Torna a oggi</button></div>
+      <div class="gtsl" id="gtsl" role="slider" tabindex="0" aria-label="Anno del globo"><div class="gttrack"><div class="gtfill" id="gtfill"></div><div id="gtticks"></div></div><div class="gtth" id="gtth"></div></div>
+      <div class="gtends notr" id="gtends"></div>
+    </div>
+  </div>
   <div class="ccard" id="ccard" aria-live="polite"></div>
 </section>
 
@@ -1048,7 +996,7 @@ function route() {
   document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
   const tab = v === "paese" ? "mondo" : ["storia", "mondo", "quiz"].includes(v) ? v : "home";
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.go === tab));
-  if (v === "storia") { tlResize(); setTimeout(showGuide, 350); }
+  if (v === "storia") tlResize();
   if (v === "mondo") initGlobe();
   if (G) { if (v === "mondo") G.resumeAnimation(); else G.pauseAnimation(); }
   if (v === "quiz") quizHome();
@@ -1090,232 +1038,131 @@ function renderFacts() {
 renderFacts();
 $("#fnew").onclick = renderFacts;
 
-/* ---------- timeline ---------- */
-const tl = $("#tl"), tlin = $("#tlin");
+/* ---------- linea del tempo: un elenco che si scorre, epoca per epoca ---------- */
+const tl = $("#tl"), TLS = $("#tls");
 const EV = D.events.map((e, i) => ({ ...e, i })).sort((a, b) => a.y - b.y);
-const U = y => -Math.log(2060 - y);
-const UMIN = U(-340000), UMAX = U(2032);
-let W = 300, H = 300, L = 300, vert = false, u0 = U(-3500), k = 60, sel = EV.find(e => e.y === 1492), active = new Set(D.lanes.map(l => l.id));
-const TOP = 50;
-function clampView() {
-  /* zoom massimo: circa 6 anni sullo schermo, in qualunque epoca */
-  const uc = u0 + L / 2 / k, yc = Math.min(2026, 2060 - Math.exp(-uc));
-  const kMin = L / (UMAX - UMIN), kMax = Math.max(L / (U(2030) - U(2010)), L * (2060 - yc) / 6);
-  k = Math.max(kMin, Math.min(kMax, k));
-  u0 = Math.max(UMIN, Math.min(UMAX - L / k, u0));
-}
-function fit(a, b) { const m = 0.06; const ua = U(a), ub = U(b), span = ub - ua; return { u: ua - span * m, k: L / (span * (1 + 2 * m)) }; }
-let raf = 0;
-const req = () => { if (!raf) raf = requestAnimationFrame(() => { raf = 0; draw(); }); };
-const X = y => (U(y) - u0) * k;
-/* tacche calcolate sull'intervallo visibile: più zoomi, più sono fitte (fino al singolo anno) */
-const TSTEPS = [100000, 50000, 20000, 10000, 5000, 1000, 500, 100, 50, 10, 5, 1];
-function ticksVis() {
-  const ya = 2060 - Math.exp(-u0), yb = Math.min(2030, 2060 - Math.exp(-(u0 + L / k))), t = [];
-  TSTEPS.forEach((st, p) => {
-    if ((yb - ya) / st > 300) return;
-    for (let y = Math.ceil(ya / st) * st; y <= yb; y += st) if (y >= -300000 && !t.some(o => o.y === (y === 0 ? 1 : y))) t.push({ y: y === 0 ? 1 : y, p });
-  });
-  return t;
-}
-const mctx = document.createElement("canvas").getContext("2d");
-const tw = (t, px) => { mctx.font = `500 ${px}px Inter, system-ui, sans-serif`; return mctx.measureText(t).width; };
-function draw() {
-  clampView();
-  navUpd();
-  if (vert) return drawV();
-  const lanes = D.lanes.filter(l => active.has(l.id));
-  const n = Math.max(1, lanes.length), lh = Math.max(64, (H - TOP) / n);
-  let h = "";
-  for (const e of D.eras) {
-    const a = Math.max(0, X(e.a)), b = Math.min(W, X(e.b));
-    if (b > a) h += `<div class="era" style="left:${a}px;width:${b - a}px">${b - a > 70 ? esc(e.n) : ""}</div>`;
-  }
-  const acc = [];
-  for (const t of ticksVis()) { const x = X(t.y); if (x < 0 || x > W - 30) continue; if (acc.every(o => Math.abs(o - x) > 66)) { acc.push(x); h += `<div class="tick" style="left:${x}px">${fmtY(t.y)}</div>`; } }
-  const two = lh >= 92, LBH = 32;
-  lanes.forEach((l, li) => {
-    const top = TOP + li * lh, cy = two ? top + lh / 2 : top + lh - 17, c = LC[l.id];
-    h += `<div class="lane" style="top:${top}px;height:${lh}px;--lc:${c};--cy:${cy - top}px"><span>${esc(l.n)}</span></div>`;
-    const vis = EV.filter(e => e.l === l.id && lodOK(e)).map(e => ({ e, x: X(e.y) })).filter(o => o.x > -220 && o.x < W + 20);
-    const groups = [];
-    for (const o of vis) { const g = groups[groups.length - 1]; if (g && o.x - g[g.length - 1].x < 16 && o.x - g[0].x < 34) g.push(o); else groups.push([o]); }
-    const items = [];
-    for (const g of groups) {
-      const hasSel = g.find(o => o.e === sel), rest = g.filter(o => o.e !== sel);
-      if (hasSel) items.push({ sel: true, list: [hasSel], x: hasSel.x });
-      if (rest.length === 1) items.push({ list: rest, x: rest[0].x });
-      else if (rest.length > 1) items.push({ list: rest, x: rest.reduce((s, o) => s + o.x, 0) / rest.length, cl: true });
-    }
-    const pr = it => Math.min(...it.list.map(o => o.e.p || 2));
-    items.sort((p, q) => (q.sel ? 1 : 0) - (p.sel ? 1 : 0) || pr(p) - pr(q) || p.x - q.x);
-    const placed = [{ s: 0, x: -10, w: 22 + tw(l.n, 12) }];
-    if (two) placed.push({ s: 1, x: -1e9, w: 0 });
-    for (const it of items) {
-      const x = it.x, e = it.list[0].e;
-      if (it.cl) h += `<button class="clus" data-cx="${x}" style="left:${x}px;top:${cy}px;--lc:${c}" aria-label="${it.list.length} eventi, avvicina">${it.list.length}</button>`;
-      else h += `<div class="dot${it.sel ? " sel" : ""}" data-i="${e.i}" style="left:${x}px;top:${cy}px;--lc:${c}"></div>`;
-      const title = it.cl ? `${e.t} +${it.list.length - 1}` : e.t;
-      const w = Math.min(200, 18 + Math.max(tw(title, 12.5), tw(e.w || fmtY(e.y), 11)));
-      const lx = Math.max(2, x - 8);
-      let slot = -1;
-      for (let sl = 0; sl < (two ? 2 : 1); sl++) if (placed.every(pp => pp.s !== sl || lx + w + 6 < pp.x || lx > pp.x + pp.w + 6)) { slot = sl; break; }
-      if (it.sel && slot < 0) slot = 0;
-      if (slot < 0 || x < -4 || x > W - 30) continue;
-      placed.push({ s: slot, x: lx, w });
-      const y = slot === 0 ? cy - 11 - LBH : cy + 11;
-      h += `<div class="stem" style="left:${x}px;top:${slot === 0 ? cy - 11 : cy}px;--lc:${c}"></div>`;
-      h += `<div class="lab${it.sel ? " sel" : ""}" ${it.cl ? `data-cx="${x}"` : `data-i="${e.i}"`} style="left:${lx}px;top:${y}px;max-width:${w}px;--lc:${c}"><small>${esc(e.w || fmtY(e.y))}</small>${esc(title)}</div>`;
-    }
-  });
-  tlin.innerHTML = h;
-  $("#tlcount").textContent = EV.filter(e => active.has(e.l)).length + " eventi";
-}
-
-const LOD = { 1: 0, 2: 0.45, 3: 1.6 };
-const lodOK = e => e === sel || k / (2060 - e.y) >= LOD[e.p || 2];
-function drawV() {
-  const ES = 16, AX = 80, LX = AX + 16, LW = W - LX - 10;
-  let h = "", svg = "";
-  D.eras.forEach((e, i) => {
-    const ra = X(e.a), rb = X(e.b), a = Math.max(0, ra), b = Math.min(H, rb);
-    if (b <= a) return;
-    h += `<div class="erab2${i % 2 ? " alt" : ""}" style="top:${a}px;height:${b - a}px"></div>`;
-    if (ra > 0) h += `<div class="erald" style="top:${ra}px"></div>`;
-    if (b - a > 70) { const lab = eraLab(i); h += `<div class="erav2" style="top:${a}px;height:${b - a}px;width:${ES}px"><span>${esc(lab)}</span></div>`; }
-  });
-  h += `<div class="tlspine" style="left:${AX - 1}px"></div>`;
-  const acc = [];
-  for (const t of ticksVis()) { const y = X(t.y); if (y < 10 || y > H - 10) continue; if (acc.every(o => Math.abs(o - y) > 42)) { acc.push(y); h += `<div class="tickv3" style="top:${y}px;left:${ES}px;width:${AX - ES}px"><b>${t.y === 1 ? tr("1 d.C.") : fmtY(t.y)}</b></div>`; } }
-  const all = EV.filter(e => active.has(e.l)).map(e => ({ e, y: X(e.y) })).filter(o => o.y > -30 && o.y < H + 30);
-  const vis = all.filter(o => lodOK(o.e)), lodHid = all.filter(o => !lodOK(o.e));
-  const HT = { 1: 50, 2: 42, 3: 32 }, G = 6, MAXD = 40;
-  const placed = [];
-  const free = (t, hh) => t >= 2 && t + hh <= H - 2 && placed.every(b => t + hh + G <= b.t || t >= b.t + b.h + G);
-  const slot = (want, hh) => {
-    if (free(want, hh)) return want;
-    let best = null;
-    const cand = [Math.max(2, Math.min(H - hh - 2, want))];
-    for (const b of placed) cand.push(b.t + b.h + G, b.t - hh - G);
-    for (const t of cand) if (Math.abs(t - want) <= MAXD && free(t, hh) && (best == null || Math.abs(t - want) < Math.abs(best - want))) best = t;
-    return best;
-  };
-  const order = vis.filter(o => o.y > -4 && o.y < H + 4).sort((a, b) => (b.e === sel) - (a.e === sel) || a.e.p - b.e.p || a.y - b.y);
-  const unl = [];
-  for (const o of order) {
-    const hh = o.e === sel ? Math.max(HT[o.e.p], 46) : HT[o.e.p], want = o.y - hh / 2;
-    const t = o.e === sel ? Math.max(2, Math.min(H - hh - 2, want)) : slot(want, hh);
-    if (t == null) unl.push(o); else placed.push({ o, t, h: hh, hid: [] });
-  }
-  const rest = unl.concat(lodHid).filter(o => o.y > -4 && o.y < H + 4);
-  for (const o of rest) { let nb = null; for (const b of placed) if (!nb || Math.abs(b.o.y - o.y) < Math.abs(nb.o.y - o.y)) nb = b; if (nb && Math.abs(nb.o.y - o.y) < 90) nb.hid.push(o); }
-  /* eventi nascosti: piccole tacche grigie sull'asse, per far capire dove c'è altro da scoprire */
-  for (const o of rest) h += `<i class="hidv" style="left:${AX}px;top:${o.y}px"></i>`;
-  const lane = id => D.lanes.find(l => l.id === id).n;
-  for (const b of placed) {
-    const e = b.o.e, c = LC[e.l], my = b.t + b.h / 2, isSel = e === sel;
-    svg += `<path d="M${AX + 5} ${b.o.y}C${AX + 11} ${b.o.y} ${LX - 7} ${my} ${LX} ${my}" stroke="${c}" stroke-opacity="${isSel ? 1 : 0.55}" stroke-width="${isSel ? 2 : 1.5}" fill="none"/>`;
-    h += `<div class="dotv2 p${e.p}${isSel ? " sel" : ""}" data-i="${e.i}" style="left:${AX}px;top:${b.o.y}px;--lc:${c}"></div>`;
-    const n = b.hid.length, cy = n ? (b.o.y + b.hid.reduce((s2, o) => s2 + o.y, 0)) / (n + 1) : 0;
-    const yr = esc(e.w || fmtY(e.y));
-    h += `<div class="labv2 p${e.p}${isSel ? " sel" : ""}" data-i="${e.i}" style="left:${LX}px;top:${b.t}px;width:${LW}px;height:${b.h}px;--lc:${c}">` +
-      (e.p === 3 && !isSel ? `<span class="tx"><b><em>${yr}</em>${esc(e.t)}</b></span>` : `<span class="tx"><small><em>${yr}</em>${esc(lane(e.l))}</small><b>${esc(e.t)}</b></span>`) +
-      (n ? `<span class="more2" data-cx="${cy}" aria-label="altri ${n} eventi qui vicino, avvicina">+${n}</span>` : "") + `</div>`;
-  }
-  if (!placed.length) {
-    const ya = 2060 - Math.exp(-u0), yb = 2060 - Math.exp(-(u0 + L / k)), pool = EV.filter(e => active.has(e.l));
-    const bef = pool.filter(e => e.y < ya).pop(), aft = pool.find(e => e.y > yb);
-    h += `<div class="tlempty" style="left:${LX}px;width:${LW}px;top:${H / 2 - 70}px"><b>Nessun evento in questo tratto</b><span>Il più vicino:</span>${bef ? `<button data-i="${bef.i}" data-jmp="1" style="--lc:${LC[bef.l]}">↑ <em>${esc(fmtY(bef.y))}</em> ${esc(bef.t)}</button>` : ""}${aft ? `<button data-i="${aft.i}" data-jmp="1" style="--lc:${LC[aft.l]}">↓ <em>${esc(fmtY(aft.y))}</em> ${esc(aft.t)}</button>` : ""}</div>`;
-  }
-  tlin.innerHTML = h + `<svg class="tlsvg" width="${W}" height="${H}">${svg}</svg>`;
-  $("#tlcount").textContent = EV.filter(e => active.has(e.l)).length + " eventi";
-}
-function tlResize() { const r = tl.getBoundingClientRect(); if (!r.width) return; const first = W === 300 && H === 300, nv = r.width < 640, flip = nv !== vert; W = r.width; H = r.height; vert = nv; tl.classList.toggle("v", vert); $("#v-storia").classList.toggle("v", vert); $("#hint").textContent = vert ? "Scorri nel tempo, pizzica per zoomare" : "Trascina per muoverti, pizzica per zoomare"; const oc = first ? 0 : u0 + L / 2 / k, ok = k * (vert ? 1 : 1); L = vert ? H : W; if (first || flip) { const f = vert ? fit(900, 2025) : fit(-3500, 2025); u0 = f.u; k = f.k; if (sel && vert) u0 = U(sel.y) - L * 0.45 / k; } req(); }
-const roTl = new ResizeObserver(tlResize); roTl.observe(tl);
-function zoomAt(px, f) { const ua = u0 + px / k; k *= f; clampView(); u0 = ua - px / k; req(); }
-let anim = 0;
-function animTo(tu, tk) {
-  cancelAnimationFrame(anim);
-  const su = u0, sk = k, t0 = performance.now(), dur = matchMedia("(prefers-reduced-motion: reduce)").matches ? 1 : 520;
-  const lk0 = Math.log(sk), lk1 = Math.log(tk);
-  const step = now => { const p = Math.min(1, (now - t0) / dur), e = 1 - (1 - p) ** 3; k = Math.exp(lk0 + (lk1 - lk0) * e); const cu = su + L / sk / 2, tc = tu + L / tk / 2, c = cu + (tc - cu) * e; u0 = c - L / k / 2; draw(); if (p < 1) anim = requestAnimationFrame(step); };
-  anim = requestAnimationFrame(step);
-}
-const pts = new Map(); let moved = 0, last = null, vel = 0, vt = 0, fling = 0, lastTap = null;
-tl.addEventListener("pointerdown", e => { if (e.target.closest(".zoom")) return; tl.setPointerCapture(e.pointerId); pts.set(e.pointerId, { x: e.clientX, y: e.clientY }); moved = 0; last = null; vel = 0; vt = performance.now(); cancelAnimationFrame(anim); cancelAnimationFrame(fling); if (guide.classList.contains("on")) guide.classList.remove("on"); });
-tl.addEventListener("pointermove", e => {
-  if (!pts.has(e.pointerId)) return;
-  const p = pts.get(e.pointerId), dx = e.clientX - p.x, dy = e.clientY - p.y;
-  moved += Math.abs(dx) + Math.abs(dy);
-  if (pts.size === 1) { const d = vert ? dy : dx, now = performance.now(), dt = Math.max(1, now - vt); u0 -= d / k; req(); vel = 0.75 * (d / dt) + 0.25 * vel; vt = now; }
-  p.x = e.clientX; p.y = e.clientY;
-  if (pts.size === 2) {
-    const [a, b] = [...pts.values()], d = Math.hypot(a.x - b.x, a.y - b.y), rc = tl.getBoundingClientRect(), mx = vert ? (a.y + b.y) / 2 - rc.top : (a.x + b.x) / 2 - rc.left;
-    if (last) { u0 -= (mx - last.mx) / k; zoomAt(mx, d / last.d); }
-    last = { d, mx };
-  }
-});
-const up = e => {
-  if (!pts.has(e.pointerId)) return;
-  const wasPinch = pts.size > 1;
-  pts.delete(e.pointerId); last = null;
-  if (moved >= 8 && pts.size === 0 && !wasPinch && Math.abs(vel) > 0.25 && performance.now() - vt < 80) {
-    let v = vel, t0 = performance.now();
-    const stepF = now => { const dt = now - t0; t0 = now; u0 -= v * dt / k; v *= Math.pow(0.94, dt / 16); draw(); if (Math.abs(v) > 0.03) fling = requestAnimationFrame(stepF); };
-    fling = requestAnimationFrame(stepF); return;
-  }
-  if (moved < 8 && pts.size === 0) {
-    const now = performance.now(), rc = tl.getBoundingClientRect(), pos = vert ? e.clientY - rc.top : e.clientX - rc.left;
-    const onItem = document.elementFromPoint(e.clientX, e.clientY)?.closest("[data-i],[data-cx]");
-    if (!onItem && lastTap && now - lastTap.t < 320 && Math.abs(lastTap.p - pos) < 40) { lastTap = null; const ua = u0 + pos / k, tk = k * 2.2; const L0 = L; animTo(ua - pos / tk, tk); return; }
-    lastTap = { t: now, p: pos }; const el = document.elementFromPoint(e.clientX, e.clientY); const cl = el && el.closest("[data-cx]"); if (cl) { zoomAt(+cl.dataset.cx, 2.6); return; } const er = el && el.closest(".erav"); if (er) { const r = D.eras[+er.dataset.era], f = fit(r.a, Math.min(r.b, 2028)); animTo(f.u, f.k); return; } const t = el && el.closest("[data-i]"); if (t) select(EV.find(v => v.i === +t.dataset.i), !!t.dataset.jmp); }
-};
-tl.addEventListener("pointerup", up); tl.addEventListener("pointercancel", up);
-tl.addEventListener("wheel", e => { e.preventDefault(); const rc = tl.getBoundingClientRect(); if (vert) { if (e.ctrlKey) zoomAt(e.clientY - rc.top, Math.exp(-e.deltaY * 0.01)); else { u0 += e.deltaY / k; req(); } return; } const px = e.clientX - rc.left; if (e.ctrlKey || Math.abs(e.deltaY) > Math.abs(e.deltaX)) zoomAt(px, Math.exp(-e.deltaY * (e.ctrlKey ? 0.01 : 0.0018))); else { u0 += e.deltaX / k; req(); } }, { passive: false });
-$("#zin").onclick = () => zoomAt(L / 2, 1.6);
-$("#zout").onclick = () => zoomAt(L / 2, 1 / 1.6);
-addEventListener("keydown", e => { if (!$("#v-storia").classList.contains("on") || e.target.tagName === "INPUT") return; if (e.key === "ArrowRight") step(1); if (e.key === "ArrowLeft") step(-1); if (e.key === "+") zoomAt(L / 2, 1.4); if (e.key === "-") zoomAt(L / 2, 1 / 1.4); });
-function visibleEv() { return EV.filter(e => active.has(e.l)); }
-function step(d) { const v = visibleEv(); if (!v.length) return; let i = v.indexOf(sel); i = i < 0 ? 0 : Math.max(0, Math.min(v.length - 1, i + d)); select(v[i], true); }
-function select(e, center) {
-  sel = e; renderDetail();
-  if (!e) return req();
-  const x = X(e.y);
-  if (vert) { if (center || x < 40 || x > L - 60) animTo(U(e.y) - (L * 0.45) / k, k); else req(); return; }
-  if (center || x < 60 || x > W - 200) animTo(U(e.y) - (W * 0.4) / k, k); else req();
-}
+let sel = null, active = new Set(D.lanes.map(l => l.id)), lod = store.get("tllod", "all"), tlDirty = true, TROWS = [];
+const eraIx = y => { const i = D.eras.findIndex(r => y >= r.a && y < r.b); return i < 0 ? (y < D.eras[0].a ? 0 : D.eras.length - 1) : i; };
+const laneN = id => D.lanes.find(l => l.id === id).n;
+const visibleEv = () => EV.filter(e => active.has(e.l));
+const shownEv = () => EV.filter(e => active.has(e.l) && (lod === "all" || (e.p || 2) === 1 || e === sel));
+const eraSpan = i => { const r = D.eras[i]; return i === 0 ? tr(`fino al ${fmtY(r.b)}`) : i === D.eras.length - 1 ? tr(`dal ${fmtY(r.a)} a oggi`) : tr(`dal ${fmtY(r.a)} al ${fmtY(r.b)}`); };
+const gapTxt = d => tr(d >= 10000 ? Math.round(d / 1000).toLocaleString(NUMLOC) + " mila anni dopo" : d.toLocaleString(NUMLOC) + " anni dopo");
 const winOf = y => Math.max(12, (2060 - y) * 0.12);
 function meanwhile(e) {
-  const w = winOf(e.y), near = EV.filter(v => v.l !== e.l && Math.abs(v.y - e.y) <= w).sort((a, b) => Math.abs(a.y - e.y) - Math.abs(b.y - e.y)).slice(0, 6).sort((a, b) => a.y - b.y);
+  const w = winOf(e.y), near = EV.filter(v => v.l !== e.l && Math.abs(v.y - e.y) <= w).sort((a, b) => Math.abs(a.y - e.y) - Math.abs(b.y - e.y)).slice(0, 5).sort((a, b) => a.y - b.y);
   if (!near.length) return "";
-  return `<div class="meanw"><span data-toyear="${e.y}" role="button" style="cursor:pointer">Intanto nel mondo ›</span>${near.map(v => `<button data-mw="${v.i}" style="--lc:${LC[v.l]}"><i></i><em>${esc(fmtY(v.y))}</em><span>${esc(v.t)}</span></button>`).join("")}</div>`;
+  return `<div class="meanw"><span>${esc(tr("Intanto nel mondo"))}</span>${near.map(v => `<button data-mw="${v.i}" style="--lc:${LC[v.l]}"><i></i><em>${esc(fmtY(v.y))}</em><span>${esc(v.t)}</span></button>`).join("")}</div>`;
 }
-function renderDetail() {
-  const e = sel, el = $("#detail");
-  if (!e) { el.innerHTML = `<p class="mut">Tocca un evento sulla linea del tempo.</p>`; return; }
-  const lane = D.lanes.find(l => l.id === e.l), era = D.eras.find(r => e.y >= r.a && e.y < r.b);
-  el.style.setProperty("--lc", LC[e.l]);
-  el.innerHTML = `<div class="meta"><span>${esc(e.w || fmtY(e.y))}</span><span class="mut">${esc(lane.n)} · ${esc(era ? era.n : "")}</span></div>
-    <div class="nav2"><button id="pv" aria-label="Evento precedente"><svg class="ico"><use href="#i-left"/></svg></button><button id="nx" aria-label="Evento successivo"><svg class="ico"><use href="#i-right"/></svg></button></div>
-    <h2>${esc(e.t)}</h2><p>${esc(e.d)}</p>${meanwhile(e)}<button class="more" id="more">${el.classList.contains("open") ? "Riduci" : "Leggi tutto"}</button><button class="chip" id="toyear" style="grid-column:1/-1;justify-self:start;margin-top:6px">Tutto il mondo nel ${esc(fmtY(e.y))}</button>${e.y >= -3500 ? `<button class="chip" id="tomap" style="grid-column:1/-1;justify-self:start;margin-top:6px"><svg class="ico" style="width:18px;height:18px"><use href="#i-globe"/></svg>Il mondo nel ${fmtY(nearY(e.y))}</button>` : ""}`;
-  $("#pv").onclick = () => step(-1); $("#nx").onclick = () => step(1);
-  el.querySelectorAll("[data-toyear]").forEach(b => b.onclick = () => openYear(+b.dataset.toyear));
-  el.querySelectorAll("[data-mw]").forEach(b => b.onclick = () => { const x = EV.find(v => v.i === +b.dataset.mw); if (!active.has(x.l)) setLanes(D.lanes.map(l => l.id)); select(x, true); });
-  $("#more").onclick = () => { el.classList.toggle("open"); $("#more").textContent = el.classList.contains("open") ? "Riduci" : "Leggi tutto"; tlResize(); };
-  $("#toyear").onclick = () => openYear(e.y);
-  const tm = $("#tomap"); if (tm) tm.onclick = () => { pendingHist = nearY(e.y); if (G) setMode("hist", pendingHist); go("mondo"); };
+const tevMore = e => `<div class="tmore"><p>${esc(e.d)}</p>${meanwhile(e)}<div class="tacts"><button class="chip" data-toyear="${e.y}">${esc(tr(`Tutto il mondo nel ${fmtY(e.y)}`))}</button>${e.y >= -3500 ? `<button class="chip" data-tomap="${e.y}"><svg class="ico"><use href="#i-globe"/></svg>${esc(tr(`Il mondo nel ${fmtY(e.y)}`))}</button>` : ""}</div></div>`;
+const tevRow = e => `<div class="tev p${e.p || 2}${e === sel ? " open" : ""}" data-te="${e.i}" style="--lc:${LC[e.l]}"><button class="thd" aria-expanded="${e === sel}"><span class="ty">${esc(e.w || fmtY(e.y))}</span><i class="tdot"></i><span class="tti"><small>${esc(laneN(e.l))}</small><b>${esc(e.t)}</b></span></button>${e === sel ? tevMore(e) : ""}</div>`;
+function tlRender() {
+  tlDirty = false;
+  const evs = shownEv();
+  let h = "", prev = null, ei = -1;
+  if (!store.get("tlhint-off", false)) h += `<div class="thint"><p><b>${esc(tr("Scorri per viaggiare nel tempo."))}</b> ${esc(tr("Tocca un evento per leggerlo. Per saltare veloce trascina la barra a destra o tocca l'epoca in alto."))}</p><button class="ibtn" id="thintx" aria-label="${esc(tr("Chiudi"))}"><svg class="ico"><use href="#i-x"/></svg></button></div>`;
+  for (const e of evs) {
+    const ri = eraIx(e.y);
+    if (ri !== ei) {
+      ei = ri; prev = null;
+      const n = evs.filter(x => eraIx(x.y) === ri).length;
+      h += `<div class="terah" data-era="${ri}"><b>${esc(D.eras[ri].n)}</b><span>${esc(eraSpan(ri))} · ${esc(tr(n === 1 ? "1 evento" : n + " eventi"))}</span></div>`;
+    }
+    if (prev && e.y - prev.y >= 50) h += `<div class="tgap"><span>${esc(gapTxt(e.y - prev.y))}</span></div>`;
+    h += tevRow(e); prev = e;
+  }
+  if (!evs.length) h += `<p class="mut" style="padding:20px">${esc(tr("Nessun evento per le aree scelte."))}</p>`;
+  TLS.innerHTML = h;
+  $("#tlcount").textContent = tr(visibleEv().length + " eventi");
+  document.querySelectorAll("[data-lod]").forEach(b => b.classList.toggle("on", b.dataset.lod === lod));
+  tlMeasure();
 }
-$("#eras").innerHTML = `<button class="chip" data-era="all">Tutto</button>` + D.eras.map((r, i) => `<button class="chip" data-era="${i}">${esc(r.n)}</button>`).join("");
-$("#eras").addEventListener("click", e => {
-  const b = e.target.closest("[data-era]"); if (!b) return;
-  const r = b.dataset.era === "all" ? { a: -320000, b: 2028 } : D.eras[+b.dataset.era];
-  const f = fit(r.a, Math.min(r.b, 2028)); animTo(f.u, f.k);
+function tlMeasure() {
+  TROWS = [...TLS.querySelectorAll(".tev")].map(el => ({ el, top: el.offsetTop, h: el.offsetHeight, e: EV.find(v => v.i === +el.dataset.te) }));
+  const H = TLS.scrollHeight || 1, tk = $("#tstrack");
+  let h = "";
+  TLS.querySelectorAll(".terah").forEach((el, j, all) => {
+    const a = el.offsetTop / H, b = j + 1 < all.length ? all[j + 1].offsetTop / H : 1, i = +el.dataset.era;
+    h += `<div class="tsseg${i % 2 ? " alt" : ""}" style="top:${a * 100}%;height:${(b - a) * 100}%"><span>${esc(eraLab(i))}</span></div>`;
+  });
+  tk.innerHTML = h;
+  requestAnimationFrame(() => tk.querySelectorAll(".tsseg").forEach(s => s.classList.toggle("lab", s.offsetHeight > s.firstChild.scrollWidth + 14)));
+  tlScroll();
+}
+/* primo evento visibile in cima all'elenco */
+const firstRow = () => { const y = TLS.scrollTop + 8; let lo = 0, hi = TROWS.length - 1, r = TROWS[TROWS.length - 1]; while (lo <= hi) { const m = (lo + hi) >> 1; if (TROWS[m].top + TROWS[m].h > y) { r = TROWS[m]; hi = m - 1; } else lo = m + 1; } return r; };
+const rowAt = y => { let lo = 0, hi = TROWS.length - 1, r = TROWS[0]; while (lo <= hi) { const m = (lo + hi) >> 1; if (TROWS[m].top <= y) { r = TROWS[m]; lo = m + 1; } else hi = m - 1; } return r; };
+let tsRaf = 0;
+function tlScroll() {
+  tsRaf = 0;
+  const r = firstRow();
+  if (r) { $("#tnyr").textContent = fmtY(r.e.y); $("#tnname").textContent = eraLab(eraIx(r.e.y)); }
+  const max = TLS.scrollHeight - TLS.clientHeight, f = max > 0 ? TLS.scrollTop / max : 0, th = $("#tsthumb");
+  th.style.top = `calc(${f * 100}% - ${f * th.offsetHeight}px)`;
+}
+TLS.addEventListener("scroll", () => { if (!tsRaf) tsRaf = requestAnimationFrame(tlScroll); $("#tejump").classList.remove("on"); }, { passive: true });
+function tlResize() { if (tmode !== "line") return; if (tlDirty) tlRender(); else tlMeasure(); }
+new ResizeObserver(() => { if (TLS.clientWidth && !tlDirty) tlMeasure(); }).observe(TLS);
+function scrollToRow(el, smooth) { if (!el) return; TLS.scrollTo({ top: Math.max(0, el.offsetTop - TLS.clientHeight * 0.22), behavior: smooth && !matchMedia("(prefers-reduced-motion: reduce)").matches ? "smooth" : "auto" }); }
+function setOpen(e) {
+  const old = sel && TLS.querySelector(`[data-te="${sel.i}"]`);
+  if (old) { old.classList.remove("open"); old.querySelector(".thd").setAttribute("aria-expanded", "false"); const m = old.querySelector(".tmore"); if (m) m.remove(); }
+  sel = e;
+  const el = e && TLS.querySelector(`[data-te="${e.i}"]`);
+  if (el) { el.classList.add("open"); el.querySelector(".thd").setAttribute("aria-expanded", "true"); el.insertAdjacentHTML("beforeend", tevMore(e)); }
+  tlMeasure();
+  return el;
+}
+/* apre un evento e lo porta in vista (usata anche da globo, ricerca, paesi) */
+function select(e, center) {
+  if (!e) return;
+  if (!active.has(e.l)) setLanes(D.lanes.map(l => l.id));
+  if (tmode !== "line") document.querySelector('[data-tm="line"]').click();
+  let el = TLS.querySelector(`[data-te="${e.i}"]`);
+  if (!el || tlDirty) { sel = e; tlRender(); el = TLS.querySelector(`[data-te="${e.i}"]`); }
+  else if (sel !== e) el = setOpen(e);
+  if (center !== false) requestAnimationFrame(() => scrollToRow(el, false));
+}
+TLS.addEventListener("click", ev => {
+  const t = ev.target;
+  if (t.closest("#thintx")) { store.set("tlhint-off", true); t.closest(".thint").remove(); return tlMeasure(); }
+  const mw = t.closest("[data-mw]"); if (mw) { const x = EV.find(v => v.i === +mw.dataset.mw); if (!active.has(x.l)) setLanes(D.lanes.map(l => l.id)); if (lod === "key" && (x.p || 2) !== 1) { sel = x; tlRender(); } else setOpen(x); return scrollToRow(TLS.querySelector(`[data-te="${x.i}"]`), true); }
+  const ty = t.closest("[data-toyear]"); if (ty) return openYear(+ty.dataset.toyear);
+  const tm = t.closest("[data-tomap]"); if (tm) { openGlobeYear(+tm.dataset.tomap); return; }
+  const hd = t.closest(".thd"); if (!hd) return;
+  const e = EV.find(v => v.i === +hd.parentElement.dataset.te), was = sel === e;
+  const el = setOpen(was ? null : e);
+  if (el && el.getBoundingClientRect().bottom > TLS.getBoundingClientRect().bottom - 20) el.scrollIntoView({ block: "nearest", behavior: "smooth" });
 });
+document.querySelectorAll("[data-lod]").forEach(b => b.onclick = () => {
+  if (lod === b.dataset.lod) return;
+  const r = firstRow(), y = r ? r.e.y : null;
+  lod = b.dataset.lod; store.set("tllod", lod); tlRender();
+  if (y != null) { const t = TROWS.find(o => o.e.y >= y) || TROWS[TROWS.length - 1]; if (t) TLS.scrollTop = t.top - 8; }
+});
+/* salto rapido alle epoche */
+$("#tejump").innerHTML = D.eras.map((r, i) => `<button data-ej="${i}"><b>${esc(r.n)}</b><span>${esc(eraSpan(i))}</span></button>`).join("");
+$("#tnera").onclick = () => $("#tejump").classList.toggle("on");
+$("#tejump").addEventListener("click", e => { const b = e.target.closest("[data-ej]"); if (!b) return; $("#tejump").classList.remove("on"); jumpEra(+b.dataset.ej); });
+function jumpEra(i) { const h = TLS.querySelector(`.terah[data-era="${i}"]`) || [...TLS.querySelectorAll(".terah")].find(x => +x.dataset.era > i); if (h) TLS.scrollTo({ top: h.offsetTop, behavior: "smooth" }); }
+/* barra a destra: trascina per scorrere veloce, mostra anno ed epoca */
+const SC = $("#tscrub"), BUB = $("#tsbub");
+let scDown = false;
+const scAt = cy => { const rc = SC.getBoundingClientRect(), f = Math.max(0, Math.min(1, (cy - rc.top) / rc.height)); TLS.scrollTop = f * (TLS.scrollHeight - TLS.clientHeight); tlScroll(); const r = rowAt(TLS.scrollTop + 30); if (r) { BUB.innerHTML = `<b>${esc(fmtY(r.e.y))}</b><span>${esc(D.eras[eraIx(r.e.y)].n)}</span>`; BUB.style.top = Math.max(24, Math.min(rc.height - 24, cy - rc.top)) + "px"; } };
+SC.addEventListener("pointerdown", e => { SC.setPointerCapture(e.pointerId); scDown = true; SC.classList.add("on"); scAt(e.clientY); e.preventDefault(); });
+SC.addEventListener("pointermove", e => { if (scDown) scAt(e.clientY); });
+const scUp = () => { scDown = false; SC.classList.remove("on"); };
+SC.addEventListener("pointerup", scUp); SC.addEventListener("pointercancel", scUp);
 function laneChips() {
   const all = active.size === D.lanes.length;
   $("#lanes").innerHTML = `<button class="chip lanecmp" id="cmpbtn">Confronta paesi</button><button class="chip${all ? " on" : ""}" data-lane="all">Tutte le aree</button>` + D.lanes.map(l => `<button class="chip${!all && active.has(l.id) ? " on" : ""}" data-lane="${l.id}" style="--c:${LC[l.id]}"><i></i>${esc(l.n)}</button>`).join("");
 }
-function setLanes(ids) { active = new Set(ids); if (sel && !active.has(sel.l)) { sel = visibleEv().find(e => e.y >= sel.y) || visibleEv().pop() || null; } laneChips(); renderDetail(); req(); renderList(); }
+function setLanes(ids) {
+  const r = TROWS.length ? firstRow() : null, y = r ? r.e.y : null;
+  active = new Set(ids); if (sel && !active.has(sel.l)) sel = null;
+  laneChips(); tlDirty = true;
+  if (tmode === "line" && TLS.clientHeight) { tlRender(); if (y != null) { const t = TROWS.find(o => o.e.y >= y) || TROWS[TROWS.length - 1]; if (t) TLS.scrollTop = t.top - 8; } }
+}
 $("#lanes").addEventListener("click", e => {
   const b = e.target.closest("[data-lane]"); if (!b) return;
   const id = b.dataset.lane, all = active.size === D.lanes.length;
@@ -1324,65 +1171,24 @@ $("#lanes").addEventListener("click", e => {
   const s = new Set(active); s.has(id) ? s.delete(id) : s.add(id);
   setLanes(s.size ? [...s] : D.lanes.map(l => l.id));
 });
-laneChips(); renderDetail();
-let tmode = "line", lopen = null;
-function renderList() {
-  if (tmode !== "list") return;
-  let h = "";
-  for (const r of D.eras) {
-    const evs = EV.filter(e => active.has(e.l) && e.y >= r.a && e.y < r.b);
-    if (!evs.length) continue;
-    h += `<h3>${esc(r.n)}</h3>` + evs.map(e => `<button class="li${e === lopen ? " on" : ""}" data-li="${e.i}" style="--lc:${LC[e.l]}"><span class="y">${esc(e.w || fmtY(e.y))}</span><span><span class="ar">${esc(D.lanes.find(l => l.id === e.l).n)}</span><b>${esc(e.t)}</b><p>${esc(e.d)}</p></span></button>`).join("");
-  }
-  $("#tlist").innerHTML = h || `<p class="mut">Nessun evento per le aree scelte.</p>`;
-}
+laneChips();
+let tmode = "line";
 document.querySelectorAll("[data-tm]").forEach(b => b.onclick = () => {
-  $("#tlguide").classList.remove("on");
-  tmode = b.dataset.tm; store.set("tmode", tmode);
+  tmode = b.dataset.tm;
   document.querySelectorAll("[data-tm]").forEach(x => x.classList.toggle("on", x === b));
-  $("#v-storia").classList.toggle("list", tmode === "list");
   $("#v-storia").classList.toggle("year", tmode === "year");
   if (tmode === "year") { if (yv == null) yv = sel ? sel.y : 1492; renderYear(); return; }
-  if (tmode === "list") { renderList(); const el = sel && $(`#tlist [data-li="${sel.i}"]`); if (el) el.scrollIntoView({ block: "center" }); } else tlResize();
+  tlResize();
 });
-$("#tlist").addEventListener("click", e => { const b = e.target.closest("[data-li]"); if (!b) return; const ev = EV.find(v => v.i === +b.dataset.li); lopen = lopen === ev ? null : ev; sel = ev; b.classList.toggle("on", lopen === ev); document.querySelectorAll("#tlist .li.on").forEach(x => { if (x !== b) x.classList.remove("on"); }); renderDetail(); });
 
-
-
-/* barra delle epoche, anno corrente, guida */
-const EN = $("#eranav");
-/* segmenti quasi uguali: mappa a tratti tra posizione nella barra e tempo */
+/* scala del tempo per lo slider della vista Anno: segmenti quasi uguali per epoca */
+const U = y => -Math.log(2060 - y);
+const UMIN = U(-340000), UMAX = U(2032);
 const ENW = D.eras.map((e, i) => i === D.eras.length - 1 ? 1.3 : 1), ENT = ENW.reduce((a, b) => a + b, 0);
 const ENB = D.eras.map(e => U(Math.max(e.a, -340000))).concat([UMAX]); ENB[0] = UMIN;
 const ENX = ENW.reduce((acc, w) => (acc.push(acc[acc.length - 1] + w / ENT), acc), [0]);
 const fOfU = u => { if (u <= ENB[0]) return 0; for (let i = 0; i < ENW.length; i++) if (u < ENB[i + 1]) return ENX[i] + (u - ENB[i]) / (ENB[i + 1] - ENB[i]) * (ENX[i + 1] - ENX[i]); return 1; };
 const uOfF = f => { f = Math.max(0, Math.min(1, f)); for (let i = 0; i < ENW.length; i++) if (f <= ENX[i + 1]) return ENB[i] + (f - ENX[i]) / (ENX[i + 1] - ENX[i]) * (ENB[i + 1] - ENB[i]); return UMAX; };
-const uOfX = x => uOfF(x / EN.clientWidth);
-EN.innerHTML = D.eras.map((e, i) => `<div class="es" data-en="${i}" style="width:${ENW[i] / ENT * 100}%">${esc(eraLab(i))}</div>`).join("") + `<div class="enwin" id="enwin"></div>`;
-let ynT = 0, navReady = false;
-function navUpd() {
-  const w = EN.clientWidth; if (!w) return;
-  const a = fOfU(u0) * w, b = fOfU(u0 + L / k) * w, ww = Math.max(8, b - a);
-  const win = $("#enwin"); win.style.left = Math.max(0, Math.min(w - ww, a)) + "px"; win.style.width = ww + "px";
-  const uc = u0 + L / 2 / k, yc = 2060 - Math.exp(-uc), span = Math.exp(-u0) - Math.exp(-(u0 + L / k));
-  const era = D.eras.find(r => yc >= r.a && yc < r.b);
-  EN.querySelectorAll(".es").forEach((el, i) => el.classList.toggle("cur", D.eras[i] === era));
-  if (!navReady) { navReady = true; return; }
-  const g = Math.pow(10, Math.floor(Math.log10(Math.max(1, Math.min((2060 - yc) / 4, span / 3))))), yr = Math.round(yc / g) * g;
-  const yn = $("#ynow"); yn.innerHTML = `${esc(yr === 0 ? "1" : fmtY(yr))}<small>${esc(era ? era.n : "")}</small>`;
-  yn.classList.add("on"); clearTimeout(ynT); ynT = setTimeout(() => yn.classList.remove("on"), 900);
-}
-let enDown = null;
-EN.addEventListener("pointerdown", e => { EN.setPointerCapture(e.pointerId); enDown = { x: e.clientX, m: 0 }; cancelAnimationFrame(anim); cancelAnimationFrame(fling); });
-EN.addEventListener("pointermove", e => {
-  if (!enDown) return; enDown.m += Math.abs(e.clientX - enDown.x); enDown.x = e.clientX;
-  if (enDown.m > 5) { const x = e.clientX - EN.getBoundingClientRect().left; u0 = uOfX(x) - L / 2 / k; req(); }
-});
-EN.addEventListener("pointerup", e => {
-  if (enDown && enDown.m <= 5) { const fx = (e.clientX - EN.getBoundingClientRect().left) / EN.clientWidth, i = Math.max(0, ENX.findIndex(v => v > fx) - 1); { const r = D.eras[Math.min(i, D.eras.length - 1)], f = fit(r.a, Math.min(r.b, 2028)); animTo(f.u, f.k); } }
-  enDown = null;
-});
-EN.addEventListener("pointercancel", () => enDown = null);
 /* ---------- Vista Anno: tutto il mondo nello stesso momento ---------- */
 let yv = null;
 const ySnap = y => { const g = yStep(y); return Math.round(y / g) * g; };
@@ -1416,7 +1222,7 @@ function renderYear() {
     return `<section class="yreg" style="--lc:${LC[l.id]}"><h3><i></i>${esc(l.n)}<small>${pick.length ? pick.length + (pick.length === 1 ? " evento" : " eventi") : ""}</small></h3>${body}</section>`;
   }).join("");
   $("#yfoot").innerHTML = y >= -3500 ? `<button class="chip" id="ymap"><svg class="ico" style="width:18px;height:18px"><use href="#i-globe"/></svg>Le mappe del mondo nel ${esc(fmtY(nearY(y)))}</button>` : "";
-  const ym = $("#ymap"); if (ym) ym.onclick = () => { pendingHist = nearY(y); if (G) setMode("hist", pendingHist); go("mondo"); };
+  const ym = $("#ymap"); if (ym) ym.onclick = () => openGlobeYear(y);
 }
 const YQ = [[-10000, "10.000 a.C."], [-2500, "2500 a.C."], [-500, "500 a.C."], [-44, "44 a.C."], [1, "Anno 1"], [476, "476"], [800, "800"], [1000, "1000"], [1348, "1348"], [1492, "1492"], [1517, "1517"], [1648, "1648"], [1789, "1789"], [1815, "1815"], [1861, "1861"], [1914, "1914"], [1939, "1939"], [1969, "1969"], [1989, "1989"], [2001, "2001"]];
 $("#yquick").innerHTML = YQ.map(([y, t]) => `<button class="chip" data-yq="${y}">${esc(t)}</button>`).join("");
@@ -1440,12 +1246,6 @@ $("#ygrid").addEventListener("click", e => {
   const c = e.target.closest("[data-yev]"); if (c) { const was = c.classList.contains("on"); $("#ygrid").querySelectorAll(".yev.on").forEach(x => x.classList.remove("on")); if (!was) c.classList.add("on"); }
 });
 function openYear(y) { yv = yClamp(y); document.querySelector('[data-tm="year"]').click(); $("#tyear").scrollTop = 0; }
-const guide = $("#tlguide");
-let guideSeen = false;
-function showGuide() { if (tmode !== "line" || guideSeen || store.get("tlguide-off", false)) return; guideSeen = true; guide.classList.add("on"); }
-$("#tlgok").onclick = () => guide.classList.remove("on");
-$("#tlgnever").onclick = () => { store.set("tlguide-off", true); guide.classList.remove("on"); };
-
 /* ricerca eventi */
 const evKey = e => (e.k = e.k || norm([e.t, e.d, e.w || "", fmtY(e.y), D.lanes.find(l => l.id === e.l).n].join(" ")));
 function hl(t, q) { if (!q) return esc(t); const n = norm(t), i = n.indexOf(q); return i < 0 ? esc(t) : esc(t.slice(0, i)) + "<mark>" + esc(t.slice(i, i + q.length)) + "</mark>" + esc(t.slice(i + q.length)); }
@@ -1458,8 +1258,8 @@ function tsRender() {
   box.style.top = ($(".th").offsetHeight + 4) + "px";
   box.classList.add("on");
 }
-function tsOpen(on) { $("#v-storia").classList.toggle("ts", on); if (on) { $("#tsq").focus(); tsRender(); } else { $("#tsq").value = ""; $("#tres").classList.remove("on"); } if (!vert) tlResize(); else setTimeout(tlResize, 0); }
-$("#tsbtn").onclick = () => { $("#tlguide").classList.remove("on"); tsOpen(true); };
+function tsOpen(on) { $("#v-storia").classList.toggle("ts", on); if (on) { $("#tsq").focus(); tsRender(); } else { $("#tsq").value = ""; $("#tres").classList.remove("on"); } }
+$("#tsbtn").onclick = () => tsOpen(true);
 $("#tsx").onclick = () => tsOpen(false);
 $("#tsq").addEventListener("input", tsRender);
 $("#tsq").addEventListener("keydown", e => { if (e.key === "Enter") { const b = $("#tres [data-ts]"); if (b) b.click(); } if (e.key === "Escape") tsOpen(false); });
@@ -1467,12 +1267,7 @@ $("#tres").addEventListener("click", e => {
   const b = e.target.closest("[data-ts]"); if (!b) return;
   const ev = EV.find(v => v.i === +b.dataset.ts);
   $("#tres").classList.remove("on"); $("#tsq").blur();
-  if (!active.has(ev.l)) setLanes(D.lanes.map(l => l.id));
-  if (tmode === "list") document.querySelector('[data-tm="line"]').click();
-  tlResize();
-  const w = winOf(ev.y), ua = U(ev.y - w), ub = U(Math.min(2030, ev.y + w)), tk = Math.min(L / (ub - ua), L / (U(2030) - U(2010)));
-  sel = ev; $("#detail").classList.add("open"); renderDetail();
-  animTo(U(ev.y) - (L * 0.45) / tk, tk);
+  select(ev, true);
 });
 
 
@@ -1547,14 +1342,14 @@ $("#cmp").addEventListener("click", e => {
   const pr = e.target.closest("[data-pair]"); if (pr) { cmpSel = pr.dataset.pair.split(" "); cmpPair = null; cmpType = null; cmpRender(); return; }
   const ty = e.target.closest("[data-ty]"); if (ty) { cmpType = ty.dataset.ty || null; cmpRender(); return; }
   const pp = e.target.closest("[data-pp]"); if (pp) { cmpPair = pp.dataset.pp || null; cmpType = null; cmpRender(); return; }
-  const ge = e.target.closest("[data-goev]"); if (ge) { const ev = EV.find(v => v.i === +ge.dataset.goev); $("#cmp").classList.remove("on"); if (!active.has(ev.l)) setLanes(D.lanes.map(l => l.id)); if (tmode === "list") document.querySelector('[data-tm="line"]').click(); tlResize(); const w = winOf(ev.y), tk = Math.min(L / (U(Math.min(2030, ev.y + w)) - U(ev.y - w)), L / (U(2030) - U(2010))); sel = ev; renderDetail(); animTo(U(ev.y) - (L * 0.45) / tk, tk); return; }
+  const ge = e.target.closest("[data-goev]"); if (ge) { const ev = EV.find(v => v.i === +ge.dataset.goev); $("#cmp").classList.remove("on"); select(ev, true); return; }
   if (!e.target.closest("#cmpsbox")) $("#cmpres").classList.remove("on");
 });
 
 /* ---------- globe ---------- */
 const REGC = { Europa: "#7aa2ff", Asia: "#f28aa8", Africa: "#f2b45c", Americhe: "#5cd6a0", Oceania: "#b49bff", Antartide: "#dfe7f5" };
 const REGV = { Europa: [50, 15, 1.5], Asia: [32, 90, 2.1], Africa: [3, 20, 2], Americhe: [15, -80, 2.6], Oceania: [-25, 140, 1.9] };
-let G = null, feats = [], M = {}, csel = null, hov = null, gstarted = false, gmode = "now", hyear = 1492, hsel = null, colorMode = false;
+let G = null, feats = [], M = {}, csel = null, hov = null, gstarted = false, gmode = "now", hyear = 1492, hpick = 1492, hsel = null, colorMode = false;
 const hcache = {};
 const laneOf = m => m.r === "Europa" ? "eu" : m.r === "Africa" ? "af" : m.r === "Americhe" ? "am" : m.sr === "Asia occidentale" ? "me" : (m.r === "Asia" || m.r === "Oceania") ? "as" : "wo";
 const flagImg = (a2, cls) => /^[A-Z]{2}$/.test(a2) ? `<img class="${cls}" data-src="img/flags/${a2.toLowerCase()}.svg" alt="">` : "";
@@ -1697,6 +1492,7 @@ function updLabels(alt) {
   const cv = [cl * Math.cos(pov.lng * R), Math.sin(pov.lat * R), cl * Math.sin(pov.lng * R)];
   const set = [], boxes = [], topY = $(".gtop").offsetHeight + 4, rc = $("#globe").getBoundingClientRect();
   const zr = $(".gzoom").getBoundingClientRect(); if (zr.width) boxes.push({ x: zr.left - rc.left + zr.width / 2, y: zr.top - rc.top + zr.height / 2, w: zr.width / 2 + 2, h: zr.height / 2 + 2 });
+  for (const el of [$("#gtime"), $("#hera")]) { const r = el.getBoundingClientRect(); if (r.width) boxes.push({ x: r.left - rc.left + r.width / 2, y: r.top - rc.top + r.height / 2, w: r.width / 2 + 2, h: r.height / 2 + 2 }); }
   if (min !== Infinity) for (const l of SRC) {
     if (l.va < min) continue;
     const c = Math.cos(l.lat * R), d = c * Math.cos(l.lng * R) * cv[0] + Math.sin(l.lat * R) * cv[1] + c * Math.sin(l.lng * R) * cv[2];
@@ -1836,25 +1632,80 @@ function sizeGlobe() { const r = $("#globe").getBoundingClientRect(); if (G && r
 function flyTo(lat, lng, alt) { if (!G) return; const narrow = innerWidth < 900; G.pointOfView({ lat: narrow ? lat - alt * 9 : lat, lng: !narrow ? lng + alt * 12 : lng, altitude: alt }, 1100); }
 function setMode(m, y) {
   pendingHist = null;
-  gmode = m; closeCard(); hov = null; updLabels();
-  document.querySelectorAll("[data-gm]").forEach(b => b.classList.toggle("on", b.dataset.gm === m));
+  if (m === "hist" && y != null) hpick = y;
+  const changed = gmode !== m;
+  gmode = m; if (changed) { closeCard(); hov = null; updLabels(); }
   $("#regs").style.display = m === "now" ? "" : "none";
-  $("#years").style.display = m === "hist" ? "" : "none";
   $("#q").placeholder = m === "now" ? "Cerca un paese" : HU("qh");
   $("#hera").style.display = m === "hist" ? "" : "none";
+  $("#v-mondo").classList.toggle("hist", m === "hist");
+  gtUpd();
   if (!G) return;
-  if (m === "now") { $("#gtitle").textContent = "Il mondo"; G.polygonsData(feats); refresh(); if (hiQ.length && !hiRaf) hiRaf = requestAnimationFrame(hiStep); }
-  else loadYear(y != null ? y : hyear);
+  if (m === "now") { $("#gtitle").textContent = "Il mondo"; if (changed) { G.polygonsData(feats); refresh(); if (hiQ.length && !hiRaf) hiRaf = requestAnimationFrame(hiStep); } }
+  else { $("#gtitle").textContent = "Il mondo nel " + fmtY(hpick); const my = nearY(hpick); if (my !== hyear || changed || !G.polygonsData().length || G.polygonsData() === feats) loadYear(my); }
 }
 function loadYear(y) {
-  hyear = y;
-  $("#gtitle").textContent = "Il mondo nel " + fmtY(y);
-  document.querySelectorAll("#years .chip").forEach(c => { const on = +c.dataset.y === y; c.classList.toggle("on", on); if (on) c.scrollIntoView({ inline: "center", block: "nearest" }); });
+  hyear = y; gtUpd();
   const p = hcache[y] || (hcache[y] = fetch(`maps/${y}.json`).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(t => topojson.feature(t, t.objects[Object.keys(t.objects)[0]]).features.filter(f => f.geometry && f.properties && f.properties.NAME)));
   heraSet(y);
-  Promise.all([p, loadHN()]).then(([fs]) => { if (hyear !== y || gmode !== "hist") return; if (fs.hy !== LANG) { hprep(fs, y); fs.hy = LANG; } buildHLabels(fs); heraSet(y); G.polygonsData(fs); refresh(); updLabels(); if (G.controls().autoRotate) G.pointOfView({ lat: 35, lng: 30, altitude: innerWidth < 600 ? 2.5 : 2 }, 900); })
+  Promise.all([p, loadHN()]).then(([fs]) => { if (hyear !== y || gmode !== "hist") return; if (hsel && !fs.includes(hsel)) closeCard(); if (fs.hy !== LANG) { hprep(fs, y); fs.hy = LANG; } buildHLabels(fs); heraSet(y); G.polygonsData(fs); refresh(); updLabels(); if (G.controls().autoRotate) G.pointOfView({ lat: 35, lng: 30, altitude: innerWidth < 600 ? 2.5 : 2 }, 900); })
    .catch(() => { delete hcache[y]; $("#gtitle").textContent = "Mappa non disponibile"; });
 }
+/* ---------- barra del tempo del globo: uno slider continuo da 3000 a.C. a oggi ---------- */
+/* scala a tratti: più spazio ai secoli recenti, dove le mappe sono più fitte */
+const GTK = [[-3000, 0], [-500, .15], [1, .26], [1000, .45], [1500, .62], [1800, .785], [1900, .88], [1994, .955], [2026, 1]];
+const gtY = f => { f = Math.max(0, Math.min(1, f)); for (let i = 1; i < GTK.length; i++) if (f <= GTK[i][1]) { const [y0, f0] = GTK[i - 1], [y1, f1] = GTK[i]; return y0 + (y1 - y0) * (f - f0) / (f1 - f0); } return 2026; };
+const gtF = y => { for (let i = 1; i < GTK.length; i++) if (y <= GTK[i][0]) { const [y0, f0] = GTK[i - 1], [y1, f1] = GTK[i]; return f0 + (f1 - f0) * (y - y0) / (y1 - y0); } return 1; };
+const gtRound = y => { y = y < -500 ? Math.round(y / 50) * 50 : y < 1000 ? Math.round(y / 10) * 10 : Math.round(y); return y === 0 ? 1 : y; };
+const GT_NOW = 0.975;
+let gtPlayT = 0, gtApplyT = 0;
+function gtUpd() {
+  const H = gmode === "hist", f = H ? gtF(hpick) : 1;
+  $("#gtth").style.left = f * 100 + "%"; $("#gtfill").style.width = f * 100 + "%";
+  $("#gtyr").textContent = H ? fmtY(hpick) : tr("Oggi");
+  $("#gtsub").textContent = H ? tr(`Confini del ${fmtY(hyear)}`) : tr("Trascina a sinistra o premi ▶ per viaggiare nel passato");
+  $("#gtsl").setAttribute("aria-valuetext", H ? fmtY(hpick) : tr("Oggi"));
+  $("#gtime").classList.toggle("now", !H);
+  $("#gtplay").classList.toggle("on", !!gtPlayT);
+}
+$("#gtticks").innerHTML = HY.map(y => `<i style="left:${gtF(y) * 100}%"></i>`).join("");
+$("#gtends").innerHTML = [[-3000], [1, "1 d.C."], [1000], [1500], [1800], [2026, "Oggi"]].map(([y, l]) => `<button data-gty="${y}" style="left:${gtF(y) * 100}%">${esc(tr(l || fmtY(y)))}</button>`).join("");
+function gtSet(f, now) {
+  if (f >= GT_NOW) { clearTimeout(gtApplyT); if (gmode !== "now") setMode("now"); else gtUpd(); return; }
+  hpick = gtRound(gtY(f));
+  if (gmode !== "hist" || !G) { setMode("hist"); return; }
+  $("#gtitle").textContent = "Il mondo nel " + fmtY(hpick); gtUpd();
+  /* la mappa cambia solo quando si passa a un'altra epoca; mentre si trascina aspetto un attimo */
+  clearTimeout(gtApplyT);
+  if (nearY(hpick) !== hyear) gtApplyT = setTimeout(() => setMode("hist"), now ? 0 : 140);
+}
+function gtStop() { clearTimeout(gtPlayT); gtPlayT = 0; gtUpd(); }
+const GS = $("#gtsl");
+let gsDown = false;
+const gsF = x => { const r = GS.getBoundingClientRect(); return (x - r.left) / r.width; };
+GS.addEventListener("pointerdown", e => { e.stopPropagation(); gtStop(); GS.setPointerCapture(e.pointerId); gsDown = true; $("#gtime").classList.add("drag", "used"); store.set("gt-used", true); gtSet(gsF(e.clientX)); });
+GS.addEventListener("pointermove", e => { if (gsDown) gtSet(gsF(e.clientX)); });
+const gsUp = e => { if (!gsDown) return; gsDown = false; $("#gtime").classList.remove("drag"); gtSet(gsF(e.clientX), true); };
+GS.addEventListener("pointerup", gsUp); GS.addEventListener("pointercancel", () => { gsDown = false; $("#gtime").classList.remove("drag"); });
+GS.addEventListener("keydown", e => {
+  const d = e.key === "ArrowLeft" || e.key === "ArrowDown" ? -1 : e.key === "ArrowRight" || e.key === "ArrowUp" ? 1 : 0; if (!d) return;
+  e.preventDefault(); gtStop();
+  if (gmode === "now") { if (d < 0) setMode("hist", HY[HY.length - 1]); return; }
+  const i = HY.indexOf(nearY(hpick)) + d; if (i >= HY.length) setMode("now"); else setMode("hist", HY[Math.max(0, i)]);
+});
+$("#gtends").addEventListener("click", e => { const b = e.target.closest("[data-gty]"); if (!b) return; gtStop(); const y = +b.dataset.gty; if (y >= 2026) setMode("now"); else setMode("hist", y); });
+$("#gtnow").onclick = () => { gtStop(); setMode("now"); };
+/* ▶: le mappe scorrono da sole, una dopo l'altra */
+$("#gtplay").onclick = () => {
+  if (gtPlayT) return gtStop();
+  $("#gtime").classList.add("used"); store.set("gt-used", true);
+  let i = gmode === "hist" ? HY.indexOf(nearY(hpick)) + 1 : 0; if (i >= HY.length) i = 0;
+  const tick = () => { setMode("hist", HY[i]); i++; gtPlayT = i < HY.length ? setTimeout(tick, 2600) : 0; gtUpd(); };
+  gtPlayT = 1; tick();
+};
+if (store.get("gt-used", false)) $("#gtime").classList.add("used");
+gtUpd();
+function openGlobeYear(y) { pendingHist = y; if (G) setMode("hist", y); go("mondo"); }
 function heraSet(y) {
   $("#heratx").textContent = (HN && HN._era && HN._era[y]) || "";
   $("#hleg").innerHTML = `<span><i style="background:hsl(222,85%,62%)"></i>${esc(HU("legS"))}</span><span><i style="background:hsla(345,75%,66%,.6)"></i>${esc(HU("legC"))}</span><span><i class="pp"></i>${esc(HU("legP"))}</span>`;
@@ -1886,9 +1737,9 @@ function selectHist(f, fly) {
   let today = feats.filter(m => { const q = m.m.lp || m.m.ll; return q && featIn([q[1], q[0]], f); }).sort((a, b) => (b.m.area || 0) - (a.m.area || 0));
   if (!today.length && f.lp) today = feats.filter(m => featIn([f.lp[1], f.lp[0]], m));
   const tn = today.slice(0, 10).map(m => m.m.n).join(", ") + (today.length > 10 ? ", …" : "");
-  const win = hyear < 0 ? 300 : hyear < 1500 ? 100 : 40;
-  const evs = EV.filter(e => Math.abs(e.y - hyear) <= win).sort((a, b) => Math.abs(a.y - hyear) - Math.abs(b.y - hyear)).slice(0, 5).sort((a, b) => a.y - b.y);
-  $("#ccard").innerHTML = `<div class="chead"><div><span class="ybig">${fmtY(hyear)}</span><h2 class="notr">${esc(hi.n)}</h2><p class="hcat notr"><i style="background:${hi.c === "P" ? "hsla(40,22%,78%,.5)" : hfill(f, .9)}"></i>${esc(HU(hi.c))}</p></div><button class="close" id="cx" aria-label="Chiudi"><svg class="ico"><use href="#i-x"/></svg></button></div>
+  const win = hpick < 0 ? 300 : hpick < 1500 ? 100 : 40;
+  const evs = EV.filter(e => Math.abs(e.y - hpick) <= win).sort((a, b) => Math.abs(a.y - hpick) - Math.abs(b.y - hpick)).slice(0, 5).sort((a, b) => a.y - b.y);
+  $("#ccard").innerHTML = `<div class="chead"><div><span class="ybig">${fmtY(hpick)}</span><h2 class="notr">${esc(hi.n)}</h2><p class="hcat notr"><i style="background:${hi.c === "P" ? "hsla(40,22%,78%,.5)" : hfill(f, .9)}"></i>${esc(HU(hi.c))}</p></div><button class="close" id="cx" aria-label="Chiudi"><svg class="ico"><use href="#i-x"/></svg></button></div>
     <div class="hfacts notr">${showSub ? `<p><b>${esc(HU("under"))}:</b> ${esc(subN)}</p>` : ""}${tn ? `<p><b>${esc(HU("today"))}:</b> ${esc(tn)}</p>` : ""}${hi.c === "P" ? `<p class="mut">${esc(HU("Pnote"))}</p>` : ""}</div>
     <h3 style="margin-top:14px">Nel mondo in quegli anni</h3>
     <div class="hev">${evs.length ? evs.map(e => `<button data-ev="${e.i}"><b>${esc(e.w || fmtY(e.y))}</b>${esc(e.t)}</button>`).join("") : `<p style="color:#aab6cc">Nessun evento della linea del tempo vicino a questa data.</p>`}</div>
@@ -1897,17 +1748,13 @@ function selectHist(f, fly) {
   $("#cx").onclick = closeCard;
   $("#ccard").querySelectorAll("[data-ev]").forEach(b => b.onclick = () => {
     const e = EV.find(v => v.i === +b.dataset.ev);
-    if (!active.has(e.l)) setLanes(D.lanes.map(l => l.id));
     go("storia"); setTimeout(() => select(e, true), 60);
   });
 }
 function closeCard() { csel = null; hsel = null; $("#ccard").classList.remove("on"); refresh(); }
 $("#regs").innerHTML = `<button class="chip" id="rnd">Paese a caso</button><button class="chip" id="colors">Colori</button>` + Object.keys(REGV).map(r => `<button class="chip" data-r="${r}">${r}</button>`).join("");
-$("#years").innerHTML = HY.map(y => `<button class="chip" data-y="${y}">${fmtY(y)}</button>`).join("");
 $("#gzin").onclick = () => gZoomBy(0.6);
 $("#gzout").onclick = () => gZoomBy(1.6);
-$("#years").addEventListener("click", e => { const b = e.target.closest("[data-y]"); if (b && G) { closeCard(); loadYear(+b.dataset.y); } });
-document.querySelectorAll("[data-gm]").forEach(b => b.onclick = () => setMode(b.dataset.gm));
 $("#regs").addEventListener("click", e => {
   if (e.target.closest("#colors")) { colorMode = !colorMode; e.target.closest("#colors").classList.toggle("on", colorMode); return refresh(); }
   if (e.target.closest("#rnd")) { if (!feats.length) return; const pool = feats.filter(f => D.countries[f.m.a2]); return selectCountry(pool[Math.floor(Math.random() * pool.length)]); }
@@ -2139,7 +1986,7 @@ function renderPaese() {
 }
 $("#paesebox").addEventListener("click", e => {
   const hy = e.target.closest("[data-hy]");
-  if (hy) { pendingHist = +hy.dataset.hy; go("mondo"); if (G) setMode("hist", pendingHist); return; }
+  if (hy) { openGlobeYear(+hy.dataset.hy); return; }
   const ev = e.target.closest("[data-ev]");
   if (ev) { const x = EV.find(v => v.i === +ev.dataset.ev); if (!active.has(x.l)) setLanes(D.lanes.map(l => l.id)); go("storia"); setTimeout(() => select(x, true), 60); }
 });
@@ -2198,7 +2045,7 @@ async function renderGeo() {
       <p class="gpnote">Situazione aggiornata a ${esc(D.geoUpd)}. I numeri sulle vittime vengono da fonti ufficiali e organizzazioni internazionali e possono essere contestati dalle parti in conflitto.</p></div>`;
     $("#gpback").onclick = () => { gpSel = null; renderGeo(); $("#v-geopolitica").scrollTop = 0; };
     const cb = $("#gpcmp"); if (cb) cb.onclick = () => { cmpSel = g.c.slice(0, 3); cmpPair = null; cmpType = null; go("storia"); setTimeout(cmpOpen, 50); };
-    $("#gptl").onclick = () => { go("storia"); setTimeout(() => { const y = g.h[g.h.length - 1][0], ev = EV.filter(e => e.y <= 2026).sort((a, b) => Math.abs(a.y - y) - Math.abs(b.y - y))[0]; if (ev) { if (!active.has(ev.l)) setLanes(D.lanes.map(l => l.id)); tlResize(); const f = fit(Math.max(-3000, g.h[0][0]), 2026); animTo(f.u, f.k); sel = ev; renderDetail(); } }, 80); };
+    $("#gptl").onclick = () => { go("storia"); setTimeout(() => { const y = g.h[g.h.length - 1][0], ev = EV.filter(e => e.y <= 2026).sort((a, b) => Math.abs(a.y - y) - Math.abs(b.y - y))[0]; if (ev) select(ev, true); }, 80); };
   }
   hydrate(box);
 }
