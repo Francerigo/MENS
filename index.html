@@ -325,6 +325,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .ans button{min-height:54px;border-radius:16px;background:var(--card);padding:12px 16px;text-align:start;font-weight:500;border:2px solid transparent}
 .ans button.ok{border-color:var(--sci);background:color-mix(in srgb,var(--sci) 16%,var(--card))}
 .ans button.no{border-color:var(--cin);background:color-mix(in srgb,var(--cin) 14%,var(--card))}
+.qflag{display:block;width:min(230px,72%);aspect-ratio:4/3;object-fit:contain;margin:18px auto 4px;border-radius:8px;box-shadow:0 0 0 1px rgba(0,0,0,.18),0 8px 22px rgba(0,0,0,.25)}
+.ans.fl{grid-template-columns:1fr 1fr}
+.ans.fl button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;text-align:center}
+.ans.fl img{width:100%;max-width:150px;aspect-ratio:4/3;object-fit:contain;border-radius:6px;box-shadow:0 0 0 1px var(--line)}
+.ans.fl .fn{font-size:13px;line-height:1.25}
+.ans.fl .fn:empty{display:none}
+.qsub{font-size:15px;font-weight:600;margin-top:10px}
 .expl{margin-top:14px;padding:14px 16px;border-radius:16px;background:var(--card);display:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:25px;background:var(--ink);color:var(--bg);font-weight:600;margin-top:16px}
 .score{font-family:Sora,Inter,sans-serif;font-weight:700;font-size:72px;line-height:1}
@@ -625,7 +632,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-7 8 7v9a1 1 0 0 1-1 1h-5v-6h-4v6H5a1 1 0 0 1-1-1z"/></symbol>
-  <symbol id="i-time" viewBox="0 0 24 24"><path d="M3 12h18M6 8v8M11 6v12M16 9v6M20 10v4"/></symbol>
+  <symbol id="i-flag" viewBox="0 0 24 24"><path d="M5 21V4M5 4h12l-2.5 4L17 12H5"/></symbol><symbol id="i-time" viewBox="0 0 24 24"><path d="M3 12h18M6 8v8M11 6v12M16 9v6M20 10v4"/></symbol>
   <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3.2 3 14.8 0 18M12 3c-3 3.2-3 14.8 0 18"/></symbol>
   <symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.5v.01"/></symbol>
   <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
@@ -954,6 +961,7 @@ if (LANG !== "it") {
   trEl(document.body);
 }
 const D = window.MENS;
+{ const fix = { de: { 80: "Quecksilber" }, zh: { 7: "氮", 8: "氧", 80: "汞" }, ar: { 80: "الزئبق" } }[LANG]; if (fix) D.elements.forEach(e => { if (fix[e.z]) e.n = fix[e.z]; }); }
 const $ = s => document.querySelector(s);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const store = { get(k, d) { try { const v = localStorage.getItem("mens-" + k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }, set(k, v) { try { localStorage.setItem("mens-" + k, JSON.stringify(v)); } catch (e) {} } };
@@ -2082,6 +2090,176 @@ let Q = null, qdiff = store.get("qdiff", "2");
 const DIFF = [["1", "Facile", [1, 0, 0], "Domande che quasi tutti conoscono: ottime per iniziare."], ["2", "Media", [1, 1, 0], "Il livello di una buona cultura generale."], ["3", "Difficile", [1, 1, 1], "Per chi vuole mettersi davvero alla prova."], ["rnd", "Casuale", [1, 0, 1], "Ogni domanda ha un livello a sorpresa: facile, media o difficile."]];
 const LVN = { 1: "Facile", 2: "Media", 3: "Difficile" };
 const capLevel = m => (m.r === "Europa" && m.area >= 40000) || m.area >= 1500000 ? 1 : (m.r !== "Europa" && m.area < 60000) || (m.r === "Europa" && m.area < 10000) ? 3 : 2;
+/* ---------- domande generate dai contenuti dell'app ----------
+   Ogni generatore riceve il livello (1, 2, 3) e restituisce { c, d, q, a: [giusta, 3 sbagliate], x, k } oppure null.
+   Le risposte sbagliate sono scelte vicine a quella giusta (stessa area, stessa epoca, stessa famiglia),
+   così non si indovina per esclusione. k identifica la domanda per non ripeterla. */
+const IT = window.MENS_IT || D, NOW_Y = new Date().getFullYear();
+const T = (s, v) => tr(s, v);
+const rnd = a => a[Math.floor(Math.random() * a.length)];
+const nrm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\p{L}\p{N}]+/gu, "");
+/* sceglie n elementi diversi (per testo) dai gruppi, in ordine di priorità */
+const pickD = (right, pools, n, txt) => { txt = txt || (x => x); const out = [], got = new Set([nrm(txt(right))]); for (const p of pools) for (const o of shuffle(p || [])) { if (out.length >= n) return out; const t = nrm(txt(o)); if (t && !got.has(t)) { got.add(t); out.push(o); } } return out.length >= n ? out : null; };
+const byNear = (arr, v, f) => arr.slice().sort((x, y) => Math.abs(f(x) - v) - Math.abs(f(y) - v));
+const nfmt = v => (+v).toLocaleString(NUMLOC);
+/* toglie le virgolette già presenti in un titolo, perché le aggiunge il testo della domanda */
+const qt = s => { s = String(s).trim(); if (/^[«《“„"]/.test(s) && /[»》”“"]$/.test(s) && !/^《[^》]*》./.test(s)) s = s.slice(1, -1).trim(); else if (/^《[^》]*》$/.test(s)) s = s.slice(1, -1);
+  return LANG === "de" ? s.replace(/„([^„“]+)“/g, "‚$1‘") : LANG === "en" ? s.replace(/“([^“”]+)”/g, "‘$1’") : LANG === "zh" ? s.replace(/“([^“”]+)”/g, "「$1」") : s.replace(/«\s?([^«»]+?)\s?»/g, "“$1”"); };
+/* anni vicini a quello giusto: più il livello è alto, più sono vicini */
+const yearOpts = (y, d) => {
+  const sc = y >= 1800 ? 1 : y >= 1400 ? 2 : y >= 500 ? 5 : y >= -500 ? 10 : 50;
+  const [lo, hi] = (d === 1 ? [15, 60] : d === 2 ? [4, 15] : [1, 4]).map(v => v * sc), out = [y];
+  for (let g = 0; out.length < 4 && g < 300; g++) {
+    const v = y + (lo + Math.floor(Math.random() * (hi - lo + 1))) * (Math.random() < .5 ? -1 : 1);
+    if (v > NOW_Y || v === 0 || out.some(o => Math.abs(o - v) < Math.max(1, lo * .8))) continue; out.push(v);
+  }
+  return out.length === 4 ? out.map(fmtY) : null;
+};
+const mk = (c, d, k, q, right, wrong, x, more) => wrong && wrong.length >= 3 ? Object.assign({ c, d, k, q: String(q).replace(/《《/g, "《").replace(/》》/g, "》"), a: [right, ...wrong.slice(0, 3)], x: x || "" }, more || {}) : null;
+
+/* ---- storia: date ed eventi ---- */
+const EVX = D.events.map((e, i) => ({ y: e.y, t: e.t, d: e.d, p: e.p, ok: !IT.events[i].w && e.y > -3500 && !String(e.t).includes(String(Math.abs(e.y))), i }));
+const RELQ = D.rel.map((r, i) => ({ y: r.y, t: r.t, d: r.d, ok: r.y > -3000 && !String(r.t).includes(String(Math.abs(r.y))), i }));
+const SCX = []; D.sciStories.forEach((s, i) => s.m.forEach((m, j) => SCX.push({ y: m[0], t: m[2], d: m[3], ok: String(IT.sciStories[i].m[j][1]) === String(m[0]) && !String(m[2]).includes(String(m[0])), k: i + "." + j })));
+const qYear = (c, pool, key) => Object.assign(d => {
+  const e = rnd(pool.filter(e => e.ok && (d === 3 || !e.p || e.p <= 2))); if (!e) return null;
+  const o = yearOpts(e.y, d); return o && mk(c, d, key + e.i + (e.k || ""), T("«{t}»: in che anno?", { t: qt(e.t) }), o[0], o.slice(1), e.d);
+}, { fam: "year" });
+const qFirst = (c, pool, key, tpl) => d => {
+  const P = pool.filter(e => (d === 3 || !e.p || e.p <= 2) && e.y > -3500), a = rnd(P); if (!a) return null;
+  const [lo, hi] = d === 1 ? [250, 3000] : d === 2 ? [25, 250] : [2, 30];
+  const set = [a]; for (const e of shuffle(P)) { if (set.length >= 4) break; if (set.every(s => Math.abs(s.y - e.y) >= lo && nrm(s.t) !== nrm(e.t)) && Math.abs(e.y - a.y) <= hi * 2) set.push(e); }
+  if (set.length < 4) return null; set.sort((x, y) => x.y - y.y);
+  return mk(c, d, key + set.map(s => s.y).join(","), T(tpl || "Quale di questi eventi è avvenuto per primo?"), set[0].t, set.slice(1).map(s => s.t), set.map(s => fmtY(s.y) + " · " + s.t).join("\n"));
+};
+/* ---- geografia: paesi ---- */
+let QW = null; /* paesi di world.json, caricati all'inizio della partita */
+const FLAGSIM = ["ID MC PL SG", "RO TD AD MD", "IT IE CI MX", "NL LU RU HR SI SK RS PY FR", "SE NO DK FI IS", "EG IQ SY YE SD JO PS AE KW", "GH SN ML GN CM BJ BF ET", "US LR MY", "AU NZ FJ TV", "AR NI HN SV GT UY", "AT LV LB PE CA", "DE BE UG", "TR TN PK DZ MV AZ", "CO EC VE", "VN CN MA KP", "HU BG LT IR TJ", "CU CL PR", "JP BD PW LA", "NE IN", "KE MW SS", "CH DK GE TO", "SA PK DZ", "BH QA", "HT LI", "CZ PH", "SO VN", "GR UY IL"].map(s => s.split(" "));
+const famous = m => capLevel(m) <= 2, NOCAP = ["IL", "PS"]; /* capitali contese: niente domande */
+/* territori e stati non riconosciuti da tutti: fuori dai quiz sui paesi */
+const NOQ = ["TW", "HK", "MO", "GL", "NC", "PR", "FK", "TF", "EH", "XK", "AQ"];
+const cLevel = m => capLevel(m);
+const geoPools = (m, d, all) => { const sub = all.filter(o => o !== m && o.sr === m.sr), reg = all.filter(o => o !== m && o.r === m.r); return d === 3 ? [sub, reg] : d === 2 ? [sub.filter(famous), reg.filter(famous), sub, reg] : [reg.filter(famous), reg]; };
+const giveaway = (a, b) => { a = nrm(a); b = nrm(b); return a.slice(0, 5) === b.slice(0, 5) || a.includes(b) || b.includes(a); };
+const qCap = d => { if (!QW) return null; const all = QW.filter(m => m.cap && !NOCAP.includes(m.a2)), m = rnd(all.filter(m => cLevel(m) === d && !giveaway(m.n, m.cap))); if (!m) return null;
+  return mk("geografia", d, "cap:" + m.a2, T("{n}: qual è la capitale?", { n: m.n }), m.cap, pickD(m, geoPools(m, d, all), 3, o => o.cap)?.map(o => o.cap), m.n + " · " + (m.srD || m.sr || m.rD || m.r)); };
+const qCapR = d => { if (!QW) return null; const all = QW.filter(m => m.cap && !NOCAP.includes(m.a2)), m = rnd(all.filter(m => cLevel(m) === d && !giveaway(m.n, m.cap))); if (!m) return null;
+  return mk("geografia", d, "capr:" + m.a2, T("{c} è la capitale di quale paese?", { c: m.cap }), m.n, pickD(m, geoPools(m, d, all).map(p => p.filter(o => nrm(o.cap) !== nrm(m.cap))), 3, o => o.n)?.map(o => o.n), m.n + " · " + (m.srD || m.sr || m.rD || m.r)); };
+const simOf = m => { const g = FLAGSIM.find(g => g.includes(m.a2)); return g ? QW.filter(o => o !== m && g.includes(o.a2)) : []; };
+const qFlag = d => { if (!QW) return null; const all = QW, m = rnd(all.filter(m => cLevel(m) === d || (d === 3 && simOf(m).length >= 2))); if (!m) return null;
+  const pools = d === 3 ? [simOf(m), ...geoPools(m, 3, all)] : d === 2 ? [simOf(m).filter(famous), ...geoPools(m, 2, all)] : geoPools(m, 1, all);
+  return mk("geografia", d, "flag:" + m.a2, T("Di quale paese è questa bandiera?"), m.n, pickD(m, pools, 3, o => o.n)?.map(o => o.n), m.n + (m.cap ? " · " + m.cap : ""), { img: "img/flags/" + m.a2.toLowerCase() + ".svg" }); };
+const qFlagR = d => { if (!QW) return null; const all = QW, m = rnd(all.filter(m => cLevel(m) === d || (d === 3 && simOf(m).length >= 2))); if (!m) return null;
+  const pools = d === 3 ? [simOf(m), ...geoPools(m, 3, all)] : d === 2 ? [simOf(m), ...geoPools(m, 2, all)] : geoPools(m, 1, all), w = pickD(m, pools, 3, o => o.a2);
+  return mk("geografia", d, "flagr:" + m.a2, T("Trova la bandiera: {n}", { n: m.n }), m.a2, w && w.map(o => o.a2), m.cap ? m.n + " · " + m.cap : "", { flags: 1, ax: m.n, names: w ? Object.fromEntries([m, ...w].map(o => [o.a2, o.n])) : {} }); };
+const qArea = d => { if (!QW) return null; const [lo, hi] = d === 1 ? [2.5, 1e9] : d === 2 ? [1.3, 2.5] : [1.04, 1.3];
+  for (let g = 0; g < 40; g++) { const m = rnd(QW.filter(o => o.r !== "Antartide" && o.area > 5000)); const c = shuffle(QW.filter(o => o !== m && o.r === m.r && m.area / o.area >= lo && m.area / o.area <= hi && (d === 3 || famous(o))));
+    if (c.length < 3) continue; const w = c.slice(0, 3), all = [m, ...w].sort((x, y) => y.area - x.area);
+    return mk("geografia", d, "area:" + m.a2 + w.map(o => o.a2).join(""), T("Quale di questi paesi è il più esteso?"), m.n, w.map(o => o.n), all.map(o => o.n + ": " + nfmt(Math.round(o.area)) + " km²").join("\n")); } return null; };
+/* continente: solo al livello facile e solo per paesi che stanno chiaramente in un continente */
+const AMBI = ["RU", "TR", "EG", "KZ", "GE", "AM", "AZ", "CY", "PA", "IS", "TT", "ID", "PG", "TL"];
+const qRegion = d => { if (!QW || d !== 1) return null; const all = QW.filter(o => !AMBI.includes(o.a2)), m = rnd(all.filter(o => cLevel(o) >= 2)), rs = [...new Set(all.map(o => o.r))].filter(r => r !== m.r);
+  return mk("geografia", 1, "reg:" + m.a2, T("{n}: in quale continente si trova?", { n: m.n }), m.rD || m.r, shuffle(rs).slice(0, 3).map(r => tr(r)), m.n + (m.cap ? " · " + m.cap : "")); };
+/* ---- scienza ---- */
+const EL1 = [1, 2, 6, 7, 8, 10, 13, 14, 17, 20, 28, 92], EL2 = [11, 12, 15, 16, 18, 19, 24, 25, 26, 27, 29, 30, 47, 50, 53, 78, 79, 80, 82, 86, 88, 94];
+const elLv = z => EL1.includes(z) ? 1 : EL2.includes(z) ? 2 : 3;
+const ELS = D.elements.filter(e => e.z <= 100);
+const qSym = d => { const e = rnd(ELS.filter(e => elLv(e.z) === d)); const f = e.sym[0], n0 = nrm(e.n)[0].toUpperCase();
+  const nm = nrm(e.n), like = o => o.sym.length > 1 && nm.includes(o.sym[1].toLowerCase()) && (o.sym[0] === f || o.sym[0] === n0);
+  const w = pickD(e, [ELS.filter(o => o !== e && o.sym[0] === f && elLv(o.z) <= Math.max(2, d)), ELS.filter(o => o !== e && like(o)), ELS.filter(o => o !== e && o.sym[0] === n0), ELS.filter(o => o !== e && o.sym[0] === f), ELS.filter(o => o !== e && e.sym.length > 1 && o.sym[1] === e.sym[1]), ELS.filter(o => elLv(o.z) <= 2)], 3, o => o.sym);
+  return mk("scienza", d, "sym:" + e.z, T("{n}: qual è il simbolo chimico?", { n: e.n }), e.sym, w && w.map(o => o.sym), D.elFacts[e.z] || ""); };
+const qSymR = d => { const e = rnd(ELS.filter(e => elLv(e.z) === d)); const f = e.sym[0];
+  const w = pickD(e, [ELS.filter(o => o !== e && nrm(o.n)[0] === f.toLowerCase() && elLv(o.z) <= Math.max(2, d)), ELS.filter(o => o !== e && o.sym[0] === f), ELS.filter(o => elLv(o.z) <= 2)], 3, o => o.n);
+  return mk("scienza", d, "symr:" + e.z, T("Quale elemento ha il simbolo {s}?", { s: e.sym }), e.n, w && w.map(o => o.n), D.elFacts[e.z] || ""); };
+const qFam = d => { const e = rnd(ELS.filter(e => elLv(e.z) === d || (d === 3 && elLv(e.z) === 2))), cats = Object.entries(D.elCats).filter(([k]) => k !== e.c);
+  return mk("scienza", d, "fam:" + e.z, T("{n}: a quale famiglia della tavola periodica appartiene?", { n: e.n }), D.elCats[e.c][0], shuffle(cats).slice(0, 3).map(c => c[1][0]), e.sym + " · " + T("numero atomico {z}", { z: e.z })); };
+const DSKIP = ["Sputnik 1, Unione Sovietica", "Progetto Genoma Umano", "CERN, Ginevra", "LIGO e Virgo", "Event Horizon Telescope", "Enrico Fermi, Chicago"];
+const DISC = D.discoveries.map((x, i) => ({ ...x, yy: parseInt(x.y), i })).filter(x => !DSKIP.includes(IT.discoveries[x.i].who));
+const DISC1 = ["Eliocentrismo", "Gravitazione universale", "Evoluzione per selezione naturale", "Relatività", "Penicillina", "Tavola periodica", "La pila elettrica", "Le lune di Giove"];
+const qDisc = d => { const lv = x => DISC1.includes(IT.discoveries[x.i].n) ? 1 : x.yy < 1900 ? 2 : 3, x = rnd(DISC.filter(o => lv(o) === d || (d === 3 && lv(o) === 2))); if (!x) return null;
+  const sci = D.scientists.map(s => ({ who: s.n, yy: parseInt(String(s.y).replace(/\D+/g, " ").trim()) || 1900 }));
+  const ok = o => !String(x.who).split(/[\s,]+/).some(p => p.length > 3 && String(o.who).includes(p)), P = DISC.filter(ok), S = sci.filter(ok);
+  const w = pickD(x, d === 1 ? [P, S] : [byNear(P, x.yy, o => o.yy).slice(0, 8), byNear(S, x.yy, o => o.yy).slice(0, 6), P], 3, o => o.who);
+  return mk("scienza", d, "disc:" + x.i, T("A chi dobbiamo questa scoperta: «{n}»?", { n: qt(x.n) }), x.who, w && w.map(o => o.who), fmtY(x.yy) + " · " + x.d); };
+const PLQ = [["Quale di questi pianeti è il più vicino al Sole?", p => -parseFloat(String(IT.planets[p].d).replace(",", "."))], ["Quale di questi pianeti è il più lontano dal Sole?", p => parseFloat(String(IT.planets[p].d).replace(",", "."))], ["Quale di questi pianeti è il più grande?", p => IT.planets[p].r], ["Quale di questi pianeti è il più piccolo?", p => -IT.planets[p].r]];
+const qPlanet = d => { const pi = Math.floor(Math.random() * PLQ.length), [qq, f] = PLQ[pi], idx = [0, 1, 2, 3, 4, 5, 6, 7]; let set;
+  if (d === 3) { const s = Math.floor(Math.random() * 5); set = idx.slice(s, s + 4); } else set = shuffle(idx).slice(0, 4);
+  set.sort((x, y) => f(y) - f(x)); if (Math.abs(f(set[0]) - f(set[1])) < .05) return null;
+  return mk("scienza", d, "pl:" + pi + set.join(""), T(qq), D.planets[set[0]].n, set.slice(1).map(i => D.planets[i].n), set.map(i => D.planets[i].n + ": " + (qq.includes("Sole") ? D.planets[i].d : T("{v} volte la Terra", { v: nfmt(D.planets[i].r) }))).join("\n")); };
+/* ---- cinema e musica ---- */
+const FILM1 = ["Tempi moderni", "Lo squalo", "Guerre stellari", "Pulp Fiction", "Toy Story", "La vita è bella", "Il padrino", "Ritorno al futuro", "Il Signore degli Anelli: Il ritorno del re", "Matrix", "Oppenheimer", "Psycho", "La dolce vita", "Nuovo Cinema Paradiso"];
+const FILMS = D.mustWatch.map((f, i) => ({ t: f[0], y: f[1], who: f[2], i, lv: FILM1.includes(IT.mustWatch[i][0]) ? 1 : f[1] < 1960 ? 3 : 2 }));
+const DIRS = [...new Set([...FILMS.map(f => f.who), ...D.directors.map(x => x.n)])].map(n => ({ who: n, y: (FILMS.find(f => f.who === n) || { y: 1970 }).y }));
+const qDir = d => { const f = rnd(FILMS.filter(o => o.lv === d || (d === 3 && o.lv === 2))); if (!f) return null;
+  const w = pickD(f, d === 1 ? [DIRS] : [byNear(DIRS, f.y, o => o.y).slice(0, 7), DIRS], 3, o => o.who);
+  return mk("cinema", d, "dir:" + f.i, T("Chi ha diretto «{t}»?", { t: qt(f.t) }), f.who, w && w.map(o => o.who), f.t + " · " + f.y); };
+const qFilmY = d => { const f = rnd(FILMS.filter(o => o.lv <= d)); const sc = d === 1 ? [8, 20] : d === 2 ? [3, 7] : [1, 3], out = [f.y];
+  for (let g = 0; out.length < 4 && g < 200; g++) { const v = f.y + (sc[0] + Math.floor(Math.random() * (sc[1] - sc[0] + 1))) * (Math.random() < .5 ? -1 : 1); if (v <= NOW_Y && v >= 1895 && out.every(o => Math.abs(o - v) >= sc[0])) out.push(v); }
+  return out.length === 4 && mk("cinema", d, "fy:" + f.i, T("In che anno è uscito «{t}»?", { t: qt(f.t) }), String(f.y), out.slice(1).map(String), f.t + " · " + f.who); };
+const splitK = (s, si) => { const a = String(IT.directors[si].k).split(/\s*;\s*|\s*,\s*/), b = /^《.*》$/.test(s) ? String(s).match(/《[^》]+》/g) || [] : String(s).split(/\s*[;；]\s*|\s*[,，،、]\s*/); return a.length === b.length && !String(IT.directors[si].k).includes(";") ? b : null; };
+const DFILMS = D.directors.map((x, i) => ({ n: x.n, k: splitK(x.k, i) })).filter(x => x.k);
+const qDirFilm = d => { if (DFILMS.length < 3) return null; const x = rnd(DFILMS), right = rnd(x.k), oth = DFILMS.filter(o => o !== x).flatMap(o => o.k.map(t => ({ t }))), w = pickD({ t: right }, [oth], 3, o => o.t);
+  return mk("cinema", Math.max(2, d), "dk:" + nrm(right), T("Quale di questi film è di {n}?", { n: x.n }), right, w && w.map(o => o.t), x.n + ": " + x.k.join(", ")); };
+const qMusic = d => { const L = D.music, i = Math.floor(Math.random() * L.length), x = L[i];
+  const near = L.filter((o, j) => j !== i && Math.abs(j - i) <= (d === 3 ? 2 : 4)), w = pickD(x, d === 1 ? [L.filter((o, j) => Math.abs(j - i) > 2)] : [near, L.filter(o => o !== x)], 3, o => o.n);
+  return mk("cinema", d, "mus:" + i, T("A quale stagione della musica appartengono questi nomi: {w}?", { w: x.who }), x.n, w && w.map(o => o.n), x.y + " · " + x.d); };
+/* ---- arte e lettere ---- */
+const BOOK1 = ["Iliade e Odissea", "Divina Commedia", "I promessi sposi", "Romeo e Giulietta", "Don Chisciotte", "Le avventure di Pinocchio", "Harry Potter e la pietra filosofale", "Orgoglio e pregiudizio", "Guerra e pace", "1984", "Il nome della rosa", "Decameron", "Il Principe"];
+const BOOKS = D.books.map((b, i) => ({ ...b, i, lv: BOOK1.includes(IT.books[i].t) ? 1 : b.n < 1900 ? 2 : 3 }));
+const AUTH = [...new Map(BOOKS.map(b => [b.a, b])).values()];
+const qBook = d => { const b = rnd(BOOKS.filter(o => o.lv === d || (d === 3 && o.lv === 2))); if (!b) return null;
+  const w = pickD(b, d === 1 ? [AUTH.filter(o => Math.abs(o.n - b.n) > 150), AUTH] : d === 2 ? [AUTH.filter(o => Math.abs(o.n - b.n) <= 200), AUTH] : [byNear(AUTH, b.n, o => o.n).slice(0, 6), AUTH], 3, o => o.a);
+  return mk("arte", d, "book:" + b.i, T("Chi ha scritto «{t}»?", { t: qt(b.t) }), b.a, w && w.map(o => o.a), b.y + " · " + b.d); };
+const qBookFirst = d => { const [lo, hi] = d === 1 ? [200, 3000] : d === 2 ? [40, 400] : [4, 60], a = rnd(BOOKS); const set = [a];
+  for (const b of shuffle(BOOKS)) { if (set.length >= 4) break; if (set.every(s => Math.abs(s.n - b.n) >= lo && nrm(s.t) !== nrm(b.t) && s.a !== b.a) && Math.abs(b.n - a.n) <= hi * 2) set.push(b); }
+  if (set.length < 4) return null; set.sort((x, y) => x.n - y.n);
+  return mk("arte", d, "bf:" + set.map(s => s.i).join(","), T("Quale di questi libri è stato scritto prima?"), set[0].t, set.slice(1).map(s => s.t), set.map(s => s.y + " · " + s.a + ", " + s.t).join("\n")); };
+const WORK1 = ["Gioconda", "Ultima cena", "Nascita di Venere", "David", "Volta della Cappella Sistina", "Notte stellata", "Guernica", "La persistenza della memoria"];
+const WORKS = D.works.map((w, i) => ({ ...w, i, yy: parseInt(String(IT.works[i].y).replace(/\D+/g, " ").trim()) || 1500, lv: WORK1.includes(IT.works[i].t) ? 1 : 2 }));
+const fk = s => nrm(String(s).split(" ")[0]);
+WORKS.forEach(w => w.k = fk(IT.works[w.i].a));
+const ARTS = [...new Map([...D.artists.map((x, i) => [fk(IT.artists[i].n), { a: x.n, k: fk(IT.artists[i].n), yy: parseInt(String(IT.artists[i].y).replace(/\D+/g, " ").trim()) || 1500 }]), ...WORKS.map(w => [w.k, { a: w.a, k: w.k, yy: w.yy }])]).values()];
+const qWork = d => { const x = rnd(WORKS.filter(o => o.lv === Math.min(2, d))), A = ARTS.filter(o => o.k !== x.k); const w = pickD(x, d === 1 ? [A] : [byNear(A, x.yy, o => o.yy).slice(0, d === 3 ? 5 : 8), A], 3, o => o.a);
+  return mk("arte", d, "work:" + x.i, T("Chi ha realizzato «{t}»?", { t: qt(x.t) }), x.a, w && w.map(o => o.a), x.y + " · " + x.w); };
+const city = s => String(s).split(",").pop().trim();
+const qWhere = d => { const x = rnd(WORKS.filter(o => d > 1 || o.lv === 1)); const P = [...new Map(WORKS.map(o => [o.w, o])).values()].filter(o => o.w !== x.w);
+  const w = pickD(x, d === 3 ? [P.filter(o => city(o.w) === city(x.w)), P] : d === 2 ? [P.filter(o => city(o.w) !== city(x.w))] : [P.filter(o => city(o.w) !== city(x.w))], 3, o => o.w);
+  return mk("arte", d, "where:" + x.i, T("«{t}»: dove si trova?", { t: qt(x.t) }), x.w, w && w.map(o => o.w), x.a + " · " + x.y); };
+const qMov = (L, tpl, key) => d => { const i = Math.floor(Math.random() * L.length), x = L[i];
+  const w = pickD(x, d === 1 ? [L.filter((o, j) => Math.abs(j - i) > 2), L] : [L.filter((o, j) => j !== i && Math.abs(j - i) <= (d === 3 ? 2 : 4)), L.filter(o => o !== x)], 3, o => o.n);
+  return mk("arte", d, key + i, T(tpl, { w: x.who }), x.n, w && w.map(o => o.n), x.y + " · " + x.d); };
+const qArtMov = qMov(D.art.slice(8), "A quale corrente artistica appartengono questi nomi: {w}?", "am:");
+const qLitMov = qMov(D.movements, "A quale corrente letteraria appartengono questi nomi: {w}?", "lm:");
+
+const GEN = {
+  storia: [qYear("storia", EVX, "ev:"), qYear("storia", EVX, "ev:"), qFirst("storia", EVX.filter(e => e.y > -3500), "evf:"), qYear("storia", RELQ, "rel:")],
+  geografia: [qCap, qCapR, qFlag, qFlagR, qArea, qRegion],
+  scienza: [qSym, qSymR, qFam, qDisc, qPlanet, qYear("scienza", SCX, "sc:"), qFirst("scienza", SCX, "scf:", "Quale di queste tappe della scienza è arrivata prima?")],
+  cinema: [qDir, qFilmY, qDirFilm, qMusic],
+  arte: [qBook, qBookFirst, qWork, qWhere, qArtMov, qLitMov]
+};
+const SPECIAL = {
+  cap: [qCap, qCap, qCapR], flag: [qFlag, qFlag, qFlagR],
+  date: [qYear("storia", EVX, "ev:"), qYear("storia", EVX, "ev:"), qFirst("storia", EVX, "evf:"), qYear("storia", RELQ, "rel:"), qYear("scienza", SCX, "sc:"), qBookFirst, qFilmY],
+  el: [qSym, qSymR, qFam], opere: [qBook, qWork, qWhere, qDir, qDirFilm, qMusic, qArtMov, qLitMov, qBookFirst]
+};
+/* n domande diverse: mai la stessa risposta due volte, prima quelle non viste di recente, e ogni tipo al massimo una volta nelle partite per materia */
+// famiglie di generatori: in una partita per materia, al massimo una domanda per tipo (es. un solo simbolo chimico)
+const FAMS = new Map([[qSym, "el"], [qSymR, "el"], [qFam, "el"], [qCap, "cap"], [qCapR, "cap"], [qFlag, "flag"], [qFlagR, "flag"], [qBook, "book"], [qBookFirst, "book"], [qWork, "work"], [qWhere, "work"], [qDir, "dir"], [qDirFilm, "dir"]]);
+const famOf = f => FAMS.get(f) || f.fam || f;
+const genList = (gens, n, seen, used) => {
+  const out = [], cnt = new Map(), small = n <= 4, key = small ? famOf : (f => f);
+  const lim = small ? Math.max(1, Math.ceil(n / new Set(gens.map(famOf)).size)) : 7;
+  for (let g = 0; out.length < n && g < n * 60; g++) {
+    const d = qdiff === "rnd" ? 1 + Math.floor(Math.random() * 3) : +qdiff, f = rnd(gens); let q = null;
+    if ((cnt.get(key(f)) || 0) >= lim && g < n * 30) continue;
+    try { q = f(d); } catch (e) { q = null; }
+    if (!q || used.has(q.k) || used.has(nrm(q.a[0]) + q.c) || (g < n * 40 && seen.has(q.k))) continue;
+    used.add(q.k); used.add(nrm(q.a[0]) + q.c); cnt.set(key(f), (cnt.get(key(f)) || 0) + 1); out.push(q);
+  }
+  return out;
+};
+const QSPEC = [["cap", "i-globe", "var(--geo)", "Capitali del mondo", "Oltre 170 paesi, anche al contrario"], ["flag", "i-flag", "var(--geo)", "Bandiere", "Riconosci la bandiera o trovala tra quattro"], ["date", "i-time", "var(--storia)", "Date della storia", "In che anno? Che cosa è successo prima?"], ["el", "i-atom", "var(--sci)", "Elementi chimici", "Simboli e famiglie della tavola periodica"], ["opere", "i-brush", "var(--arte)", "Autori e capolavori", "Libri, quadri, film e musica"]];
 function quizHome() {
   const p = prog(), tot = CATS.reduce((s, c) => s + Math.min(10, p[c.id] || 0), 0), live = Q && Q.i < Q.list.length;
   $("#quizbox").innerHTML = `<h1>Quiz</h1><p class="mut" style="margin-top:6px">Una sezione a parte per verificare cosa hai imparato esplorando. Ogni risposta giusta riempie lo spicchio della sua materia.</p>
@@ -2090,8 +2268,10 @@ function quizHome() {
     ${live ? `<button class="mode qresume" id="qresume" style="--c:var(--ink)"><span class="sw" style="color:var(--bg)"><svg class="ico"><use href="#i-quiz"/></svg></span><span><b>Riprendi la partita</b><small>Domanda ${Q.i + 1} di ${Q.list.length}</small></span></button>` : ""}
     <div class="diffbox"><h3>Difficoltà</h3><div class="diff" role="radiogroup" aria-label="Difficoltà">${DIFF.map(([k, n, dots]) => `<button role="radio" aria-checked="${qdiff === k}" class="${qdiff === k ? "on" : ""}" data-qd="${k}"><i>${dots.map(f => `<b class="${f ? "f" : ""}"></b>`).join("")}</i>${n}</button>`).join("")}</div><p class="diffnote">${esc(DIFF.find(d => d[0] === qdiff)[3])}</p></div>
     <button class="mode" data-m="mix" style="--c:var(--ink)"><span class="sw" style="color:var(--bg)"><svg class="ico"><use href="#i-quiz"/></svg></span><span><b>Partita mista</b><small>10 domande da tutte le materie</small></span></button>
-    <button class="mode" data-m="cap" style="--c:var(--geo)"><span class="sw"><svg class="ico"><use href="#i-globe"/></svg></span><span><b>Capitali del mondo</b><small>10 domande su oltre 170 paesi</small></span></button>
-    ${CATS.map(c => `<button class="mode" data-m="${c.id}" style="--c:${c.c}"><span class="sw"><svg class="ico"><use href="#${ICON[c.id]}"/></svg></span><span><b>${esc(c.n)}</b><small>${D.quiz.filter(q => q.c === c.id && (qdiff === "rnd" || q.d === +qdiff)).length} domande${qdiff === "rnd" ? " di ogni livello" : ""}</small></span></button>`).join("")}
+    <h3 class="qsub">Per materia</h3>
+    ${CATS.map(c => `<button class="mode" data-m="${c.id}" style="--c:${c.c}"><span class="sw"><svg class="ico"><use href="#${ICON[c.id]}"/></svg></span><span><b>${esc(c.n)}</b><small>${esc(T("{n} domande scelte e altre sempre nuove", { n: D.quiz.filter(q => q.c === c.id && (qdiff === "rnd" || q.d === +qdiff)).length }))}</small></span></button>`).join("")}
+    <h3 class="qsub">Sfide a tema</h3>
+    ${QSPEC.map(([m, ic, c, n, s]) => `<button class="mode" data-m="${m}" style="--c:${c}"><span class="sw"><svg class="ico"><use href="#${ic}"/></svg></span><span><b>${esc(n)}</b><small>${esc(s)}</small></span></button>`).join("")}
   </div></div>`;
   drawWheel($("#bigwheel"), true);
 }
@@ -2106,25 +2286,27 @@ $("#quizbox").addEventListener("click", e => {
   if (e.target.closest("#qagain")) startQuiz(Q.mode);
 });
 async function startQuiz(mode) {
-  let list;
-  if (mode === "cap") {
+  const seen = new Set(store.get("qseen", [])), used = new Set();
+  if (!QW && ["cap", "flag", "geografia", "mix"].includes(mode)) {
     $("#quizbox").innerHTML = `<p class="mut">Carico i paesi&hellip;</p>`;
-    try {
-      const w = await loadWorld(), all = Object.values(w.meta).filter(m => m.cap && m.r !== "Antartide");
-      const pool = qdiff === "rnd" ? all : all.filter(m => capLevel(m) === +qdiff);
-      list = shuffle(pool).slice(0, 10).map(m => {
-        const d = capLevel(m), sub = all.filter(o => o !== m && o.sr === m.sr), reg = all.filter(o => o !== m && o.r === m.r), oth = all.filter(o => o !== m && o.r !== m.r);
-        const src = d === 1 ? oth : d === 3 && sub.length >= 3 ? sub : reg.length >= 3 ? reg : all.filter(o => o !== m);
-        return { c: "geografia", d, q: `Qual è la capitale di ${m.n}?`, a: [m.cap, ...shuffle(src).slice(0, 3).map(o => o.cap)], x: `${m.n} · ${m.sr || m.r}` }; });
-    } catch (e) { $("#quizbox").innerHTML = `<p>Non riesco a caricare i paesi.</p><button class="btn" id="qhome">Torna ai quiz</button>`; Q = { list: [], i: 0, mode }; return; }
-  } else {
-    const base = (mode === "mix" ? D.quiz : D.quiz.filter(q => q.c === mode));
-    /* prima le domande non viste di recente, così le partite non si ripetono */
-    const seen = new Set(store.get("qseen", [])), fresh = a => shuffle(a).sort((x, y) => seen.has(x.q) - seen.has(y.q));
-    if (qdiff === "rnd") list = fresh(base).slice(0, 10);
-    else { const lv = base.filter(q => q.d === +qdiff); list = fresh(lv).slice(0, 10); if (list.length < 10) list = list.concat(fresh(base.filter(q => !list.includes(q) && Math.abs(q.d - +qdiff) === 1)).slice(0, 10 - list.length)); }
-    const now = list.map(q => q.q); store.set("qseen", [...seen].filter(t => !now.includes(t)).concat(now).slice(-400));
+    try { const w = await loadWorld(); QW = Object.values(w.meta).filter(m => m.r !== "Antartide" && /^[A-Z]{2}$/.test(m.a2) && !NOQ.includes(m.a2)); } catch (e) { QW = null; }
   }
+  let list;
+  if (SPECIAL[mode]) {
+    if ((mode === "cap" || mode === "flag") && !QW) { $("#quizbox").innerHTML = `<p>Non riesco a caricare i paesi.</p><button class="btn" id="qhome">Torna ai quiz</button>`; Q = { list: [], i: 0, mode }; return; }
+    list = genList(SPECIAL[mode], 10, seen, used);
+  } else {
+    /* 6 domande scritte a mano (prima quelle non viste di recente) e 4 generate dai contenuti dell'app */
+    const base = mode === "mix" ? D.quiz : D.quiz.filter(q => q.c === mode), fresh = a => shuffle(a).sort((x, y) => seen.has(x.q) - seen.has(y.q));
+    let cur = fresh(qdiff === "rnd" ? base : base.filter(q => q.d === +qdiff)).slice(0, 6);
+    if (cur.length < 6) cur = cur.concat(fresh(base.filter(q => !cur.includes(q) && Math.abs(q.d - +qdiff) === 1)).slice(0, 6 - cur.length));
+    if (mode === "mix") { const n = {}; cur = fresh(qdiff === "rnd" ? base : base.filter(q => q.d === +qdiff)).filter(q => (n[q.c] = (n[q.c] || 0) + 1) <= 2).slice(0, 6); }
+    cur.forEach(q => used.add(nrm(q.a[0]) + q.c));
+    const gens = mode === "mix" ? CATS.flatMap(c => shuffle(GEN[c.id]).slice(0, 2)) : GEN[mode];
+    list = shuffle(cur.concat(genList(gens, 10 - cur.length, seen, used)));
+    if (list.length < 10) list = list.concat(fresh(base.filter(q => !list.includes(q))).slice(0, 10 - list.length));
+  }
+  const now = list.map(q => q.k || q.q); store.set("qseen", [...seen].filter(t => !now.includes(t)).concat(now).slice(-900));
   Q = { mode, list: list.map(q => ({ ...q, o: shuffle(q.a.map((t, j) => ({ t, ok: j === 0 }))) })), i: 0, score: 0, done: false };
   renderQ();
 }
@@ -2132,16 +2314,17 @@ function renderQ() {
   const q = Q.list[Q.i], c = catOf(q.c);
   $("#quizbox").innerHTML = `<div class="play" style="--c:${c.c}"><button class="back" id="qhome"><svg class="ico"><use href="#i-left"/></svg>Esci</button>
   <div class="bar"><i style="width:${(Q.i / Q.list.length) * 100}%"></i></div>
-  <div class="qcard ${q.c}"><small>${esc(c.n)} · domanda ${Q.i + 1} di ${Q.list.length}${q.d ? `<span class="lvl">${LVN[q.d]}</span>` : ""}</small><h2>${esc(q.q)}</h2></div>
-  <div class="ans">${q.o.map((o, j) => `<button data-a="${j}">${esc(o.t)}</button>`).join("")}</div>
+  <div class="qcard ${q.c}"><small>${esc(c.n)} · domanda ${Q.i + 1} di ${Q.list.length}${q.d ? `<span class="lvl">${LVN[q.d]}</span>` : ""}</small><h2>${esc(q.q)}</h2>${q.img ? `<img class="qflag" src="${q.img}" alt="">` : ""}</div>
+  <div class="ans${q.flags ? " fl" : ""}">${q.o.map((o, j) => `<button data-a="${j}">${q.flags ? `<img src="img/flags/${o.t.toLowerCase()}.svg" alt=""><span class="fn notr"></span>` : esc(o.t)}</button>`).join("")}</div>
   <div class="expl" id="expl"></div></div>`;
 }
 function answer(j) {
   const q = Q.list[Q.i], ok = q.o[j].ok; Q.done = true;
   document.querySelectorAll("[data-a]").forEach((b, i) => { if (q.o[i].ok) b.classList.add("ok"); else if (i === j) b.classList.add("no"); b.disabled = true; });
   if (ok) { Q.score++; PROG[q.c] = (PROG[q.c] || 0) + 1; }
+  if (q.flags) document.querySelectorAll("[data-a] .fn").forEach((el, i) => el.textContent = q.names[q.o[i].t] || "");
   const ex = $("#expl"); ex.style.display = "block";
-  ex.innerHTML = `<b>${ok ? "Esatto!" : "Risposta giusta: " + esc(q.a[0])}</b><p class="mut small" style="margin-top:4px">${esc(q.x || "")}</p><button class="btn" id="qnext">${Q.i + 1 < Q.list.length ? "Avanti" : "Vedi il risultato"}</button>`;
+  ex.innerHTML = `<b>${ok ? "Esatto!" : "Risposta giusta: " + esc(q.ax || q.a[0])}</b><p class="mut small" style="margin-top:4px;white-space:pre-line">${esc(q.x || "")}</p><button class="btn" id="qnext">${Q.i + 1 < Q.list.length ? "Avanti" : "Vedi il risultato"}</button>`;
 }
 function renderEnd() {
   const s = Q.score, n = Q.list.length, msg = s === n ? "Perfetto, nessun errore." : s >= n * 0.7 ? "Ottimo lavoro." : s >= n * 0.4 ? "Buona base: esplora un po' e riprova." : "Un buon punto di partenza: le sezioni Esplora ti aspettano.";
