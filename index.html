@@ -331,14 +331,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .work .w{font-size:14px;color:var(--mut)}
 /* quiz */
 .qhome{display:grid;grid-template-columns:minmax(0,1fr);gap:20px;margin-top:12px}
-@media(min-width:760px){.qhome{grid-template-columns:260px minmax(0,1fr);align-items:start}}
-.qwheel{background:var(--card);border-radius:24px;padding:18px;display:grid;justify-items:center;gap:10px}
-.qwheel svg{width:min(220px,60vw);height:auto}
+@media(min-width:760px){.qhome{grid-template-columns:minmax(0,380px) minmax(0,1fr);align-items:start}}
 .qreset{font:inherit;font-size:13px;color:var(--mut);background:none;border:1px solid var(--line,rgba(0,0,0,.12));border-radius:999px;padding:6px 14px}
 .qwnote{font-size:12px;color:var(--mut);text-align:center}
-.legend{display:flex;flex-wrap:wrap;gap:6px 12px;justify-content:center;font-size:13px}
-.legend span{display:inline-flex;gap:6px;align-items:center}
-.legend i{width:10px;height:10px;border-radius:50%;background:var(--c)}
 .modes{display:grid;gap:10px}
 .diffbox{display:grid;gap:8px}
 .diffbox h3{font-size:15px;font-weight:600}
@@ -369,20 +364,19 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .ans.fl{grid-template-columns:1fr 1fr}
 .qhint{font-size:14px;opacity:.9;margin-top:8px}
 .qmap{margin:-4px 0 16px;border-radius:20px;overflow:hidden;background:light-dark(#cfe2f6,#12253b);box-shadow:inset 0 0 0 1px var(--line);touch-action:manipulation;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
-.qmap svg{display:block;width:100%;height:auto}
-.qmap .sea{fill:light-dark(#cfe2f6,#12253b)}
-.qmap path{fill:light-dark(#f6f3ea,#3a4251);stroke:light-dark(#9aa4b2,#748094);stroke-width:.6;stroke-linejoin:round;fill-rule:evenodd}
-.qmap path.pp{fill:light-dark(#ece7da,#313846)}
-.qmap path.bg{fill:light-dark(#ece7da,#313846);stroke:none}
-.qmap path.hi{fill:#ffaa00;stroke:#6e4300;stroke-width:1}
-.qmap path.ok{fill:#12a36c;stroke:#04502f;stroke-width:1}
-.qmap path.no{fill:#ef427c;stroke:#7a0d30;stroke-width:1}
-.qmap.tap path{cursor:pointer}
+#qmap svg{display:block;width:100%;height:auto}
+.qmap .sea{fill:light-dark(#cfe2f6,#12253b)}.qmap .sky{fill:light-dark(#e9eef6,#0b1420)}
+#qmap path{fill:light-dark(#f6f3ea,#3a4251);stroke:light-dark(#9aa4b2,#748094);stroke-width:.6;stroke-linejoin:round;fill-rule:evenodd}
+#qmap path.pp{fill:light-dark(#ece7da,#313846)}
+#qmap path.bg{fill:light-dark(#ece7da,#313846);stroke:none}
+#qmap path.hi{fill:#ffaa00;stroke:#6e4300;stroke-width:1}
+#qmap path.ok{fill:#12a36c;stroke:#04502f;stroke-width:1}
+#qmap path.no{fill:#ef427c;stroke:#7a0d30;stroke-width:1}
+#qmap.tap path{cursor:pointer}
 .qmap .ring{fill:none;stroke:#ffaa00;stroke-width:2.5}
 .qmap .ring.ok{stroke:#12a36c}.qmap .ring.no{stroke:#ef427c}
 .qmap .dot{fill:#fff;stroke:#14161b;stroke-width:2.5;cursor:pointer}
 .qmap .dot.ok{fill:#12a36c}.qmap .dot.no{fill:#ef427c}
-.qmap .tapx{fill:#ef427c;stroke:#fff;stroke-width:2}
 .qmap text{font:600 12.5px system-ui,sans-serif;fill:light-dark(#14161b,#fff);paint-order:stroke;stroke:light-dark(rgba(255,255,255,.92),rgba(14,16,20,.9));stroke-width:3.5px;stroke-linejoin:round;pointer-events:none}
 .qmap text.ok{fill:light-dark(#04603a,#5be0a8)}.qmap text.no{fill:light-dark(#a3123f,#ff8fb3)}
 .ans.fl button{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:12px;text-align:center}
@@ -392,6 +386,54 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .qsub{font-size:15px;font-weight:600;margin-top:10px}
 .expl{margin-top:14px;padding:14px 16px;border-radius:16px;background:var(--card);display:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:25px;background:var(--ink);color:var(--bg);font-weight:600;margin-top:16px}
+.qprof{background:var(--card);border-radius:24px;padding:20px 16px 16px;display:grid;justify-items:center;gap:10px;text-align:center}
+.qprof h2{font-size:20px}
+.radar{width:100%;max-width:400px;height:auto;direction:ltr}
+.radar .rg{fill:none;stroke:var(--line);stroke-width:1}
+.radar .rg.o{fill:var(--bg);stroke-width:1.5}
+.radar .rf{fill:color-mix(in srgb,var(--geo) 24%,transparent);stroke:var(--geo);stroke-width:2.5;stroke-linejoin:round}
+.radar .rf.ghost{fill:color-mix(in srgb,var(--mut) 10%,transparent);stroke:var(--mut);stroke-width:1.5;stroke-dasharray:4 5;opacity:.6}
+.radar .rd{stroke:var(--bg);stroke-width:2}
+.radar text{font:600 12.5px Inter,system-ui,sans-serif;fill:var(--ink)}
+.radar .rv{font-weight:500;font-size:12px;fill:var(--mut)}
+.qphead{display:grid;gap:3px;font-size:15px}.qphead b{font-family:Sora,Inter,sans-serif;font-size:17px}.qphead span{color:var(--mut)}
+.qplist{display:grid;gap:2px;width:100%}
+.qplist button{display:grid;grid-template-columns:10px minmax(0,1fr) minmax(0,1.15fr) 28px;gap:2px 10px;align-items:center;text-align:start;min-height:48px;padding:6px 8px;border-radius:12px}
+.qplist button:hover{background:var(--card2)}
+.qplist i{width:10px;height:10px;border-radius:50%;background:var(--c)}
+.qplist .qn{text-align:start;font-weight:600;font-size:15px}
+.qplist .pb{height:8px;border-radius:4px;background:var(--card2);overflow:hidden}
+.qplist button:hover .pb{background:var(--line)}
+.qplist .pb u{display:block;height:100%;border-radius:4px;background:var(--c)}
+.qplist b{font-size:15px;text-align:end;font-variant-numeric:tabular-nums}
+.qplist small{grid-column:2/-1;color:var(--mut);font-size:12.5px}
+.qcard.musica{color:#2a1000}
+.qflag.sm{width:min(120px,40%);margin-top:12px}
+.qpic{display:block;max-width:100%;max-height:260px;margin:16px auto 2px;border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.qshape{display:block;width:100%;height:180px;margin:16px auto 2px}
+.qshape path{fill:#fff;fill-rule:evenodd}
+.ans.ord button{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px}
+.ans.ord i{width:30px;height:30px;border-radius:50%;border:2px solid var(--mut);display:grid;place-items:center;font-style:normal;font-weight:700;font-size:14px}
+.ans.ord .sel{border-color:var(--ink)}
+.ans.ord .sel i{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.ans.ord em{font-style:normal;font-size:13.5px;color:var(--mut);text-align:end}
+.expl.bare{background:none;padding:0;text-align:center}.expl.bare .btn{margin-top:0;width:100%}
+.qmap{position:relative}
+#qmap{touch-action:none;cursor:grab}#qmap:active{cursor:grabbing}
+.mz{position:absolute;inset-inline-end:8px;top:8px;display:grid;gap:6px}
+.mz button{width:40px;height:40px;border-radius:12px;background:light-dark(rgba(255,255,255,.92),rgba(24,28,35,.9));box-shadow:0 1px 4px rgba(0,0,0,.25);display:grid;place-items:center}
+.qend{text-align:center;padding-top:30px}
+.qbtns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.qend h3{text-align:start;margin:28px 0 10px}
+.gsub{display:grid;gap:4px}
+.gsub div{display:grid;grid-template-columns:minmax(0,1fr) auto 40px;gap:12px;align-items:center;text-align:start;padding:9px 14px;border-radius:14px;background:var(--card)}
+.gsub div>span:last-child{text-align:end;color:var(--mut);font-size:14px}
+.dots{display:flex;gap:5px}.dots i{width:12px;height:12px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--c);opacity:.55}.dots i.f{background:var(--c);opacity:1}
+.gprof{display:flex;gap:16px;align-items:center;margin-top:16px;padding:14px;border-radius:18px;background:var(--card);text-align:start}
+.gprof .radar{width:92px;flex:none}
+.grev{display:grid;gap:8px}
+.grev div{text-align:start;padding:12px 14px;border-radius:14px;background:var(--card);border-inline-start:4px solid var(--c);display:grid;gap:3px;font-size:14.5px}
+.grev span{color:var(--mut)}
 .score{font-family:Sora,Inter,sans-serif;font-weight:700;font-size:72px;line-height:1}
 
 .tile.lett{--c:var(--lett)}.tile.mus{--c:var(--mus);color:#2a1000}
@@ -700,7 +742,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h3.5c2 0 3.2 1 4.3 2.7l2.4 4.6c1.1 1.7 2.3 2.7 4.3 2.7H21M3 17h3.5c1.4 0 2.4-.5 3.2-1.4M14 8.4c.8-.9 1.8-1.4 3.2-1.4H21M18 4l3 3-3 3M18 14l3 3-3 3"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
   <symbol id="i-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(-60 12 12)"/></symbol>
-  <symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2zM12 6v14"/></symbol><symbol id="i-order" viewBox="0 0 24 24"><path d="M11 6h9M11 12h9M11 18h9M4 5l1.5-1v4M4 14.5c0-3 3-2.6 3-1 0 1.200-3 2.500-3 3.500h3"/></symbol><symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/></symbol>
   <symbol id="i-brush" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2.2-.5-1.4.4-2.8 1.9-2.8H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></symbol>
 </svg>
 
@@ -768,8 +810,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     <div class="sec"><h2>Lo sapevi?</h2><button class="fnew" id="fnew"><svg class="ico"><use href="#i-shuffle"/></svg>Altre</button></div>
     <div class="cards" id="facts"></div>
     <button class="qbanner" data-go="quiz">
-      <svg class="wheel" viewBox="-50 -50 100 100" id="miniwheel" aria-hidden="true"></svg>
-      <span><b style="display:block;font-weight:600">Mettiti alla prova</b><span class="mut small">Quando vuoi, i quiz sono nella loro sezione. Completa la ruota delle materie.</span></span>
+      <svg class="wheel radar" viewBox="-54 -54 108 108" id="miniwheel" aria-hidden="true"></svg>
+      <span><b style="display:block;font-weight:600">Mettiti alla prova</b><span class="mut small">Quando vuoi, i quiz sono nella loro sezione. Scopri i tuoi punti di forza.</span></span>
     </button>
     <p class="credits">Immagini: Terra satellitare NASA Blue Marble; texture dei pianeti di James Hastings-Trew (Planet Pixel Emporium); dipinti di pubblico dominio; bandiere flag-icons (MIT); confini storici da historical-basemaps di André Ourednik (GPL-3.0), approssimativi. Testi di MENS: prima stesura da rileggere.</p>
   </div>
@@ -984,7 +1026,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <script src="data11.js"></script>
 <script src="data12.js"></script>
 <script src="data13.js"></script>
-<script>if (LANG !== "it") document.write('<script src="i18n/' + LANG + '.js"><\/script>');</script>
+<script>if (LANG !== "it") document.write('<script src="i18n/' + LANG + '.js"><\/script>');
+document.write('<script src="quiz/' + LANG + '.js"><\/script>');</script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.34.4/dist/globe.gl.min.js"></script>
 <script>
@@ -1080,7 +1123,7 @@ function route() {
   if (v === "mondo") initGlobe();
   if (G) { if (v === "mondo") G.resumeAnimation(); else G.pauseAnimation(); }
   if (v === "quiz") quizHome();
-  if (v === "home") drawWheel($("#miniwheel"), false);
+  if (v === "home") drawMini();
   if (v === "geopolitica") renderGeo();
   if (v === "paese") { if (!pa2) { go("mondo"); return; } renderPaese(); }
   shown[v] = 1;
@@ -2151,7 +2194,7 @@ function renderPaese() {
   const nameRe = new RegExp("\\b" + m.n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
   const evs = EV.filter(e => nameRe.test(e.t + " " + e.d)).slice(0, 10);
   box.innerHTML = `<button class="back" data-go="mondo"><svg class="ico"><use href="#i-left"/></svg>Mondo</button>
-    <div class="phead">${flagImg(m.a2, "flagimg")}<div><p class="mut small">Storia · ${esc(m.srD || m.sr || m.r)}</p><h1>${esc(m.n)}</h1></div></div>
+    <div class="qphead">${flagImg(m.a2, "flagimg")}<div><p class="mut small">Storia · ${esc(m.srD || m.sr || m.r)}</p><h1>${esc(m.n)}</h1></div></div>
     <p class="intro">${esc(h ? h.i : `Questa pagina racconta la storia del territorio attraverso le mappe: chi ha governato questo territorio, epoca per epoca, dal 3000 a.C. a oggi.`)}</p>
     ${h ? `<div class="sec"><h2>Le tappe principali</h2><span class="mut small">${h.e.length} tappe</span></div>
     <div class="steps">${h.e.map(([y, t, d]) => `<div class="step"><span class="y">${fmtY(y)}</span><div class="b"><h3>${esc(t)}</h3><p>${esc(d)}</p>${y >= -3500 ? `<button class="chip lk" data-hy="${nearY(y)}"><svg class="ico" style="width:16px;height:16px"><use href="#i-globe"/></svg>Il mondo nel ${fmtY(nearY(y))}</button>` : ""}</div></div>`).join("")}</div>` : ""}
@@ -2244,24 +2287,6 @@ async function renderGeo() {
 }
 $("#gpbox").addEventListener("click", e => { const b = e.target.closest("[data-gp]"); if (!b) return; gpSel = b.dataset.gp; renderGeo(); $("#v-geopolitica").scrollTop = 0; });
 
-/* ---------- quiz ---------- */
-/* la ruota vale per la sessione: si riparte da zero a ogni apertura dell'app */
-const PROG = {}; try { localStorage.removeItem("mens-prog"); } catch (e) {}
-const prog = () => PROG;
-function drawWheel(svg, labels) {
-  const p = prog(), n = CATS.length;
-  let h = "";
-  CATS.forEach((c, i) => {
-    const a0 = (i / n) * 2 * Math.PI - Math.PI / 2, a1 = ((i + 1) / n) * 2 * Math.PI - Math.PI / 2, R = 46;
-    const pt = (a, r) => `${(Math.cos(a) * r).toFixed(2)} ${(Math.sin(a) * r).toFixed(2)}`;
-    const f = Math.min(1, (p[c.id] || 0) / 10), rf = 12 + (R - 12) * f;
-    h += `<path d="M0 0 L${pt(a0, R)} A${R} ${R} 0 0 1 ${pt(a1, R)}Z" fill="${c.c}" opacity=".18"/>`;
-    if (f > 0) h += `<path d="M0 0 L${pt(a0, rf)} A${rf} ${rf} 0 0 1 ${pt(a1, rf)}Z" fill="${c.c}"/>`;
-    h += `<path d="M0 0 L${pt(a0, R)}" stroke="var(--bg)" stroke-width="2.5"/>`;
-  });
-  h += `<circle r="10" fill="var(--bg)"/><circle r="46" fill="none" stroke="var(--line)" stroke-width="1.5"/>`;
-  svg.innerHTML = h;
-}
 let Q = null, qdiff = store.get("qdiff", "2");
 const DIFF = [["1", "Facile", [1, 0, 0], "Domande che quasi tutti conoscono: ottime per iniziare."], ["2", "Media", [1, 1, 0], "Il livello di una buona cultura generale."], ["3", "Difficile", [1, 1, 1], "Per chi vuole mettersi davvero alla prova."], ["rnd", "Casuale", [1, 0, 1], "Ogni domanda ha un livello a sorpresa: facile, media o difficile."]];
 const LVN = { 1: "Facile", 2: "Media", 3: "Difficile" };
@@ -2274,6 +2299,72 @@ const IT = window.MENS_IT || D, NOW_Y = new Date().getFullYear();
 const T = (s, v) => tr(s, v);
 const rnd = a => a[Math.floor(Math.random() * a.length)];
 const nrm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\p{L}\p{N}]+/gu, "");
+/* ---------- quiz ---------- */
+/* materie del quiz e assi del grafico: «mappe» raccoglie tutte le domande sulla mappa */
+const QCATS = [
+  { id: "storia", n: "Storia", c: "var(--storia)", i: "i-time" },
+  { id: "geografia", n: "Geografia", c: "var(--geo)", i: "i-globe" },
+  { id: "scienza", n: "Scienza", c: "var(--sci)", i: "i-atom" },
+  { id: "cinema", n: "Cinema", c: "var(--cin)", i: "i-film" },
+  { id: "musica", n: "Musica", c: "var(--mus)", i: "i-music" },
+  { id: "arte", n: "Arte", c: "var(--arte)", i: "i-brush" },
+  { id: "letteratura", n: "Letteratura", c: "var(--lett)", i: "i-book" }
+];
+const AXES = [...QCATS.slice(0, 2), { id: "mappe", n: "Mappe", c: "var(--cur)", i: "i-pin" }, ...QCATS.slice(2)];
+const qcat = id => QCATS.find(c => c.id === id);
+/* tipo di domanda, dal testo italiano: serve a non mettere vicine due domande dello stesso genere */
+const kindOf = s => /in che anno|in quale (anno|secolo|decennio)|quale secolo|^quando/i.test(s) ? "year" : /^(di |a |da |con )?chi\b|quale (pittor|scrit|regist|artist|autor|composit|cantant|scienziat|filosof|attor|attric|poet|music|imperat|re |regina|gruppo|band|architett|scultor|esplorat)/i.test(s) ? "who" : /^quant/i.test(s) ? "num" : /capitale/i.test(s) ? "cap" : /^(da |di )?dove|quale (paese|citt|stato|fiume|ocean|mare|isola|continent|museo|lago|catena|desert)/i.test(s) ? "where" : /^(che )?cosa|^di (che )?cosa/i.test(s) ? "what" : "which";
+/* domande aggiunte (quiz/<lingua>.js): si uniscono dopo la traduzione, perché sono già nella lingua giusta */
+const MQ = window.MENSQ || { quiz: [], dates: [], places: [], fix: {}, music: [], art: [] };
+{
+  const mu = new Set(MQ.music), ar = new Set(MQ.art), IQ = (window.MENS_IT || D).quiz.map(q => q.q);
+  D.quiz.forEach((q, i) => { const t = IQ[i]; q.f = kindOf(t); q.c = q.c === "cinema" && mu.has(t) ? "musica" : q.c === "arte" && !ar.has(t) ? "letteratura" : q.c; if (MQ.fix[t]) q.q = MQ.fix[t]; });
+  D.quiz.push(...MQ.quiz);
+}
+
+/* ---- punti di forza: ultime 40 risposte per materia, [livello, giusta] ---- */
+try { localStorage.removeItem("mens-prog"); } catch (e) {}
+let QS = store.get("qstat", {});
+const axisOf = q => q.map ? "mappe" : q.c;
+const addStat = (q, ok) => { const k = axisOf(q); (QS[k] || (QS[k] = [])).push([q.d || 2, ok ? 1 : 0]); QS[k] = QS[k].slice(-40); store.set("qstat", QS); };
+/* da 0 a 100: una risposta giusta difficile vale di più, un errore su una domanda facile pesa di più */
+const statOf = id => {
+  const L = QS[id] || []; let r = 0, w = 0, ok = 0;
+  for (const [d, o] of L) { if (o) { r += [1, 1.5, 2][d - 1]; ok++; } else w += [2, 1.5, 1][d - 1]; }
+  return { tot: L.length, ok, known: L.length >= 3, v: Math.round((r + 1) / (r + w + 2) * 100) };
+};
+const radarSVG = mini => {
+  const R = mini ? 44 : 100, n = AXES.length, S = AXES.map(a => statOf(a.id));
+  const pt = (i, r) => { const a = i / n * 2 * Math.PI - Math.PI / 2; return [Math.cos(a) * r, Math.sin(a) * r]; }, f = p => p.map(v => v.toFixed(1)).join(" ");
+  const poly = r => "M" + AXES.map((a, i) => f(pt(i, r))).join("L") + "Z", any = S.some(s => s.known);
+  let h = (mini ? [1] : [1, .75, .5, .25]).map((k, j) => `<path class="rg${j ? "" : " o"}" d="${poly(R * k)}"/>`).join("") + AXES.map((a, i) => `<path class="rg" d="M0 0L${f(pt(i, R))}"/>`).join("");
+  const rad = S.map(s => s.known ? R * Math.max(.1, s.v / 100) : R * .1);
+  h += any ? `<path class="rf" d="M${rad.map((r, i) => f(pt(i, r))).join("L")}Z"/>` : `<path class="rf ghost" d="${poly(R * .5)}"/>`;
+  AXES.forEach((a, i) => {
+    const s = S[i], p = pt(i, rad[i]);
+    if (s.known) h += `<circle class="rd" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${mini ? 5 : 5.5}" style="fill:${a.c}"/>`;
+    if (mini) return;
+    const [x, y] = pt(i, R + 13), an = Math.abs(x) < 8 ? "middle" : (x > 0) ? "start" : "end", dy = Math.abs(x) < 8 ? (y < 0 ? -14 : 9) : -2;
+    h += `<text x="${x.toFixed(1)}" y="${(y + dy).toFixed(1)}" style="text-anchor:${an}">${esc(T(a.n))}</text><text class="rv" x="${x.toFixed(1)}" y="${(y + dy + 14).toFixed(1)}" style="text-anchor:${an}">${s.known ? s.v : "–"}</text>`;
+  });
+  return h;
+};
+const strongWeak = () => {
+  const K = AXES.map(a => ({ ...a, ...statOf(a.id) })).filter(a => a.known).sort((x, y) => y.v - x.v), st = K.filter(a => a.v >= 65).slice(0, 2);
+  return { K, st, wk: K.filter(a => a.v < 55 && !st.includes(a)).slice(-2).reverse() };
+};
+const listN = a => a.map(x => T(x.n)).join(LANG === "zh" ? "、" : LANG === "ar" ? "، " : ", ");
+const profHead = () => { const { K, st, wk } = strongWeak(); return st.length || (wk.length && K.length > 1) ? [st.length ? T("Sei forte in: {s}", { s: listN(st) }) : "", wk.length ? T("Da allenare: {s}", { s: listN(wk) }) : ""].filter(Boolean) : [T("Gioca ancora un po' per scoprire i tuoi punti di forza.")]; };
+const profHTML = () => {
+  const A = AXES.map(a => ({ ...a, ...statOf(a.id) })).sort((x, y) => y.known - x.known || (x.known ? y.v - x.v : y.tot - x.tot)), tot = A.reduce((s, a) => s + a.tot, 0), H = profHead();
+  return `<div class="qprof notr"><h2>${esc(T("I tuoi punti di forza"))}</h2>
+  <svg class="radar" viewBox="-166 -140 332 280" role="img" aria-label="${esc(T("I tuoi punti di forza") + ". " + A.filter(a => a.known).map(a => T(a.n) + " " + a.v).join(", "))}">${radarSVG(false)}</svg>
+  ${tot ? `<p class="qphead"><b>${esc(H[0])}</b>${H[1] ? `<span>${esc(H[1])}</span>` : ""}</p>
+  <div class="qplist">${A.map(a => `<button data-m="${a.id === "mappe" ? "mgiro" : a.id}" style="--c:${a.c}"><i></i><span class="qn">${esc(T(a.n))}</span><span class="pb"><u style="width:${a.known ? a.v : 0}%"></u></span><b>${a.known ? a.v : "–"}</b><small>${esc(a.known ? T(a.v >= 70 ? "Punto di forza" : a.v >= 50 ? "Buona base" : "Da allenare") + " · " + T("{a} giuste su {b}", { a: a.ok, b: a.tot }) : T("Da scoprire"))}</small></button>`).join("")}</div>
+  <p class="qwnote">${esc(T("Tocca una materia per allenarti."))} ${esc(T("Il punteggio va da 0 a 100: conta le ultime 40 risposte di ogni materia, e quelle difficili valgono di più."))}</p>
+  <button class="qreset" id="qreset">${esc(T("Azzera il grafico"))}</button>` : `<p class="qphead"><span>${esc(T("Il grafico si disegna da solo mentre giochi: più la forma si allarga verso una materia, più sei forte lì."))}</span></p><p class="qwnote">${esc(T("Una partita mista è il modo più rapido per iniziare."))}</p>`}</div>`;
+};
+const drawMini = () => { const el = $("#miniwheel"); if (el) el.innerHTML = radarSVG(true); };
 /* sceglie n elementi diversi (per testo) dai gruppi, in ordine di priorità */
 const pickD = (right, pools, n, txt) => { txt = txt || (x => x); const out = [], got = new Set([nrm(txt(right))]); for (const p of pools) for (const o of shuffle(p || [])) { if (out.length >= n) return out; const t = nrm(txt(o)); if (t && !got.has(t)) { got.add(t); out.push(o); } } return out.length >= n ? out : null; };
 const byNear = (arr, v, f) => arr.slice().sort((x, y) => Math.abs(f(x) - v) - Math.abs(f(y) - v));
@@ -2281,33 +2372,42 @@ const nfmt = v => (+v).toLocaleString(NUMLOC);
 /* toglie le virgolette già presenti in un titolo, perché le aggiunge il testo della domanda */
 const qt = s => { s = String(s).trim(); if (/^[«《“„"]/.test(s) && /[»》”“"]$/.test(s) && !/^《[^》]*》./.test(s)) s = s.slice(1, -1).trim(); else if (/^《[^》]*》$/.test(s)) s = s.slice(1, -1);
   return LANG === "de" ? s.replace(/„([^„“]+)“/g, "‚$1‘") : LANG === "en" ? s.replace(/“([^“”]+)”/g, "‘$1’") : LANG === "zh" ? s.replace(/“([^“”]+)”/g, "「$1」") : s.replace(/«\s?([^«»]+?)\s?»/g, "“$1”"); };
-/* anni vicini a quello giusto: più il livello è alto, più sono vicini */
+/* anni vicini a quello giusto: più il livello è alto, più sono vicini. L'anno giusto può essere il primo, l'ultimo o in mezzo */
 const yearOpts = (y, d) => {
-  const sc = y >= 1800 ? 1 : y >= 1400 ? 2 : y >= 500 ? 5 : y >= -500 ? 10 : 50;
-  const [lo, hi] = (d === 1 ? [15, 60] : d === 2 ? [4, 15] : [1, 4]).map(v => v * sc), out = [y];
-  for (let g = 0; out.length < 4 && g < 300; g++) {
-    const v = y + (lo + Math.floor(Math.random() * (hi - lo + 1))) * (Math.random() < .5 ? -1 : 1);
-    if (v > NOW_Y || v === 0 || out.some(o => Math.abs(o - v) < Math.max(1, lo * .8))) continue; out.push(v);
+  const sc = y >= 1800 ? 1 : y >= 1400 ? 2 : y >= 500 ? 4 : 8, [lo, hi] = (d === 1 ? [18, 42] : d === 2 ? [7, 18] : [3, 8]).map(v => v * sc), gap = () => lo + Math.floor(Math.random() * (hi - lo + 1));
+  for (let g = 0; g < 40; g++) {
+    const nl = Math.min(3, Math.floor(Math.random() * 4) + (g > 20 ? 2 : 0)), out = [y]; let v = y;
+    for (let i = 0; i < nl; i++) out.push(v -= gap());
+    v = y; for (let i = nl; i < 3; i++) out.push(v += gap());
+    if (out.every(o => o !== 0 && o <= NOW_Y)) return out.map(fmtY);
   }
-  return out.length === 4 ? out.map(fmtY) : null;
+  return null;
 };
 const mk = (c, d, k, q, right, wrong, x, more) => wrong && wrong.length >= 3 ? Object.assign({ c, d, k, q: String(q).replace(/《《/g, "《").replace(/》》/g, "》"), a: [right, ...wrong.slice(0, 3)], x: x || "" }, more || {}) : null;
-
-/* ---- storia: date ed eventi ---- */
-const EVX = D.events.map((e, i) => ({ y: e.y, t: e.t, d: e.d, p: e.p, ok: !IT.events[i].w && e.y > -3500 && !String(e.t).includes(String(Math.abs(e.y))), i }));
-const RELQ = D.rel.map((r, i) => ({ y: r.y, t: r.t, d: r.d, ok: r.y > -3000 && !String(r.t).includes(String(Math.abs(r.y))), i }));
-const SCX = []; D.sciStories.forEach((s, i) => s.m.forEach((m, j) => SCX.push({ y: m[0], t: m[2], d: m[3], ok: String(IT.sciStories[i].m[j][1]) === String(m[0]) && !String(m[2]).includes(String(m[0])), k: i + "." + j })));
-const qYear = (c, pool, key) => Object.assign(d => {
-  const e = rnd(pool.filter(e => e.ok && (d === 3 || !e.p || e.p <= 2))); if (!e) return null;
-  const o = yearOpts(e.y, d); return o && mk(c, d, key + e.i + (e.k || ""), T("«{t}»: in che anno?", { t: qt(e.t) }), o[0], o.slice(1), e.d);
-}, { fam: "year" });
-const qFirst = (c, pool, key, tpl) => d => {
-  const P = pool.filter(e => (d === 3 || !e.p || e.p <= 2) && e.y > -3500), a = rnd(P); if (!a) return null;
-  const [lo, hi] = d === 1 ? [250, 3000] : d === 2 ? [25, 250] : [2, 30];
-  const set = [a]; for (const e of shuffle(P)) { if (set.length >= 4) break; if (set.every(s => Math.abs(s.y - e.y) >= lo && nrm(s.t) !== nrm(e.t)) && Math.abs(e.y - a.y) <= hi * 2) set.push(e); }
-  if (set.length < 4) return null; set.sort((x, y) => x.y - y.y);
-  return mk(c, d, key + set.map(s => s.y).join(","), T(tpl || "Quale di questi eventi è avvenuto per primo?"), set[0].t, set.slice(1).map(s => s.t), set.map(s => fmtY(s.y) + " · " + s.t).join("\n"));
+/* quattro elementi con valori distanti almeno lo tra loro e non oltre hi dal primo; log: distanze in proporzione */
+const spread = (P, f, txt, lo, hi) => {
+  for (let g = 0; g < 12; g++) { const a = rnd(P), set = [a]; if (!a) return null;
+    for (const e of shuffle(P)) { if (set.length >= 4) break; if (Math.abs(f(e) - f(a)) <= hi && set.every(s => Math.abs(f(s) - f(e)) >= lo && nrm(txt(s)) !== nrm(txt(e)))) set.push(e); }
+    if (set.length === 4) return set.sort((x, y) => f(x) - f(y)); }
+  return null;
 };
+
+/* ---- storia: date ed eventi ----
+   Solo eventi con una data precisa, con la domanda scritta per esteso (quiz/<lingua>.js, "dates") */
+const DATES = MQ.dates.map((e, i) => {
+  let t = null, x = ""; const at = (L, M) => { const j = L.findIndex(o => o.t === e.t); if (j >= 0 && !t) { t = M[j].t; x = M[j].d; } };
+  if (e.t) { at(IT.events, D.events); at(IT.rel, D.rel); if (!t) IT.sciStories.forEach((s, a) => s.m.forEach((m, b) => { if (m[2] === e.t && !t) { const o = D.sciStories[a].m[b]; t = o[2]; x = o[3]; } })); }
+  return { i, y: e.y, d: e.d, c: e.c, q: e.q, t, x };
+});
+const DATT = DATES.filter(e => e.t && !e.t.includes(String(Math.abs(e.y))));
+const qYear = c => d => { const e = rnd(DATES.filter(e => e.c === c && e.d === d)); if (!e) return null;
+  const o = yearOpts(e.y, d); return o && mk(c, d, "yr:" + e.i, e.q, o[0], o.slice(1), e.x); };
+const evSet = (c, d) => spread(DATT.filter(e => e.c === c && (d === 3 || e.d <= d + 1 || c === "scienza")), e => e.y, e => e.t, ...(d === 1 ? [c === "scienza" ? 45 : 90, 1200] : d === 2 ? [25, 400] : [4, 90]));
+const evLines = set => set.map(s => fmtY(s.y) + " · " + s.t).join("\n");
+const qFirst = (c, tpl) => d => { const s = evSet(c, d); return s && mk(c, d, "evf:" + s.map(e => e.i), T(tpl), s[0].t, s.slice(1).map(e => e.t), evLines(s)); };
+/* metti in ordine: a contiene i quattro elementi già nell'ordine giusto, vals il dato che si scopre alla fine */
+const mkOrd = (c, d, key, q, set, txt, val) => set && { c, d, k: "or:" + key + set.map(txt).map(nrm).join(","), q: T(q), hint: T("Tocca le risposte una dopo l'altra, nell'ordine giusto. Per cambiare, tocca di nuovo."), a: set.map(txt), vals: set.map(val), ord: 1, x: "" };
+const qOrdEv = (c, tpl) => d => mkOrd(c, d, "ev", tpl, evSet(c, d), e => e.t, e => fmtY(e.y));
 /* ---- geografia: paesi ---- */
 let QW = null; /* paesi di world.json, caricati all'inizio della partita */
 const FLAGSIM = ["ID MC PL SG", "RO TD AD MD", "IT IE CI MX", "NL LU RU HR SI SK RS PY FR", "SE NO DK FI IS", "EG IQ SY YE SD JO PS AE KW", "GH SN ML GN CM BJ BF ET", "US LR MY", "AU NZ FJ TV", "AR NI HN SV GT UY", "AT LV LB PE CA", "DE BE UG", "TR TN PK DZ MV AZ", "CO EC VE", "VN CN MA KP", "HU BG LT IR TJ", "CU CL PR", "JP BD PW LA", "NE IN", "KE MW SS", "CH DK GE TO", "SA PK DZ", "BH QA", "HT LI", "CZ PH", "SO VN", "GR UY IL"].map(s => s.split(" "));
@@ -2361,7 +2461,7 @@ const PLQ = [["Quale di questi pianeti è il più vicino al Sole?", p => -parseF
 const qPlanet = d => { const pi = Math.floor(Math.random() * PLQ.length), [qq, f] = PLQ[pi], idx = [0, 1, 2, 3, 4, 5, 6, 7]; let set;
   if (d === 3) { const s = Math.floor(Math.random() * 5); set = idx.slice(s, s + 4); } else set = shuffle(idx).slice(0, 4);
   set.sort((x, y) => f(y) - f(x)); if (Math.abs(f(set[0]) - f(set[1])) < .05) return null;
-  return mk("scienza", d, "pl:" + pi + set.join(""), T(qq), D.planets[set[0]].n, set.slice(1).map(i => D.planets[i].n), set.map(i => D.planets[i].n + ": " + (qq.includes("Sole") ? D.planets[i].d : T("{v} volte la Terra", { v: nfmt(D.planets[i].r) }))).join("\n")); };
+  return mk("scienza", d, "pl:" + pi + set.join(""), T(qq), D.planets[set[0]].n, set.slice(1).map(i => D.planets[i].n), set.map(i => D.planets[i].n + ": " + (qq.includes("Sole") ? D.planets[i].d : (IT.planets[i].r === 1 ? "1" : T("{v} volte la Terra", { v: nfmt(D.planets[i].r) })))).join("\n")); };
 /* ---- cinema e musica ---- */
 const FILM1 = ["Tempi moderni", "Lo squalo", "Guerre stellari", "Pulp Fiction", "Toy Story", "La vita è bella", "Il padrino", "Ritorno al futuro", "Il Signore degli Anelli: Il ritorno del re", "Matrix", "Oppenheimer", "Psycho", "La dolce vita", "Nuovo Cinema Paradiso"];
 const FILMS = D.mustWatch.map((f, i) => ({ t: f[0], y: f[1], who: f[2], i, lv: FILM1.includes(IT.mustWatch[i][0]) ? 1 : f[1] < 1960 ? 3 : 2 }));
@@ -2378,18 +2478,18 @@ const qDirFilm = d => { if (DFILMS.length < 3) return null; const x = rnd(DFILMS
   return mk("cinema", Math.max(2, d), "dk:" + nrm(right), T("Quale di questi film è di {n}?", { n: x.n }), right, w && w.map(o => o.t), x.n + ": " + x.k.join(", ")); };
 const qMusic = d => { const L = D.music, i = Math.floor(Math.random() * L.length), x = L[i];
   const near = L.filter((o, j) => j !== i && Math.abs(j - i) <= (d === 3 ? 2 : 4)), w = pickD(x, d === 1 ? [L.filter((o, j) => Math.abs(j - i) > 2)] : [near, L.filter(o => o !== x)], 3, o => o.n);
-  return mk("cinema", d, "mus:" + i, T("A quale stagione della musica appartengono questi nomi: {w}?", { w: x.who }), x.n, w && w.map(o => o.n), x.y + " · " + x.d); };
+  return mk("musica", d, "mus:" + i, T("A quale stagione della musica appartengono questi nomi: {w}?", { w: x.who }), x.n, w && w.map(o => o.n), x.y + " · " + x.d); };
 /* ---- arte e lettere ---- */
 const BOOK1 = ["Iliade e Odissea", "Divina Commedia", "I promessi sposi", "Romeo e Giulietta", "Don Chisciotte", "Le avventure di Pinocchio", "Harry Potter e la pietra filosofale", "Orgoglio e pregiudizio", "Guerra e pace", "1984", "Il nome della rosa", "Decameron", "Il Principe"];
 const BOOKS = D.books.map((b, i) => ({ ...b, i, lv: BOOK1.includes(IT.books[i].t) ? 1 : b.n < 1900 ? 2 : 3 }));
 const AUTH = [...new Map(BOOKS.map(b => [b.a, b])).values()];
 const qBook = d => { const b = rnd(BOOKS.filter(o => o.lv === d || (d === 3 && o.lv === 2))); if (!b) return null;
   const w = pickD(b, d === 1 ? [AUTH.filter(o => Math.abs(o.n - b.n) > 150), AUTH] : d === 2 ? [AUTH.filter(o => Math.abs(o.n - b.n) <= 200), AUTH] : [byNear(AUTH, b.n, o => o.n).slice(0, 6), AUTH], 3, o => o.a);
-  return mk("arte", d, "book:" + b.i, T("Chi ha scritto «{t}»?", { t: qt(b.t) }), b.a, w && w.map(o => o.a), b.y + " · " + b.d); };
+  return mk("letteratura", d, "book:" + b.i, T("Chi ha scritto «{t}»?", { t: qt(b.t) }), b.a, w && w.map(o => o.a), b.y + " · " + b.d); };
 const qBookFirst = d => { const [lo, hi] = d === 1 ? [200, 3000] : d === 2 ? [40, 400] : [4, 60], a = rnd(BOOKS); const set = [a];
   for (const b of shuffle(BOOKS)) { if (set.length >= 4) break; if (set.every(s => Math.abs(s.n - b.n) >= lo && nrm(s.t) !== nrm(b.t) && s.a !== b.a) && Math.abs(b.n - a.n) <= hi * 2) set.push(b); }
   if (set.length < 4) return null; set.sort((x, y) => x.n - y.n);
-  return mk("arte", d, "bf:" + set.map(s => s.i).join(","), T("Quale di questi libri è stato scritto prima?"), set[0].t, set.slice(1).map(s => s.t), set.map(s => s.y + " · " + s.a + ", " + s.t).join("\n")); };
+  return mk("letteratura", d, "bf:" + set.map(s => s.i).join(","), T("Quale di questi libri è stato scritto prima?"), set[0].t, set.slice(1).map(s => s.t), set.map(s => s.y + " · " + s.a + ", " + s.t).join("\n")); };
 const WORK1 = ["Gioconda", "Ultima cena", "Nascita di Venere", "David", "Volta della Cappella Sistina", "Notte stellata", "Guernica", "La persistenza della memoria"];
 const WORKS = D.works.map((w, i) => ({ ...w, i, yy: parseInt(String(IT.works[i].y).replace(/\D+/g, " ").trim()) || 1500, lv: WORK1.includes(IT.works[i].t) ? 1 : 2 }));
 const fk = s => nrm(String(s).split(" ")[0]);
@@ -2400,13 +2500,68 @@ const qWork = d => { const x = rnd(WORKS.filter(o => o.lv === Math.min(2, d))), 
 const city = s => String(s).split(",").pop().trim();
 const qWhere = d => { const x = rnd(WORKS.filter(o => d > 1 || o.lv === 1)); const P = [...new Map(WORKS.map(o => [o.w, o])).values()].filter(o => o.w !== x.w);
   const w = pickD(x, d === 3 ? [P.filter(o => city(o.w) === city(x.w)), P] : d === 2 ? [P.filter(o => city(o.w) !== city(x.w))] : [P.filter(o => city(o.w) !== city(x.w))], 3, o => o.w);
-  return mk("arte", d, "where:" + x.i, T("«{t}»: dove si trova?", { t: qt(x.t) }), x.w, w && w.map(o => o.w), x.a + " · " + x.y); };
-const qMov = (L, tpl, key) => d => { const i = Math.floor(Math.random() * L.length), x = L[i];
+  return mk("arte", d, "where:" + x.i, T("{w}: in quale museo o città si trova quest'opera?", { w: qt(x.t) }), x.w, w && w.map(o => o.w), x.a + " · " + x.y); };
+const qMov = (L, tpl, key, c) => d => { const i = Math.floor(Math.random() * L.length), x = L[i];
   const w = pickD(x, d === 1 ? [L.filter((o, j) => Math.abs(j - i) > 2), L] : [L.filter((o, j) => j !== i && Math.abs(j - i) <= (d === 3 ? 2 : 4)), L.filter(o => o !== x)], 3, o => o.n);
-  return mk("arte", d, key + i, T(tpl, { w: x.who }), x.n, w && w.map(o => o.n), x.y + " · " + x.d); };
-const qArtMov = qMov(D.art.slice(8), "A quale corrente artistica appartengono questi nomi: {w}?", "am:");
-const qLitMov = qMov(D.movements, "A quale corrente letteraria appartengono questi nomi: {w}?", "lm:");
+  return mk(c, d, key + i, T(tpl, { w: x.who }), x.n, w && w.map(o => o.n), x.y + " · " + x.d); };
+const qArtMov = qMov(D.art.slice(8), "A quale corrente artistica appartengono questi nomi: {w}?", "am:", "arte");
+const qLitMov = qMov(D.movements, "A quale corrente letteraria appartengono questi nomi: {w}?", "lm:", "letteratura");
 
+/* ---- tipi di domanda con forme e confini ---- */
+const FCT = Object.entries(D.countries).map(([a2, x]) => ({ a2, p: x.p, s: x.s }));
+const popOf = m => (FCT.find(x => x.a2 === m.a2) || {}).p || 0;
+const qPop = d => { if (!QW) return null; const [lo, hi] = d === 1 ? [2.2, 1e9] : d === 2 ? [1.4, 3] : [1.15, 1.6], all = QW.filter(m => popOf(m) >= 3 && (d === 3 || famous(m)));
+  for (let g = 0; g < 40; g++) { const m = rnd(all), c = shuffle(all.filter(o => o !== m && o.r === m.r && popOf(m) / popOf(o) >= lo && popOf(m) / popOf(o) <= hi)).slice(0, 3); if (c.length < 3) continue;
+    return mk("geografia", d, "pop:" + m.a2 + c.map(o => o.a2).join(""), T("Quale di questi paesi è il più popoloso?"), m.n, c.map(o => o.n), popLines([m, ...c].sort((x, y) => popOf(y) - popOf(x)))); } return null; };
+const popS = m => nfmt(popOf(m)) + ({ it: " milioni", en: " million", de: " Mio.", fr: " millions", es: " millones", zh: "百万", ar: " مليون" }[LANG]), popLines = L => L.map(m => m.n + ": " + popS(m)).join("\n");
+const qOrdPop = d => { if (!QW) return null; const all = QW.filter(m => popOf(m) >= 3 && (d === 3 || cLevel(m) <= (d === 1 ? 1 : 2))); return mkOrd("geografia", d, "pop", "Metti in ordine questi paesi, dal più al meno popoloso.", spread(all, m => -Math.log(popOf(m)), m => m.n, Math.log(d === 1 ? 2 : d === 2 ? 1.5 : 1.25), d === 3 ? 1.5 : 9), m => m.n, popS); };
+const qOrdArea = d => { if (!QW) return null; const all = QW.filter(m => m.area > 5000 && (d === 3 || cLevel(m) <= (d === 1 ? 1 : 2))); return mkOrd("geografia", d, "area", "Metti in ordine questi paesi, dal più esteso al più piccolo.", spread(all, m => -Math.log(m.area), m => m.n, Math.log(d === 1 ? 2 : d === 2 ? 1.5 : 1.25), d === 3 ? 1.5 : 9), m => m.n, m => nfmt(Math.round(m.area)) + " km²"); };
+const plD = i => parseFloat(String(IT.planets[i].d).replace(",", "."));
+const qOrdPl = d => { const far = Math.random() < .5, idx = [0, 1, 2, 3, 4, 5, 6, 7], s0 = Math.floor(Math.random() * 5), set = d === 3 && far ? idx.slice(s0, s0 + 4) : shuffle(idx).slice(0, 4), f = far ? plD : i => -IT.planets[i].r;
+  set.sort((x, y) => f(x) - f(y)); if (!far && set.some((p, i) => i && Math.abs(IT.planets[p].r - IT.planets[set[i - 1]].r) < .15)) return null;
+  return mkOrd("scienza", d, far ? "pd" : "pr", far ? "Metti in ordine questi pianeti, dal più vicino al più lontano dal Sole." : "Metti in ordine questi pianeti, dal più grande al più piccolo.", set, i => D.planets[i].n, i => far ? D.planets[i].d : (IT.planets[i].r === 1 ? "1" : T("{v} volte la Terra", { v: nfmt(D.planets[i].r) }))); };
+const qOrdBook = d => mkOrd("letteratura", d, "bk", "Metti in ordine questi libri, dal più antico al più recente.", spread(BOOKS.filter(b => d === 3 || b.lv <= 2), b => b.n, b => b.t, ...(d === 1 ? [150, 3000] : d === 2 ? [50, 700] : [12, 150])), b => b.t, b => b.y);
+const qOrdFilm = d => mkOrd("cinema", d, "fm", "Metti in ordine questi film, dal più vecchio al più recente.", spread(FILMS.filter(f => d === 3 || f.lv <= 2), f => f.y, f => f.t, ...(d === 1 ? [12, 90] : d === 2 ? [6, 60] : [3, 30])), f => f.t, f => String(f.y));
+/* paesi confinanti: due paesi confinano se le loro forme condividono un tratto di confine */
+let NB = null;
+const NBSKIP = ["IL", "PS", "RS", "AL", "MK", "ME", "MA", "MR", "DZ", "CY", "UA", "IN", "PK", "AF", "KP"]; /* confini contesi o disegnati in modi diversi */
+const buildNB = w => {
+  const o = w.topo.objects[Object.keys(w.topo.objects)[0]], own = new Map(); NB = {};
+  o.geometries.forEach(g => { const m = w.meta[g.id]; if (!m || !g.arcs) return; for (const a of g.arcs.flat(3)) { const k = a < 0 ? ~a : a; if (!own.has(k)) own.set(k, new Set()); own.get(k).add(m); } });
+  own.forEach(s => { const L = [...s]; for (const a of L) for (const b of L) if (a !== b && a.r === b.r | /^(RU|TR|EG|GE|AZ|KZ)$/.test(a.a2) | /^(RU|TR|EG|GE|AZ|KZ)$/.test(b.a2)) (NB[a.a2] || (NB[a.a2] = new Set())).add(b); });
+};
+const nbQ = d => QW.filter(m => cLevel(m) === d && !NBSKIP.includes(m.a2) && NB[m.a2]);
+const nbX = m => T("{n} confina con: {l}", { n: m.n, l: [...NB[m.a2]].map(o => o.n).join(LANG === "zh" ? "、" : LANG === "ar" ? "، " : ", ") });
+const qNeigh = d => { if (!QW || !NB) return null; const m = rnd(nbQ(d)); if (!m) return null; const N = [...NB[m.a2]].filter(o => QW.includes(o)), out = QW.filter(o => o !== m && !NB[m.a2].has(o) && !NBSKIP.includes(o.a2));
+  const near = out.filter(o => N.some(n => NB[n.a2] && NB[n.a2].has(o))), P = [near.filter(o => o.r === m.r && (d > 1 || famous(o))), out.filter(o => o.r === m.r)], r = rnd(N); if (!r) return null;
+  return mk("geografia", d, "nb:" + m.a2, T("{n}: quale di questi paesi confina con lui?", { n: m.n }), r.n, pickD(r, P, 3, o => o.n)?.map(o => o.n), nbX(m)); };
+const qNeighNot = d => { if (!QW || !NB) return null; const m = rnd(nbQ(d).filter(m => NB[m.a2].size >= 3)); if (!m) return null; const N = shuffle([...NB[m.a2]].filter(o => QW.includes(o))), near = QW.filter(o => o !== m && !NB[m.a2].has(o) && !NBSKIP.includes(o.a2) && N.some(n => NB[n.a2] && NB[n.a2].has(o))), same = near.filter(o => o.r === m.r), r = rnd(same.length ? same : near); if (!r || N.length < 3) return null;
+  return mk("geografia", d, "nn:" + m.a2, T("{n}: quale di questi paesi NON confina con lui?", { n: m.n }), r.n, N.slice(0, 3).map(o => o.n), nbX(m)); };
+/* sagoma: il territorio principale di un paese, senza le parti lontane */
+const shapeSVG = f => {
+  const c = f.pm.c, r = f.pm.r, P = mkProj(c[1], c[0], clampN(r * 1.3, 1, 60)), B = [1e9, 1e9, -1e9, -1e9]; let d = "";
+  for (const pb of f.pb) if (pb === f.pm || angD(c[1], c[0], pb.c[1], pb.c[0]) < r * 1.5 + 1) pb.p.forEach((q, i) => d += ringPath(q, P, i ? null : B));
+  const w = B[2] - B[0], h = B[3] - B[1], p = Math.max(w, h) * .04;
+  return `<svg class="qshape" viewBox="${[B[0] - p, B[1] - p, w + 2 * p, h + 2 * p].map(v => v.toFixed(1)).join(" ")}" aria-hidden="true"><path d="${d}"/></svg>`;
+};
+const qShape = d => { if (!QF) return null; const all = QW.filter(m => MAPOK(m) && m.area > (d === 3 ? 1500 : 9000) && !["FJ", "KI", "CY", "MA", "UA"].includes(m.a2)), m = rnd(all.filter(o => cLevel(o) === d)); if (!m) return null;
+  return mk("geografia", d, "sh:" + m.a2, T("Di quale paese è questa sagoma?"), m.n, pickD(m, geoPools(m, d, all), 3, o => o.n)?.map(o => o.n), m.n + (m.cap ? " · " + m.cap : ""), { svg: shapeSVG(fOf(m.a2)) }); };
+const MONU = { 1: "IT FR GB US EG AU IN CN BR PE GR RU JP", 2: "ES PT DE TR JO KH ID MY AE DK CZ HR MX CL AR EC HU BE AT CU", 3: "PL RO BG LT BY ET MA NG IR PK PH MM LK UZ GE SY LB TN LY SD GH SN ML AO NA BO GT UY KR IQ AL KZ" };
+const qMonu = d => { if (!QW) return null; const x = rnd(FCT.filter(o => MONU[d].split(" ").includes(o.a2))), m = x && QW.find(o => o.a2 === x.a2); if (!m || !x.s || nrm(x.s).includes(nrm(m.n).slice(0, 5))) return null;
+  return mk("geografia", d, "mon:" + m.a2, T("In quale paese si trova questo luogo: {s}?", { s: x.s }), m.n, pickD(m, geoPools(m, d, QW), 3, o => o.n)?.map(o => o.n), x.s + " · " + m.n); };
+/* chi è? dalla descrizione, se non contiene già il nome */
+const BIO1 = ["Archimede", "Leonardo da Vinci", "Galileo Galilei", "Isaac Newton", "Charles Darwin", "Marie Curie", "Albert Einstein", "Alessandro Volta", "Giotto", "Michelangelo Buonarroti", "Caravaggio", "Sandro Botticelli", "Charlie Chaplin", "Steven Spielberg", "Alfred Hitchcock"];
+const y0 = s => { const m = String(s).match(/\d{3,4}/); return (m ? +m[0] : 1900) * (/a\.C\./.test(s) ? -1 : 1); };
+const bios = k => D[k].map((x, i) => ({ n: x.n, d: x.d, i, y: y0(IT[k][i].y), lv: BIO1.includes(IT[k][i].n) ? 1 : 2 })).filter(x => x.d && !String(x.n).split(/[\s·・]+/).some(p => p.length > 2 && nrm(x.d).includes(nrm(p))));
+const qBio = (c, k) => { const B = bios(k), all = D[k].map((x, i) => ({ n: x.n, y: y0(IT[k][i].y) })); return d => { const x = rnd(B.filter(o => o.lv === Math.min(2, d))); if (!x) return null; const O = all.filter(o => o.n !== x.n);
+  return mk(c, d, "bio:" + k + x.i, T("Chi è? «{d}»", { d: qt(x.d) }), x.n, pickD(x, d === 1 ? [O] : [byNear(O, x.y, o => o.y).slice(0, d === 3 ? 5 : 8)], 3, o => o.n)?.map(o => o.n), x.n); }; };
+/* quadri: l'immagine arriva dalle schede dell'arte */
+const PICS = D.art.map((a, i) => ({ a, cap: String(a.cap || ""), i })).filter(x => x.a.img && x.cap).map(x => ({ ...x, who: x.cap.split(/\s*[,，،、]\s*/)[0] }));
+const qPic = d => { const x = rnd(PICS), W = [...PICS.filter(o => o !== x).map(o => o.who), ...ARTS.filter(o => o.yy > 1820).map(o => o.a)]; if (!x) return null; const k = nrm(x.who).slice(-5);
+  return mk("arte", d, "pic:" + x.i, T("Di chi è questo quadro?"), x.who, pickD(x.who, [W.filter(o => !nrm(o).includes(k))], 3), x.cap, { pic: x.a.img }); };
+/* espressioni: i modi di dire italiani solo in italiano, le frasi latine in tutte le lingue */
+const SAY = (LANG === "it" ? ["modi", "prov", "lat"] : ["lat"]).flatMap(id => { const c = D.cur.find ? D.cur.find(o => o.id === id) : Object.values(D.cur).find(o => o.id === id); return (c ? c.items : []).filter(i => !/^(Gratis|Post scriptum|Chi è costui)/.test(i[0])).map((i, j) => ({ w: i[0], m: id === "lat" ? i[2].split(/(?<=[.。])\s*/)[0] : i[2], x: i[3] || i[1], id, k: id + j })); });
+const qSay = d => { const x = rnd(SAY), same = SAY.filter(o => o !== x && o.id === x.id); return x && mk("letteratura", d, "say:" + x.k, T("Che cosa vuol dire «{w}»?", { w: qt(x.w) }), x.m, pickD(x, [same], 3, o => o.m)?.map(o => o.m), x.x); };
 /* ---------- quiz su mappa ----------
    Mappe in SVG disegnate qui, con una proiezione ortografica centrata sulla zona della domanda:
    niente globo 3D, così restano leggere anche sui telefoni. */
@@ -2431,29 +2586,32 @@ const prepF = f => {
   return f;
 };
 const angD = (la1, lo1, la2, lo2) => Math.acos(clampN(Math.sin(la1 * RAD) * Math.sin(la2 * RAD) + Math.cos(la1 * RAD) * Math.cos(la2 * RAD) * Math.cos((lo2 - lo1) * RAD), -1, 1)) / RAD;
-/* span = metà della larghezza visibile, in gradi (al massimo 50, così l'orizzonte resta fuori dal riquadro) */
+/* span = metà della larghezza visibile, in gradi; oltre 90 il globo si vede tutto e si rimpicciolisce */
 const mkProj = (lat0, lon0, span) => {
-  const s0 = Math.sin(lat0 * RAD), c0 = Math.cos(lat0 * RAD), k = (MW / 2) / Math.sin(span * RAD);
-  const f = (lon, lat) => {
-    const p = lat * RAD, l = (lon - lon0) * RAD, cp = Math.cos(p), sp = Math.sin(p), cl = Math.cos(l);
-    let x = cp * Math.sin(l), y = c0 * sp - s0 * cp * cl; const vis = s0 * sp + c0 * cp * cl >= 0;
+  const s0 = Math.sin(lat0 * RAD), c0 = Math.cos(lat0 * RAD), k = span <= 90 ? (MW / 2) / Math.sin(span * RAD) : (MW / 2) * 90 / span, cl0 = Math.cos(lon0 * RAD), sl0 = Math.sin(lon0 * RAD);
+  /* u: il punto come vettore unitario; così muovere la mappa costa poche moltiplicazioni per punto */
+  const g = (u, i) => {
+    const a = u[i] * cl0 + u[i + 1] * sl0; let x = u[i + 1] * cl0 - u[i] * sl0, y = c0 * u[i + 2] - s0 * a; const vis = s0 * u[i + 2] + c0 * a >= 0;
     if (!vis) { const n = Math.hypot(x, y) || 1; x /= n; y /= n; }
     return [MW / 2 + x * k, MH / 2 - y * k, vis];
   };
+  const f = (lon, lat) => g([Math.cos(lat * RAD) * Math.cos(lon * RAD), Math.cos(lat * RAD) * Math.sin(lon * RAD), Math.sin(lat * RAD)], 0);
+  f.u = g;
   f.k = k; f.lat0 = lat0; f.lon0 = lon0; f.span = span; return f;
 };
 /* un anello in coordinate SVG; i punti dietro l'orizzonte scorrono lungo il bordo, fuori dal riquadro */
+const unitV = r => { const u = new Float32Array(r.length * 3); r.forEach((q, i) => { const p = q[1] * RAD, l = q[0] * RAD, c = Math.cos(p); u[i * 3] = c * Math.cos(l); u[i * 3 + 1] = c * Math.sin(l); u[i * 3 + 2] = Math.sin(p); }); return u; };
 const ringPath = (r, P, B) => {
-  let s = "", lx = 1e9, ly = 1e9, pa = null, n = 0;
-  for (const q of r) {
-    const [x, y, v] = P(q[0], q[1]);
+  let s = "", lx = 1e9, ly = 1e9, pa = null, n = 0, any = false; const U = r.u || (r.u = unitV(r));
+  for (let i = 0; i < U.length; i += 3) {
+    const [x, y, v] = P.u(U, i); if (v) any = true;
     if (!v && pa != null) { const a = Math.atan2(y - MH / 2, x - MW / 2); let d = a - pa; if (d > Math.PI) d -= 2 * Math.PI; if (d < -Math.PI) d += 2 * Math.PI; for (let t = .25; t < Math.abs(d); t += .25) { const b = pa + Math.sign(d) * t; s += "L" + (MW / 2 + Math.cos(b) * P.k).toFixed(1) + " " + (MH / 2 + Math.sin(b) * P.k).toFixed(1); } }
     pa = v ? null : Math.atan2(y - MH / 2, x - MW / 2);
     if (Math.abs(x - lx) + Math.abs(y - ly) < .9) continue;
     s += (n++ ? "L" : "M") + x.toFixed(1) + " " + y.toFixed(1); lx = x; ly = y;
     if (B && v) { if (x < B[0]) B[0] = x; if (y < B[1]) B[1] = y; if (x > B[2]) B[2] = x; if (y > B[3]) B[3] = y; }
   }
-  return n > 2 ? s + "Z" : "";
+  return n > 2 && any ? s + "Z" : "";
 };
 const offV = b => b[2] < -10 || b[0] > MW + 10 || b[3] < -10 || b[1] > MH + 10;
 /* percorso di un paese: d, riquadro complessivo b e riquadro del poligono principale bm */
@@ -2478,13 +2636,17 @@ const nAround = (lat, lon, span, F) => (F || QF).reduce((n, f) => n + (prepF(f).
 const widen = (lat, lon, span, F, min) => { while (span < 45 && nAround(lat, lon, span, F) < (min || 6)) span = Math.min(45, span * 1.35); return span; };
 const QMAPMIN = 300; /* km²: sotto questa superficie un paese non entra nelle domande su mappa */
 const MAPOK = m => m.area >= QMAPMIN && !!fOf(m.a2);
-/* vista per le domande «tocca il paese»: il paese non è sempre al centro */
-const findView = (f, d, spans) => {
-  const m = f.m, [s0, s1] = spans || (d === 1 ? [30, 44] : d === 2 ? [20, 32] : [11, 20]), lp = lpOf(m);
-  for (let g = 0; g < 8; g++) {
-    const s = s0 + Math.random() * (s1 - s0), lat = clampN(lp[0] + (Math.random() * 2 - 1) * s * .4, -58, 72), lon = lp[1] + (Math.random() * 2 - 1) * s * .55 / Math.max(.35, Math.cos(lat * RAD)), span = widen(lat, lon, s, null, 8);
-    const P = mkProj(lat, lon, span), r = featPath(f, P), c = P(lp[1], lp[0]); if (!r) continue;
-    if (ptIn(c, 24) && (inView(r.bm, 10) || bSize(r.bm) > MW * .55) && bSize(r.bm) >= (d === 3 ? 2 : 7)) return { lat, lon, span };
+/* vista per le domande «tocca il paese»: il paese giusto non sta mai al centro.
+   Facile: una zona ampia. Media: quasi un continente. Difficile: tutto il globo, e il paese può essere dall'altra parte. */
+const findView = (f, d) => {
+  const lp = lpOf(f.m);
+  if (d === 3) return { lat: Math.random() * 60 - 25, lon: lp[1] + (30 + Math.random() * 140) * (Math.random() < .5 ? -1 : 1), span: 125 };
+  const [s0, s1] = d === 1 ? [38, 52] : [58, 80];
+  for (let g = 0; g < 160; g++) {
+    const span = s0 + Math.random() * (s1 - s0), lat = clampN(lp[0] + (Math.random() * 2 - 1) * span * .75, -55, 68), lon = lp[1] + (Math.random() * 2 - 1) * span / Math.max(.35, Math.cos(lat * RAD));
+    const P = mkProj(lat, lon, span), c = P(lp[1], lp[0]), u = (c[0] - MW / 2) / (MW / 2), v = (c[1] - MH / 2) / (MH / 2);
+    if (!c[2] || !ptIn(c, 28) || Math.hypot(u, v) < .42 || nAround(lat, lon, span * .7) < 8) continue;
+    const r = featPath(f, P); if (r && (g > 120 || inView(r.bm, 2) || bSize(r.bm) > MW * .5)) return { lat, lon, span };
   }
   return null;
 };
@@ -2492,17 +2654,20 @@ const findView = (f, d, spans) => {
 const qMapWhich = d => {
   if (!QF) return null; const all = QW.filter(MAPOK), m = rnd(all.filter(o => cLevel(o) === d)); if (!m) return null;
   const f = fOf(m.a2), lp = lpOf(m), s = clampN(f.pm.r * (d === 1 ? 2.4 : 2) + (d === 1 ? 9 : 6), 7, 50);
-  const lat = lp[0] + (Math.random() - .5) * s * .3, lon = lp[1] + (Math.random() - .5) * s * .4, span = widen(lat, lon, s), P = mkProj(lat, lon, span), r = featPath(f, P);
+  const lat = lp[0] + (Math.random() - .5) * s * .5, lon = lp[1] + (Math.random() - .5) * s * .7 / Math.max(.4, Math.cos(lp[0] * RAD)), span = widen(lat, lon, s), P = mkProj(lat, lon, span), r = featPath(f, P);
   if (!r || !(inView(r.bm, 8) || bSize(r.bm) > MW * .6)) return null;
   const w = pickD(m, geoPools(m, d, all), 3, o => o.n);
   return w && { c: "geografia", d, k: "mw:" + m.a2, q: T("Quale paese è evidenziato sulla mappa?"), a: [m.n, ...w.map(o => o.n)], x: m.n + " · " + (m.srD || m.sr || m.rD || m.r), map: { lat, lon, span, hi: [f.qid], t: f.qid } };
 };
-/* 2) tocca il paese sulla mappa */
-const qMapFind = d => {
-  if (!QF) return null; const m = rnd(QW.filter(o => MAPOK(o) && cLevel(o) === d)); if (!m) return null;
+/* 2) tocca il paese sulla mappa: dal nome, dalla capitale o dalla bandiera */
+const mapFind = (key, tpl, more, ok) => d => {
+  if (!QF) return null; const m = rnd(QW.filter(o => MAPOK(o) && cLevel(o) === d && (!ok || ok(o)))); if (!m) return null;
   const f = fOf(m.a2), v = findView(f, d); if (!v) return null;
-  return { c: "geografia", d, k: "mf:" + m.a2, q: T("Tocca sulla mappa: {n}", { n: m.n }), hint: T("Tocca il paese sulla mappa"), a: [m.n], x: m.n + " · " + (m.srD || m.sr || m.rD || m.r), map: { ...v, tap: "c", t: f.qid } };
+  return { c: "geografia", d, k: key + m.a2, q: T(tpl, { n: m.n, c: m.cap }), hint: T(d === 3 ? "Gira il globo: il paese può essere anche dall'altra parte." : "Trascina la mappa per spostarti, usa due dita o i tasti per lo zoom."), a: [m.n], x: [m.n, m.cap, m.srD || m.sr || m.rD || m.r].filter(Boolean).join(" · "), map: { ...v, tap: "c", t: f.qid }, ...(more ? more(m) : {}) };
 };
+const qMapFind = mapFind("mf:", "Tocca sulla mappa: {n}");
+const qMapFindC = mapFind("mfc:", "Tocca il paese che ha come capitale {c}", null, m => m.cap && !NOCAP.includes(m.a2) && !giveaway(m.n, m.cap));
+const qMapFindF = mapFind("mff:", "Tocca il paese che ha questa bandiera", m => ({ img: "img/flags/" + m.a2.toLowerCase() + ".svg" }), m => !simOf(m).length);
 /* 3) dov'è questa capitale? quattro punti sulla mappa */
 const v3 = (lat, lon) => [Math.cos(lat * RAD) * Math.cos(lon * RAD), Math.cos(lat * RAD) * Math.sin(lon * RAD), Math.sin(lat * RAD)];
 const qMapCap = d => {
@@ -2547,23 +2712,17 @@ const qHistMap = d => {
 const todayOf = g => { if (!QF) return ""; const T0 = QF.filter(m => { const q = lpOf(m.m); return q && g.fs.some(f => featIn([q[1], q[0]], f)); }).sort((a, b) => (b.m.area || 0) - (a.m.area || 0));
   const L = [...new Set(T0.map(m => m.m.n))], sep = LANG === "zh" ? "、" : LANG === "ar" ? "، " : ", ";
   return L.length ? HU("today") + (LANG === "zh" ? "：" : LANG === "fr" ? " : " : ": ") + L.slice(0, 6).join(sep) + (L.length > 6 ? sep + "…" : "") : ""; };
-/* 5) dove è successo? un evento della storia di un paese: tocca il paese di oggi */
-const EVH = Object.entries(D.hist || {}).flatMap(([a2, h]) => (h.e || []).map((e, i) => ({ a2, y: e[0], t: e[1], d: e[2], i })));
-const EVSKIP = new Set("IT6 IT9 GR7 ES5 ES7 ZA5 BR6 AR5 NG6 PT0 PT2 PT3 PT5 PL1 PL3 RU0 RU1 RU8 DE3 DE7 SE0 SE2 SE3 SE5 GB5 GB7 GB8 NL0 NL1 IN6 UA4 UA6 GR4 GR5 IL2 IL3 EG0 EG5 EG6 MA0 MA4 MA5 ET2 ET6 NG3 NG4 GH2 GH3 KE1 KE4 IQ5 ID4 ID5 VN1 VN4 MX5 AR1 AR2 AR4 PE4 PE5 CL2 CL3 JP6 JP7 ZA2 SA2 SA4 IR1 GR2 IR3 CN5 CN9 AU1 AU3 AU4 NZ3 NZ4 CH1 CH2 CH4 AT5 US0 US1 US5 US6 CA2 CA3 CA4 CU0 CU1 CU2 BR1 BR4 IE1 IE5 FR8 TH4".split(" "));
-const FAMC = ["IT", "FR", "ES", "GB", "DE", "US", "CN", "JP", "EG", "RU", "IN", "BR", "GR", "MX", "AU", "TR", "CA"];
-const evLv = e => !FAMC.includes(e.a2) ? 3 : e.y < 1000 ? 2 : e.y >= 1500 ? 1 : 2;
-const evGive = (e, m) => { const t = nrm(e.t), n = nrm(m.n), c = nrm(m.cap || ""); return t.includes(n.slice(0, Math.min(5, n.length))) || (c.length > 2 && t.includes(c.slice(0, Math.min(5, c.length)))) || (m.l || []).some(l => nrm(l).length > 3 && t.includes(nrm(l).slice(0, 5))); };
+/* 5) dove è successo? domande scritte a mano (quiz/<lingua>.js, "places"): tocca il paese di oggi */
 const qEvMap = d => {
-  if (!QF) return null; const P = EVH.filter(e => !EVSKIP.has(e.a2 + e.i) && (evLv(e) === d || (d === 3 && evLv(e) === 2)) && e.y > -3500), e = rnd(P); if (!e) return null;
-  const f = fOf(e.a2); if (!f || evGive(e, f.m)) return null;
-  const v = findView(f, Math.min(d, 2), d === 3 ? [22, 36] : [28, 44]); if (!v) return null;
-  return { c: "storia", d, k: "me:" + e.a2 + e.i, q: T("«{t}» ({y}): dove è successo?", { t: qt(e.t), y: fmtY(e.y) }), hint: T("Tocca il paese di oggi sulla mappa"), a: [f.m.n], x: f.m.n + " · " + e.d, map: { ...v, tap: "c", t: f.qid } };
+  if (!QF) return null; const L = MQ.places.map((p, i) => [...p, i]).filter(p => p[1] === d), e = rnd(L), f = e && fOf(e[0]); if (!f) return null;
+  const v = findView(f, Math.min(d, 2)); if (!v) return null;
+  return { c: "storia", d, k: "me:" + e[3], q: e[2], hint: T("Tocca il paese di oggi sulla mappa"), a: [f.m.n], x: [f.m.n, f.m.srD || f.m.sr || f.m.r].filter(Boolean).join(" · "), map: { ...v, tap: "c", t: f.qid } };
 };
-const MAPGEN = [qMapWhich, qMapFind, qMapCap, qHistMap, qEvMap];
 /* carica i paesi con la loro forma e, se serve, qualche mappa storica */
 async function loadMaps(nHist, d) {
   try { const w = await loadWorld(); if (!QW) QW = Object.values(w.meta).filter(m => m.r !== "Antartide" && /^[A-Z]{2}$/.test(m.a2) && !NOQ.includes(m.a2));
-    if (!QF) QF = geoFeats(w.topo).filter(f => w.meta[f.id] && f.geometry && w.meta[f.id].r !== "Antartide").map(f => { f.m = w.meta[f.id]; f.qid = String(f.id); return prepF(f); }); } catch (e) { return false; }
+    if (!QF) QF = geoFeats(w.topo).filter(f => w.meta[f.id] && f.geometry && w.meta[f.id].r !== "Antartide").map(f => { f.m = w.meta[f.id]; f.qid = String(f.id); return prepF(f); });
+    if (!NB) buildNB(w); } catch (e) { return false; }
   if (nHist) { const pool = HYQ[d === "rnd" ? 3 : +d] || HYQ[2], fresh = shuffle(pool.filter(y => !HL[y])), ys = (fresh.length ? fresh : shuffle(pool)).slice(0, nHist);
     await Promise.all(ys.map(y => loadHQ(y).catch(() => null))); }
   return true;
@@ -2583,152 +2742,238 @@ function mapSVG(q, res) {
   /* paesi molto piccoli: un cerchio per vederli */
   const ring = (id, cls) => { const b = R.b[id], c = R.lp[id] || (b && [(b[0] + b[2]) / 2, (b[1] + b[3]) / 2]); if (c && (!b || bSize(b) < 10)) marks += `<circle class="ring ${cls}" cx="${c[0].toFixed(1)}" cy="${c[1].toFixed(1)}" r="11"/>`; };
   if (!M.tap || res) { if (M.hist == null) hi.forEach(id => ring(id, res && res.ok === id ? "ok" : "")); else if (M.t && !(R.b[M.t] && bSize(R.b[M.t]) >= 10)) ring(M.t, res ? "ok" : ""); }
-  if (res && res.no) ring(res.no, "no"); if (res && res.at) marks += `<circle class="tapx" cx="${res.at[0].toFixed(1)}" cy="${res.at[1].toFixed(1)}" r="5"/>`; if (res && res.ok && M.tap === "c") ring(res.ok, "ok");
+  if (res && res.no) ring(res.no, "no"); if (res && res.ok && M.tap === "c") ring(res.ok, "ok");
   R.tiny = M.t && (!R.b[M.t] || bSize(R.b[M.t]) < 12);
   if (M.dots) { R.dots = M.dots.map(o => P(o.ll[1], o.ll[0])); R.dots.forEach((p, i) => { const o = M.dots[i], st = res ? (o.ok ? "ok" : res.no === i ? "no" : "") : ""; marks += `<circle class="dot ${st}" data-dot="${i}" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${res ? 6 : 7.5}"/>`; if (res) lab(p, o.t, st); }); }
   if (res && res.lab) for (const [id, t, cls] of res.lab) { const c = R.lp[id] || (R.b[id] && [(R.b[id][0] + R.b[id][2]) / 2, (R.b[id][1] + R.b[id][3]) / 2]); if (c) lab(c, t, cls); }
   q.rt = R;
-  return `<svg viewBox="0 0 ${MW} ${MH}" role="img" aria-label="${esc(T("Mappa"))}"><rect class="sea" width="${MW}" height="${MH}"/>${land}${top}${marks}${labs}</svg>`;
+  return `<svg viewBox="0 0 ${MW} ${MH}" role="img" aria-label="${esc(T("Mappa"))}"><rect class="sky" width="${MW}" height="${MH}"/><circle class="sea" cx="${MW / 2}" cy="${MH / 2}" r="${P.k.toFixed(1)}"/>${M.span > 50 ? `<clipPath id="qlimb"><circle cx="${MW / 2}" cy="${MH / 2}" r="${(P.k - 1).toFixed(1)}"/></clipPath><g clip-path="url(#qlimb)">${land}${top}</g>` : land + top}${marks}${labs}</svg>`;
 }
-const drawMap = (q, res) => { const el = $("#qmap"); if (el) { el.innerHTML = mapSVG(q, res); el.classList.toggle("tap", !!q.map.tap && !res); } };
+const curQ = () => Q && Q.list[Q.i];
+const drawMap = (q, res) => { if (res) q.res = res; const el = $("#qmap"); if (el && q === curQ()) { el.innerHTML = mapSVG(q, q.res); el.classList.toggle("tap", !!q.map.tap && !q.res); } };
+/* ---- muovere la mappa: trascina, due dita, rotella o tasti ---- */
+const kOf = s => s <= 90 ? (MW / 2) / Math.sin(s * RAD) : (MW / 2) * 90 / s;
+const spanOf = k => k >= MW / 2 ? Math.asin((MW / 2) / k) / RAD : 90 * (MW / 2) / k;
+const KMIN = kOf(125), KMAX = kOf(2.5);
+let mapRaf = 0, flyId = 0, mapMoved = false, pinch0 = 0;
+const PTR = new Map();
+const redraw = q => { if (!mapRaf) mapRaf = requestAnimationFrame(() => { mapRaf = 0; if (q === curQ()) drawMap(q); }); };
+const zoomBy = (q, f) => { q.map.span = spanOf(clampN(kOf(q.map.span) * f, KMIN, KMAX)); };
+const mapFly = (q, to, ms) => {
+  const M = q.map, a = { lat: M.lat, lon: M.lon, k: Math.log(kOf(M.span)) }, k1 = Math.log(kOf(to.span)), id = ++flyId, t0 = performance.now(); let dl = ((to.lon - a.lon) % 360 + 540) % 360 - 180;
+  if (matchMedia("(prefers-reduced-motion:reduce)").matches) ms = 1;
+  const step = t => { if (id !== flyId || q !== curQ()) return; const p = clampN((t - t0) / ms, 0, 1), e = p < .5 ? 2 * p * p : 1 - 2 * (1 - p) * (1 - p);
+    M.lat = a.lat + (to.lat - a.lat) * e; M.lon = a.lon + dl * e; M.span = spanOf(Math.exp(a.k + (k1 - a.k) * e)); drawMap(q); if (p < 1) requestAnimationFrame(step); };
+  requestAnimationFrame(step);
+};
+const ptrDist = () => { const [a, b] = [...PTR.values()]; return Math.hypot(a.x - b.x, a.y - b.y) || 1; };
+$("#quizbox").addEventListener("pointerdown", e => {
+  const el = e.target.closest("#qmap"); if (!el || !curQ()) return; flyId++;
+  if (!PTR.size) mapMoved = false;
+  PTR.set(e.pointerId, { x: e.clientX, y: e.clientY, sx: e.clientX, sy: e.clientY }); try { el.setPointerCapture(e.pointerId); } catch (er) {}
+  if (PTR.size === 2) { pinch0 = ptrDist(); mapMoved = true; }
+});
+$("#quizbox").addEventListener("pointermove", e => {
+  const p = PTR.get(e.pointerId), q = curQ(), el = $("#qmap"); if (!p || !q || !q.map || !el) return;
+  const dx = e.clientX - p.x, dy = e.clientY - p.y;
+  if (!mapMoved && Math.hypot(e.clientX - p.sx, e.clientY - p.sy) < 7) return;
+  mapMoved = true; p.x = e.clientX; p.y = e.clientY; const M = q.map, n = PTR.size, s = MW / el.clientWidth / n / kOf(M.span) / RAD;
+  M.lat = clampN(M.lat + dy * s, -80, 80); M.lon -= dx * s / Math.max(.3, Math.cos(M.lat * RAD));
+  if (n === 2) { const d = ptrDist(); zoomBy(q, d / pinch0); pinch0 = d; }
+  redraw(q);
+});
+const ptrEnd = e => { PTR.delete(e.pointerId); };
+addEventListener("pointerup", ptrEnd); addEventListener("pointercancel", ptrEnd);
+$("#quizbox").addEventListener("wheel", e => { const q = curQ(); if (!q || !q.map || !e.target.closest("#qmap")) return; e.preventDefault(); flyId++; zoomBy(q, Math.exp(-e.deltaY * .0016)); redraw(q); }, { passive: false });
+const mapBtn = b => { const q = curQ(); if (!q || !q.map) return; const M = q.map; if (b === "0") return mapFly(q, M.v0, 450); mapFly(q, { lat: M.lat, lon: M.lon, span: spanOf(clampN(kOf(M.span) * (b === "+" ? 1.8 : 1 / 1.8), KMIN, KMAX)) }, 220); };
+/* dopo la risposta: se il paese giusto non si vede bene, la mappa ci va sopra */
+const flyRight = (q, other) => {
+  const f = q.map.hist == null && QF.find(o => o.qid === q.map.t); if (!f || q.map.dots) return;
+  const lp = lpOf(f.m), P = mkProj(q.map.lat, q.map.lon, q.map.span), c = P(lp[1], lp[0]), r = featPath(f, P);
+  if (c[2] && ptIn(c, 30) && r && bSize(r.bm) >= 14) return;
+  let span = clampN(f.pm.r * 2.2 + 9, 11, 62), lat = lp[0], lon = lp[1];
+  if (other) { const o = lpOf(other.m), a = angD(lp[0], lp[1], o[0], o[1]); if (a < 45) span = clampN(a * 1.6 + 4, span, 62); }
+  mapFly(q, { lat: clampN(lat, -70, 74), lon, span }, 750);
+};
 function mapTap(e) {
-  const q = Q.list[Q.i], R = q.rt, svg = $("#qmap svg"); if (!R || !svg || !q.map.tap) return;
+  const q = curQ(), R = q.rt, svg = $("#qmap svg"); if (mapMoved || !R || !svg || !q.map.tap) return;
   const pt = svg.createSVGPoint(); pt.x = e.clientX; pt.y = e.clientY; const p = pt.matrixTransform(svg.getScreenCTM().inverse());
   if (q.map.dots) { let bi = -1, bd = 34; R.dots.forEach((c, i) => { const dd = Math.hypot(c[0] - p.x, c[1] - p.y); if (dd < bd) { bd = dd; bi = i; } }); if (bi < 0) return;
     const ok = !!q.map.dots[bi].ok; return mapDone(q, ok, { no: ok ? null : bi }); }
-  const hit = e.target.closest && e.target.closest("[data-id]"); let id = hit ? hit.dataset.id : null;
+  const el = document.elementFromPoint(e.clientX, e.clientY), hit = el && el.closest && el.closest("#qmap [data-id]"); let id = hit ? hit.dataset.id : null;
   const tc = R.lp[q.map.t]; if (tc && R.tiny && Math.hypot(tc[0] - p.x, tc[1] - p.y) < 16) id = q.map.t;
   /* zone contese disegnate due volte (es. Kashmir): se il punto sta anche nel paese giusto, vale */
   try { const tp = svg.querySelector(`[data-id="${q.map.t}"]`), sp = svg.createSVGPoint(); sp.x = p.x; sp.y = p.y; if (id !== q.map.t && tp && tp.isPointInFill(sp)) id = q.map.t; } catch (er) {}
-  if (!id) { let bd = 16; for (const [k, c] of Object.entries(R.lp)) { const dd = Math.hypot(c[0] - p.x, c[1] - p.y); if (dd < bd) { bd = dd; id = k; } } }
-  const nm = k => { const f = QF.find(o => o.qid === k); return f ? f.m.n : ""; };
-  /* tocco sul mare: conta come risposta sbagliata, e si vede dove si è toccato */
-  if (!id) return mapDone(q, false, { ok: q.map.t, at: [p.x, p.y], lab: [[q.map.t, nm(q.map.t), "ok"]] }, "");
-  const ok = id === q.map.t;
-  mapDone(q, ok, { ok: q.map.t, no: ok ? null : id, lab: [[q.map.t, nm(q.map.t), "ok"], ...(ok ? [] : [[id, nm(id), "no"]])] }, ok ? "" : nm(id));
+  if (!id) { let bd = 14; for (const [k, c] of Object.entries(R.lp)) { const dd = Math.hypot(c[0] - p.x, c[1] - p.y); if (dd < bd) { bd = dd; id = k; } } }
+  if (!id) return; /* un tocco sul mare non conta come risposta */
+  const fo = QF.find(o => o.qid === id), ft = QF.find(o => o.qid === q.map.t), ok = id === q.map.t;
+  mapDone(q, ok, { ok: q.map.t, no: ok ? null : id, lab: [[q.map.t, ft.m.n, "ok"], ...(ok ? [] : [[id, fo ? fo.m.n : "", "no"]])] }, ok || !fo ? "" : fo.m.n);
+  flyRight(q, ok ? null : fo);
 }
+/* segna la risposta: punteggio della partita e grafico dei punti di forza */
+const mark = (q, ok) => { Q.done = true; if (ok) Q.score++; Q.log.push({ q, ok }); addStat(q, ok); drawMini(); };
+const nextBtn = () => `<button class="btn" id="qnext">${Q.i + 1 < Q.list.length ? "Avanti" : "Vedi il risultato"}</button>`;
 function mapDone(q, ok, res, tapped) {
-  Q.done = true; if (ok) { Q.score++; PROG[q.c] = (PROG[q.c] || 0) + 1; }
-  drawMap(q, res);
+  mark(q, ok); drawMap(q, res);
   const ex = $("#expl"); ex.style.display = "block";
   const head = ok ? T("Esatto!") : q.map.dots ? T("Il punto giusto è quello verde.") : tapped ? T("Hai toccato: {n}. Il paese giusto è in verde.", { n: tapped }) : T("Il paese giusto è in verde.");
-  ex.innerHTML = `<b>${esc(head)}</b><p class="mut small" style="margin-top:4px;white-space:pre-line">${esc(q.x || "")}</p><button class="btn" id="qnext">${Q.i + 1 < Q.list.length ? "Avanti" : "Vedi il risultato"}</button>`;
+  ex.innerHTML = `<b>${esc(head)}</b><p class="mut small" style="margin-top:4px;white-space:pre-line">${esc(q.x || "")}</p>${nextBtn()}`;
 }
-const GEN = {
-  storia: [qYear("storia", EVX, "ev:"), qYear("storia", EVX, "ev:"), qFirst("storia", EVX.filter(e => e.y > -3500), "evf:"), qYear("storia", RELQ, "rel:"), qHistMap, qEvMap],
-  geografia: [qCap, qCapR, qFlag, qFlagR, qArea, qRegion, qMapWhich, qMapFind, qMapCap],
-  scienza: [qSym, qSymR, qFam, qDisc, qPlanet, qYear("scienza", SCX, "sc:"), qFirst("scienza", SCX, "scf:", "Quale di queste tappe della scienza è arrivata prima?")],
-  cinema: [qDir, qFilmY, qDirFilm, qMusic],
-  arte: [qBook, qBookFirst, qWork, qWhere, qArtMov, qLitMov]
-};
+/* ---------- scelta delle domande ----------
+   Ogni generatore ha una famiglia (l'argomento) e un genere (come si presenta la domanda):
+   servono a variare la partita e a non mettere vicine due domande simili. */
+const evY = qYear("storia"), scY = qYear("scienza"), evF = qFirst("storia", "Quale di questi eventi è avvenuto per primo?"), scF = qFirst("scienza", "Quale di queste tappe della scienza è arrivata prima?"), evO = qOrdEv("storia", "Metti in ordine questi eventi, dal più antico al più recente."), scO = qOrdEv("scienza", "Metti in ordine queste tappe della scienza, dalla più antica alla più recente."), bSci = qBio("scienza", "scientists"), bDir = qBio("cinema", "directors"), bArt = qBio("arte", "artists");
+const GK = new Map([[evY, "date year storia"], [scY, "date year scienza"], [evF, "date first storia"], [scF, "date first scienza"], [evO, "date order storia"], [scO, "date order scienza"],
+  [qCap, "cap cap geografia"], [qCapR, "cap capr geografia"], [qFlag, "flag flag geografia"], [qFlagR, "flag flagr geografia"], [qArea, "size size geografia"], [qPop, "size size geografia"], [qOrdArea, "size order geografia"], [qOrdPop, "size order geografia"], [qRegion, "reg where geografia"], [qNeigh, "nb nb geografia"], [qNeighNot, "nb nbn geografia"], [qShape, "shape shape geografia"], [qMonu, "monu where geografia"],
+  [qMapWhich, "mapw map geografia"], [qMapFind, "mapf mapf geografia"], [qMapFindC, "mapf mapfc geografia"], [qMapFindF, "mapf mapff geografia"], [qMapCap, "mapd mapd geografia"], [qHistMap, "maph map storia"], [qEvMap, "mape mape storia"],
+  [qSym, "el sym scienza"], [qSymR, "el symr scienza"], [qFam, "el fam scienza"], [qDisc, "disc who scienza"], [qPlanet, "pl which scienza"], [qOrdPl, "pl order scienza"], [bSci, "bio bio scienza"],
+  [qDir, "dir who cinema"], [qDirFilm, "dir which cinema"], [qFilmY, "film year cinema"], [qOrdFilm, "film order cinema"], [bDir, "bio bio cinema"], [qMusic, "mus names musica"],
+  [qWork, "work who arte"], [qWhere, "work place arte"], [qArtMov, "mov names arte"], [bArt, "bio bio arte"], [qPic, "pic pic arte"],
+  [qBook, "book who letteratura"], [qBookFirst, "book first letteratura"], [qOrdBook, "book order letteratura"], [qLitMov, "mov names letteratura"], [qSay, "say what letteratura"]].map(([f, s]) => [f, s.split(" ")]));
+const GEN = {}; GK.forEach(([, , c], f) => (GEN[c] || (GEN[c] = [])).push(f));
 const SPECIAL = {
-  cap: [qCap, qCap, qCapR], flag: [qFlag, qFlag, qFlagR],
-  date: [qYear("storia", EVX, "ev:"), qYear("storia", EVX, "ev:"), qFirst("storia", EVX, "evf:"), qYear("storia", RELQ, "rel:"), qYear("scienza", SCX, "sc:"), qBookFirst, qFilmY],
-  el: [qSym, qSymR, qFam], opere: [qBook, qWork, qWhere, qDir, qDirFilm, qMusic, qArtMov, qLitMov, qBookFirst],
-  mgiro: [qMapWhich, qMapFind, qMapCap, qHistMap, qEvMap], mpaese: [qMapWhich, d => qMapWhich(d)], mtrova: [qMapFind, d => qMapFind(d)],
-  mcap: [qMapCap, d => qMapCap(d)], mstoria: [qHistMap, d => qHistMap(d)], mevento: [qEvMap, d => qEvMap(d)]
+  cap: [qCap, qCapR], flag: [qFlag, qFlagR],
+  date: [evY, evF, evO, scY, scF, qBookFirst, qOrdBook, qFilmY, qOrdFilm],
+  ord: [evO, scO, qOrdArea, qOrdPop, qOrdPl, qOrdBook, qOrdFilm],
+  el: [qSym, qSymR, qFam], opere: [qBook, qWork, qWhere, qDir, qDirFilm, qMusic, qArtMov, qLitMov, qPic, bArt, bDir],
+  confini: [qNeigh, qNeighNot], dire: [qSay],
+  mgiro: [qMapWhich, qMapFind, qMapFindC, qMapFindF, qMapCap, qHistMap, qEvMap, qShape], mpaese: [qMapWhich, qShape], mtrova: [qMapFind, qMapFindC, qMapFindF],
+  mcap: [qMapCap], mstoria: [qHistMap], mevento: [qEvMap]
 };
-const MAPM = ["mgiro", "mpaese", "mtrova", "mcap", "mstoria", "mevento"];
-/* n domande diverse: mai la stessa risposta due volte, prima quelle non viste di recente, e ogni tipo al massimo una volta nelle partite per materia */
-// famiglie di generatori: in una partita per materia, al massimo una domanda per tipo (es. un solo simbolo chimico)
-const FAMS = new Map([[qSym, "el"], [qSymR, "el"], [qFam, "el"], [qCap, "cap"], [qCapR, "cap"], [qFlag, "flag"], [qFlagR, "flag"], [qBook, "book"], [qBookFirst, "book"], [qWork, "work"], [qWhere, "work"], [qDir, "dir"], [qDirFilm, "dir"], [qMapWhich, "mapc"], [qMapFind, "mapc"], [qMapCap, "cap"], [qHistMap, "hmap"], [qEvMap, "hmap"]]);
-const famOf = f => FAMS.get(f) || f.fam || f;
-const genList = (gens, n, seen, used) => {
-  const out = [], cnt = new Map(), small = n <= 4, key = small ? famOf : (f => f);
-  const lim = small ? Math.max(1, Math.ceil(n / new Set(gens.map(famOf)).size)) : 7;
-  for (let g = 0; out.length < n && g < n * 60; g++) {
-    const d = qdiff === "rnd" ? 1 + Math.floor(Math.random() * 3) : +qdiff, f = rnd(gens); let q = null;
-    if ((cnt.get(key(f)) || 0) >= lim && g < n * 30) continue;
-    try { q = f(d); } catch (e) { q = null; }
-    if (!q || used.has(q.k) || used.has(nrm(q.a[0]) + q.c) || (g < n * 40 && seen.has(q.k))) continue;
-    used.add(q.k); used.add(nrm(q.a[0]) + q.c); cnt.set(key(f), (cnt.get(key(f)) || 0) + 1); out.push(q);
-  }
+const MAPM = ["mgiro", "mpaese", "mtrova", "mcap", "mstoria", "mevento"], NOMAP = ["scienza", "cinema", "musica", "arte", "letteratura", "date", "el", "opere", "dire"], ONLYW = ["cap", "flag", "ord"];
+/* parole rare in comune: due domande che le condividono parlano quasi sempre della stessa cosa */
+const DF = new Map(), words = q => q.ws || (q.ws = new Set(((q.k && !/^(yr|me):/.test(q.k) ? "" : q.q + " ") + q.a[0]).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(w => w.length > 4 && !/^\d+$/.test(w))));
+D.quiz.forEach(q => words(q).forEach(w => DF.set(w, (DF.get(w) || 0) + 1)));
+const akin = (a, b) => { if (nrm(a.a[0]) === nrm(b.a[0])) return true; for (const w of words(a)) if (words(b).has(w) && (DF.get(w) || 0) <= 7) return true; return false; };
+const LOOK = { map: "m", mapf: "m", mapfc: "m", mapff: "m", mapd: "m", mape: "m", nb: "n", nbn: "n", flag: "f", flagr: "f", cap: "c", capr: "c", sym: "e", symr: "e", fam: "e", year: "y", first: "y", order: "o" };
+const clash = (a, b) => (a.f === b.f ? 6 : 0) + (LOOK[a.f] && LOOK[a.f] === LOOK[b.f] ? 4 : 0) + (a.c === b.c ? 3 : 0) + (a.fam && a.fam === b.fam ? 2 : 0) + (akin(a, b) ? 8 : 0);
+/* ordine della partita: vicine le domande più diverse tra loro */
+const arrange = list => {
+  const cost = L => { let s = 0; for (let i = 1; i < L.length; i++) { s += clash(L[i], L[i - 1]); if (i > 1) s += clash(L[i], L[i - 2]) * .3; } return s; }; let best = list, bc = Infinity;
+  for (let r = 0; r < 6; r++) { let L = shuffle(list), c = cost(L), go = true; while (go) { go = false; for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) { [L[i], L[j]] = [L[j], L[i]]; const n = cost(L); if (n < c - 1e-9) { c = n; go = true; } else [L[i], L[j]] = [L[j], L[i]]; } } if (c < bc) { bc = c; best = L; } }
+  return best;
+};
+/* n domande generate: a ogni passo il tipo meno usato finora; prima quelle non viste di recente */
+const genList = (gens, n, seen, have, dd) => {
+  const out = [], fail = new Map(), num = (k, v) => [...have, ...out].filter(q => q[k] === v).length;
+  for (let pass = 0; pass < 2; pass++) { fail.clear();
+    while (out.length < n) {
+      const L = gens.filter(f => (fail.get(f) || 0) < 40); if (!L.length) break;
+      const sc = f => { const [fam, kind, c] = GK.get(f); return num("fam", fam) * 4 + num("f", kind) * 3 + num("c", c) * 2; }, mn = Math.min(...L.map(sc)), f = rnd(L.filter(f => sc(f) === mn)), d = dd || (qdiff === "rnd" ? 1 + Math.floor(Math.random() * 3) : +qdiff);
+      let q = null; try { q = f(d); } catch (e) { q = null; }
+      if (!q || [...have, ...out].some(o => o.k === q.k || (nrm(o.a[0]) === nrm(q.a[0]) && !o.ord && !q.ord) || (o.map && q.map && o.map.t && o.map.t === q.map.t)) || (!pass && seen.has(q.k))) { fail.set(f, (fail.get(f) || 0) + 1); continue; }
+      const [fam, kind] = GK.get(f); q.fam = fam; q.f = kind; out.push(q); fail.set(f, 0);
+    } }
   return out;
 };
-const QSPEC = [["cap", "i-globe", "var(--geo)", "Capitali del mondo", "Oltre 170 paesi, anche al contrario"], ["flag", "i-flag", "var(--geo)", "Bandiere", "Riconosci la bandiera o trovala tra quattro"], ["date", "i-time", "var(--storia)", "Date della storia", "In che anno? Che cosa è successo prima?"], ["el", "i-atom", "var(--sci)", "Elementi chimici", "Simboli e famiglie della tavola periodica"], ["opere", "i-brush", "var(--arte)", "Autori e capolavori", "Libri, quadri, film e musica"]];
-const QMAP = [["mgiro", "i-globe", "var(--ink)", "Giro del mondo", "10 domande su mappa di ogni tipo"], ["mpaese", "i-map", "var(--geo)", "Che paese è?", "Riconosci il paese evidenziato sulla mappa"], ["mtrova", "i-pin", "var(--geo)", "Trova il paese", "Tocca sulla mappa il paese giusto"], ["mcap", "i-pin", "var(--geo)", "Capitali sulla mappa", "Tocca il punto dove si trova la capitale"], ["mstoria", "i-map", "var(--storia)", "Mappe della storia", "Stati e imperi del passato, dall'antichità al 1945"], ["mevento", "i-time", "var(--storia)", "Dove è successo?", "Un evento della storia: tocca il paese di oggi"]];
+/* n domande scritte a mano: prima le meno viste, mai due sullo stesso argomento, generi e materie variati */
+const pickHand = (base, n, seen, mix) => {
+  const rank = q => seen.has(q.q) ? seen.get(q.q) : -1, L = shuffle(base).sort((a, b) => rank(a) - rank(b)), out = [];
+  for (const lim of [[1, 2], [2, 2], [9, 9]]) for (const q of L) { if (out.length >= n) return out; if (out.includes(q) || (mix && out.filter(o => o.c === q.c).length >= lim[0]) || out.filter(o => o.f === q.f).length >= lim[1] || (lim[0] < 9 && out.some(o => akin(o, q)))) continue; out.push(q); }
+  return out;
+};
+const QSPEC = [["ord", "i-order", "var(--ink)", "Mettili in ordine", "Eventi, libri, film, paesi e pianeti"], ["cap", "i-globe", "var(--geo)", "Capitali del mondo", "Oltre 170 paesi, anche al contrario"], ["flag", "i-flag", "var(--geo)", "Bandiere", "Riconosci la bandiera o trovala tra quattro"], ["confini", "i-map", "var(--geo)", "Confini e vicini", "Chi confina con chi?"], ["date", "i-time", "var(--storia)", "Date della storia", "In che anno? Che cosa viene prima?"], ["el", "i-atom", "var(--sci)", "Elementi chimici", "Simboli e famiglie della tavola periodica"], ["opere", "i-brush", "var(--arte)", "Autori e capolavori", "Libri, quadri, film e musica"]].concat(LANG === "it" ? [["dire", "i-book", "var(--lett)", "Modi di dire e proverbi", "Espressioni e frasi latine"]] : []);
+const QMAP = [["mgiro", "i-globe", "var(--ink)", "Giro del mondo", "10 domande su mappa di ogni tipo"], ["mpaese", "i-map", "var(--geo)", "Che paese è?", "Riconoscilo sulla mappa o dalla sua sagoma"], ["mtrova", "i-pin", "var(--geo)", "Trova il paese", "Trova il paese dal nome, dalla capitale o dalla bandiera"], ["mcap", "i-pin", "var(--geo)", "Capitali sulla mappa", "Tocca il punto dove si trova la capitale"], ["mstoria", "i-map", "var(--storia)", "Mappe della storia", "Stati e imperi del passato, dall'antichità al 1945"], ["mevento", "i-time", "var(--storia)", "Dove è successo?", "Un evento della storia: tocca il paese di oggi"]];
 function quizHome() {
-  const p = prog(), tot = CATS.reduce((s, c) => s + Math.min(10, p[c.id] || 0), 0), live = Q && Q.i < Q.list.length;
-  $("#quizbox").innerHTML = `<h1>Quiz</h1><p class="mut" style="margin-top:6px">Una sezione a parte per verificare cosa hai imparato esplorando. Ogni risposta giusta riempie lo spicchio della sua materia.</p>
-  <div class="qhome"><div class="qwheel"><svg viewBox="-50 -50 100 100" id="bigwheel" role="img" aria-label="Ruota delle materie"></svg><b dir="ltr">${tot} / ${CATS.length * 10}</b><div class="legend">${CATS.map(c => `<span style="--c:${c.c}"><i></i>${esc(c.n)} ${Math.min(10, p[c.id] || 0)}/10</span>`).join("")}</div>${tot ? `<button class="qreset" id="qreset">Azzera la ruota</button>` : `<p class="qwnote">La ruota riparte da zero ogni volta che apri MENS.</p>`}</div>
+  const live = Q && Q.i < Q.list.length;
+  $("#quizbox").innerHTML = `<h1>Quiz</h1><p class="mut" style="margin-top:6px">Una sezione a parte per verificare cosa hai imparato esplorando e scoprire in che cosa sei forte.</p>
+  <div class="qhome">${profHTML()}
   <div class="modes">
     ${live ? `<button class="mode qresume" id="qresume" style="--c:var(--ink)"><span class="sw" style="color:var(--bg)"><svg class="ico"><use href="#i-quiz"/></svg></span><span><b>Riprendi la partita</b><small>Domanda ${Q.i + 1} di ${Q.list.length}</small></span></button>` : ""}
     <div class="diffbox"><h3>Difficoltà</h3><div class="diff" role="radiogroup" aria-label="Difficoltà">${DIFF.map(([k, n, dots]) => `<button role="radio" aria-checked="${qdiff === k}" class="${qdiff === k ? "on" : ""}" data-qd="${k}"><i>${dots.map(f => `<b class="${f ? "f" : ""}"></b>`).join("")}</i>${n}</button>`).join("")}</div><p class="diffnote">${esc(DIFF.find(d => d[0] === qdiff)[3])}</p></div>
     <button class="mode" data-m="mix" style="--c:var(--ink)"><span class="sw" style="color:var(--bg)"><svg class="ico"><use href="#i-quiz"/></svg></span><span><b>Partita mista</b><small>10 domande da tutte le materie</small></span></button>
+    <h3 class="qsub">Per materia</h3>
+    ${QCATS.map(c => `<button class="mode" data-m="${c.id}" style="--c:${c.c}"><span class="sw"><svg class="ico"><use href="#${c.i}"/></svg></span><span><b>${esc(c.n)}</b><small>${esc(T("{n} domande scelte e altre sempre nuove", { n: D.quiz.filter(q => q.c === c.id && (qdiff === "rnd" || q.d === +qdiff)).length }))}</small></span></button>`).join("")}
     <h3 class="qsub">Quiz su mappa</h3>
     ${QMAP.map(([m, ic, c, n, s]) => `<button class="mode" data-m="${m}" style="--c:${c}"><span class="sw"${c === "var(--ink)" ? ' style="color:var(--bg)"' : ""}><svg class="ico"><use href="#${ic}"/></svg></span><span><b>${esc(n)}</b><small>${esc(s)}</small></span></button>`).join("")}
-    <h3 class="qsub">Per materia</h3>
-    ${CATS.map(c => `<button class="mode" data-m="${c.id}" style="--c:${c.c}"><span class="sw"><svg class="ico"><use href="#${ICON[c.id]}"/></svg></span><span><b>${esc(c.n)}</b><small>${esc(T("{n} domande scelte e altre sempre nuove", { n: D.quiz.filter(q => q.c === c.id && (qdiff === "rnd" || q.d === +qdiff)).length }))}</small></span></button>`).join("")}
     <h3 class="qsub">Sfide a tema</h3>
-    ${QSPEC.map(([m, ic, c, n, s]) => `<button class="mode" data-m="${m}" style="--c:${c}"><span class="sw"><svg class="ico"><use href="#${ic}"/></svg></span><span><b>${esc(n)}</b><small>${esc(s)}</small></span></button>`).join("")}
+    ${QSPEC.map(([m, ic, c, n, s]) => `<button class="mode" data-m="${m}" style="--c:${c}"><span class="sw"${c === "var(--ink)" ? ' style="color:var(--bg)"' : ""}><svg class="ico"><use href="#${ic}"/></svg></span><span><b>${esc(n)}</b><small>${esc(s)}</small></span></button>`).join("")}
   </div></div>`;
-  drawWheel($("#bigwheel"), true);
 }
 $("#quizbox").addEventListener("click", e => {
+  const mb = e.target.closest("[data-z]"); if (mb) return mapBtn(mb.dataset.z);
   if (e.target.closest("#qmap.tap") && Q && !Q.done) return mapTap(e);
   const dq = e.target.closest("[data-qd]"); if (dq) { qdiff = dq.dataset.qd; store.set("qdiff", qdiff); Q = null; return quizHome(); }
-  const m = e.target.closest("[data-m]"); if (m) return startQuiz(m.dataset.m);
-  const a = e.target.closest("[data-a]"); if (a && Q && !Q.done) return answer(+a.dataset.a);
-  if (e.target.closest("#qnext")) { Q.i++; Q.done = false; return Q.i < Q.list.length ? renderQ() : renderEnd(); }
+  const m = e.target.closest("[data-m]"); if (m) { $("#v-quiz").scrollTop = 0; return startQuiz(m.dataset.m); }
+  const a = e.target.closest("[data-a]"); if (a && Q && !Q.done) return curQ().ord ? pickOrd(+a.dataset.a) : answer(+a.dataset.a);
+  if (e.target.closest("#qconf") && Q && !Q.done) return doneOrd();
+  if (e.target.closest("#qnext")) { Q.i++; Q.done = false; $("#v-quiz").scrollTop = 0; return Q.i < Q.list.length ? renderQ() : renderEnd(); }
   if (e.target.closest("#qhome")) { Q = null; quizHome(); }
   if (e.target.closest("#qresume")) { if (Q.done) { Q.i++; Q.done = false; } return Q.i < Q.list.length ? renderQ() : renderEnd(); }
-  if (e.target.closest("#qreset")) { for (const k in PROG) delete PROG[k]; drawWheel($("#miniwheel"), false); return quizHome(); }
+  const rs = e.target.closest("#qreset"); if (rs) { if (!rs.dataset.sure) { rs.dataset.sure = 1; rs.textContent = T("Tocca di nuovo per azzerare"); return; } QS = {}; store.set("qstat", QS); drawMini(); return quizHome(); }
   if (e.target.closest("#qagain")) startQuiz(Q.mode);
 });
 async function startQuiz(mode) {
-  const seen = new Set(store.get("qseen", [])), used = new Set();
-  if (!QW && ["cap", "flag", "geografia", "mix"].includes(mode)) {
+  const old = store.get("qseen", []), seen = new Map(old.map((t, i) => [t, i])), fail = t => { $("#quizbox").innerHTML = `<p>${t}</p><button class="btn" id="qhome">Torna ai quiz</button>`; Q = { list: [], i: 0, mode, log: [] }; };
+  if (!QW && ONLYW.includes(mode)) {
     $("#quizbox").innerHTML = `<p class="mut">Carico i paesi&hellip;</p>`;
     try { const w = await loadWorld(); QW = Object.values(w.meta).filter(m => m.r !== "Antartide" && /^[A-Z]{2}$/.test(m.a2) && !NOQ.includes(m.a2)); } catch (e) { QW = null; }
+    if (!QW && mode !== "ord") return fail("Non riesco a caricare i paesi.");
   }
-  if (MAPM.includes(mode) || ["geografia", "storia", "mix"].includes(mode)) {
+  if (!ONLYW.includes(mode) && !NOMAP.includes(mode)) {
     const nH = mode === "mstoria" ? 3 : (mode === "mgiro" || mode === "storia" || mode === "mix") && Object.keys(HL).length < 3 ? 1 : 0;
     if (!QF || nH) { $("#quizbox").innerHTML = `<p class="mut">Carico le mappe&hellip;</p>`; await loadMaps(nH, qdiff); }
-    if (MAPM.includes(mode) && !QF) { $("#quizbox").innerHTML = `<p>Non riesco a caricare le mappe.</p><button class="btn" id="qhome">Torna ai quiz</button>`; Q = { list: [], i: 0, mode }; return; }
+    if ((MAPM.includes(mode) || mode === "confini") && !QF) return fail("Non riesco a caricare le mappe.");
   }
   let list;
   if (SPECIAL[mode]) {
-    if ((mode === "cap" || mode === "flag") && !QW) { $("#quizbox").innerHTML = `<p>Non riesco a caricare i paesi.</p><button class="btn" id="qhome">Torna ai quiz</button>`; Q = { list: [], i: 0, mode }; return; }
-    list = genList(SPECIAL[mode], 10, seen, used);
+    list = genList(SPECIAL[mode], 10, seen, []);
     /* se a questo livello non bastano, si completa con domande del livello vicino */
-    if (list.length < 10) list = list.concat(genList(SPECIAL[mode].map(f => d => f(d === 3 ? 2 : d + 1)), 10 - list.length, seen, used));
+    if (list.length < 10 && qdiff !== "rnd") list = list.concat(genList(SPECIAL[mode], 10 - list.length, seen, list, +qdiff === 3 ? 2 : +qdiff + 1));
   } else {
-    /* 6 domande scritte a mano (prima quelle non viste di recente) e 4 generate dai contenuti dell'app */
-    const base = mode === "mix" ? D.quiz : D.quiz.filter(q => q.c === mode), fresh = a => shuffle(a).sort((x, y) => seen.has(x.q) - seen.has(y.q));
-    let cur = fresh(qdiff === "rnd" ? base : base.filter(q => q.d === +qdiff)).slice(0, 6);
-    if (cur.length < 6) cur = cur.concat(fresh(base.filter(q => !cur.includes(q) && Math.abs(q.d - +qdiff) === 1)).slice(0, 6 - cur.length));
-    if (mode === "mix") { const n = {}; cur = fresh(qdiff === "rnd" ? base : base.filter(q => q.d === +qdiff)).filter(q => (n[q.c] = (n[q.c] || 0) + 1) <= 2).slice(0, 6); }
-    cur.forEach(q => used.add(nrm(q.a[0]) + q.c));
-    const gens = mode === "mix" ? CATS.flatMap(c => shuffle(GEN[c.id]).slice(0, 2)) : GEN[mode];
-    list = shuffle(cur.concat(genList(gens, 10 - cur.length, seen, used)));
-    if (list.length < 10) list = list.concat(fresh(base.filter(q => !list.includes(q))).slice(0, 10 - list.length));
+    /* 6 domande scritte a mano e 4 generate dai contenuti dell'app */
+    const base = mode === "mix" ? D.quiz : D.quiz.filter(q => q.c === mode);
+    const gens = mode === "mix" ? Object.values(GEN).flat() : GEN[mode], nh = Math.max(6, 10 - gens.length * 2);
+    let cur = pickHand(qdiff === "rnd" ? base : base.filter(q => q.d === +qdiff), nh, seen, mode === "mix");
+    if (cur.length < nh) cur = cur.concat(pickHand(base.filter(q => !cur.includes(q)), nh - cur.length, seen));
+    if (mode === "mix" && QF) cur = cur.concat(genList(SPECIAL.mgiro, 1, seen, cur)); /* nella partita mista c'è sempre una mappa */
+    list = cur.concat(genList(gens, 10 - cur.length, seen, cur));
+    if (list.length < 10) list = list.concat(pickHand(base.filter(q => !list.includes(q)), 10 - list.length, seen));
   }
-  const now = list.map(q => q.k || q.q); store.set("qseen", [...seen].filter(t => !now.includes(t)).concat(now).slice(-900));
-  Q = { mode, list: list.map(q => ({ ...q, o: shuffle(q.a.map((t, j) => ({ t, ok: j === 0 }))) })), i: 0, score: 0, done: false };
+  list = arrange(list);
+  const now = list.map(q => q.k || q.q), nw = new Set(now); store.set("qseen", old.filter(t => !nw.has(t)).concat(now).slice(-1500));
+  Q = { mode, list: list.map(q => { let o = q.a.map((t, j) => ({ t, ok: j === 0, j })), s; do s = shuffle(o); while (q.ord && s.every((x, i) => x.j === i)); if (q.map) q.map.v0 = { lat: q.map.lat, lon: q.map.lon, span: q.map.span }; return { ...q, o: s, pick: [] }; }), i: 0, score: 0, done: false, log: [] };
   renderQ();
 }
 function renderQ() {
-  const q = Q.list[Q.i], c = catOf(q.c);
+  const q = curQ(), c = qcat(q.c);
   $("#quizbox").innerHTML = `<div class="play" style="--c:${c.c}"><button class="back" id="qhome"><svg class="ico"><use href="#i-left"/></svg>Esci</button>
   <div class="bar"><i style="width:${(Q.i / Q.list.length) * 100}%"></i></div>
-  <div class="qcard ${q.c}"><small>${esc(c.n)} · domanda ${Q.i + 1} di ${Q.list.length}${q.d ? `<span class="lvl">${LVN[q.d]}</span>` : ""}</small><h2>${esc(q.q)}</h2>${q.hint ? `<p class="qhint">${esc(q.hint)}</p>` : ""}${q.img ? `<img class="qflag" src="${q.img}" alt="">` : ""}</div>
-  ${q.map ? `<div class="qmap notr${q.map.tap ? " tap" : ""}" id="qmap">${mapSVG(q)}</div>` : ""}
-  ${q.map && q.map.tap ? "" : `<div class="ans${q.flags ? " fl" : ""}">${q.o.map((o, j) => `<button data-a="${j}">${q.flags ? `<img src="img/flags/${o.t.toLowerCase()}.svg" alt=""><span class="fn notr"></span>` : esc(o.t)}</button>`).join("")}</div>`}
+  <div class="qcard ${q.c}"><small>${esc(c.n)} · domanda ${Q.i + 1} di ${Q.list.length}${q.d ? `<span class="lvl">${LVN[q.d]}</span>` : ""}</small><h2 class="notr">${esc(q.q)}</h2>${q.hint ? `<p class="qhint notr">${esc(q.hint)}</p>` : ""}${q.img ? `<img class="qflag${q.map ? " sm" : ""}" src="${q.img}" alt="">` : ""}${q.pic ? `<img class="qpic" src="${q.pic}" alt="">` : ""}${q.svg || ""}</div>
+  ${q.map ? `<div class="qmap notr"><div id="qmap"${q.map.tap ? ' class="tap"' : ""}>${mapSVG(q)}</div><div class="mz">${[["+", "Ingrandisci", "M6 12h12M12 6v12"], ["-", "Rimpicciolisci", "M6 12h12"], ["0", "Torna alla vista iniziale", "M5 12a7 7 0 1 0 2.3-5.2M5 4v4h4"]].map(([z, t, p]) => `<button data-z="${z}" aria-label="${esc(T(t))}"><svg class="ico" viewBox="0 0 24 24"><path d="${p}"/></svg></button>`).join("")}</div></div>` : ""}
+  ${q.map && q.map.tap ? "" : `<div class="ans notr${q.flags ? " fl" : ""}${q.ord ? " ord" : ""}">${q.o.map((o, j) => `<button data-a="${j}">${q.ord ? `<i></i><span>${esc(o.t)}</span><em></em>` : q.flags ? `<img src="img/flags/${o.t.toLowerCase()}.svg" alt=""><span class="fn"></span>` : esc(o.t)}</button>`).join("")}</div>`}
   <div class="expl" id="expl"></div></div>`;
 }
 function answer(j) {
-  const q = Q.list[Q.i], ok = q.o[j].ok; Q.done = true;
+  const q = curQ(), ok = q.o[j].ok; mark(q, ok);
   document.querySelectorAll("[data-a]").forEach((b, i) => { if (q.o[i].ok) b.classList.add("ok"); else if (i === j) b.classList.add("no"); b.disabled = true; });
-  if (ok) { Q.score++; PROG[q.c] = (PROG[q.c] || 0) + 1; }
   if (q.flags) document.querySelectorAll("[data-a] .fn").forEach((el, i) => el.textContent = q.names[q.o[i].t] || "");
   if (q.map) drawMap(q, { lab: [[q.map.t, q.a[0], ok ? "ok" : ""]] });
   const ex = $("#expl"); ex.style.display = "block";
-  ex.innerHTML = `<b>${ok ? "Esatto!" : "Risposta giusta: " + esc(q.ax || q.a[0])}</b><p class="mut small" style="margin-top:4px;white-space:pre-line">${esc(q.hg ? [q.x, todayOf(q.hg)].filter(Boolean).join("\n") : q.x || "")}</p><button class="btn" id="qnext">${Q.i + 1 < Q.list.length ? "Avanti" : "Vedi il risultato"}</button>`;
+  ex.innerHTML = `<b>${ok ? "Esatto!" : "Risposta giusta: " + esc(q.ax || q.a[0])}</b><p class="mut small" style="margin-top:4px;white-space:pre-line">${esc(q.hg ? [q.x, todayOf(q.hg)].filter(Boolean).join("\n") : q.x || "")}</p>${nextBtn()}`;
+}
+/* metti in ordine: si toccano le risposte in sequenza, poi si conferma */
+function pickOrd(j) {
+  const q = curQ(), at = q.pick.indexOf(j); if (at >= 0) q.pick.splice(at); else if (q.pick.length < 4) q.pick.push(j);
+  document.querySelectorAll("[data-a]").forEach((b, i) => { const n = q.pick.indexOf(i); b.classList.toggle("sel", n >= 0); b.querySelector("i").textContent = n >= 0 ? n + 1 : ""; });
+  const ex = $("#expl"), full = q.pick.length === 4; ex.style.display = full ? "block" : "none"; ex.classList.toggle("bare", full); ex.innerHTML = full ? `<button class="btn" id="qconf">${esc(T("Conferma"))}</button>` : "";
+}
+function doneOrd() {
+  const q = curQ(), ok = q.pick.every((j, i) => q.o[j].j === i); mark(q, ok);
+  const box = $(".ans"), B = [...box.querySelectorAll("[data-a]")];
+  B.forEach((b, i) => { const r = q.o[i].j; b.disabled = true; b.classList.remove("sel"); b.classList.add(q.pick[r] === i ? "ok" : "no"); b.querySelector("i").textContent = r + 1; b.querySelector("em").textContent = q.vals[r]; });
+  B.sort((x, y) => q.o[+x.dataset.a].j - q.o[+y.dataset.a].j).forEach(b => box.appendChild(b));
+  const ex = $("#expl"); ex.classList.remove("bare"); ex.innerHTML = `<b>${esc(T(ok ? "Esatto!" : "Ecco l'ordine giusto."))}</b>${q.x ? `<p class="mut small">${esc(q.x)}</p>` : ""}<div>${nextBtn()}</div>`;
 }
 function renderEnd() {
   const s = Q.score, n = Q.list.length, msg = s === n ? "Perfetto, nessun errore." : s >= n * 0.7 ? "Ottimo lavoro." : s >= n * 0.4 ? "Buona base: esplora un po' e riprova." : "Un buon punto di partenza: le sezioni Esplora ti aspettano.";
-  $("#quizbox").innerHTML = `<div class="play" style="text-align:center;padding-top:30px"><p class="mut">Risultato · ${qdiff === "rnd" ? "difficoltà casuale" : "livello " + LVN[qdiff].toLowerCase()}</p><div class="score">${s}/${n}</div><h2 style="margin-top:10px">${msg}</h2><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><button class="btn" id="qagain">Rigioca</button><button class="btn" id="qhome" style="background:var(--card);color:var(--ink)">Torna ai quiz</button></div></div>`;
+  const G = AXES.map(a => { const L = Q.log.filter(l => axisOf(l.q) === a.id); return { ...a, n: L.length, name: a.n, ok: L.filter(l => l.ok).length }; }).filter(a => a.n), bad = Q.log.filter(l => !l.ok);
+  $("#quizbox").innerHTML = `<div class="play qend"><p class="mut">Risultato · ${qdiff === "rnd" ? "difficoltà casuale" : "livello " + LVN[qdiff].toLowerCase()}</p><div class="score" dir="ltr">${s}/${n}</div><h2 style="margin-top:10px">${msg}</h2><div class="qbtns"><button class="btn" id="qagain">Rigioca</button><button class="btn" id="qhome" style="background:var(--card);color:var(--ink)">Torna ai quiz</button></div>
+  <div class="notr"><h3>${esc(T("In questa partita"))}</h3><div class="gsub">${G.map(a => `<div style="--c:${a.c}"><b>${esc(T(a.name))}</b><span class="dots">${"<i class=f></i>".repeat(a.ok)}${"<i></i>".repeat(a.n - a.ok)}</span><span dir="ltr">${a.ok}/${a.n}</span></div>`).join("")}</div>
+  <div class="gprof"><svg class="radar" viewBox="-54 -54 108 108" aria-hidden="true">${radarSVG(true)}</svg><p class="qphead">${profHead().map((h, i) => i ? `<span>${esc(h)}</span>` : `<b>${esc(h)}</b>`).join("")}</p></div>
+  ${bad.length ? `<h3>${esc(T("Da ripassare"))}</h3><div class="grev">${bad.map(({ q }) => `<div style="--c:${qcat(q.c).c}"><span>${esc(q.q)}</span><b>${esc(q.ord ? q.a.map((t, i) => (i + 1) + ". " + t).join("  ") : q.ax || q.a[0])}</b></div>`).join("")}</div>` : ""}</div></div>`;
 }
+drawMini();
 
 route();
 const fitTiles = () => document.querySelectorAll(".tile h2").forEach(h => { h.style.fontSize = ""; let z = 24; while (h.scrollWidth > h.clientWidth + 1 && z > 16) h.style.fontSize = (--z) + "px"; });
