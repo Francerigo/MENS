@@ -104,18 +104,29 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 #v-storia.on{display:flex;flex-direction:column;overflow:hidden}
 .th{padding:max(12px,env(safe-area-inset-top)) 16px 8px;display:grid;gap:6px;max-width:100%}
 .th .top{margin:0}
-.lanecmp{background:var(--storia)!important;color:#2a1c00!important;font-weight:600}
-.tlfrow{display:flex;gap:8px;align-items:stretch;min-width:0}
-.tlf{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:50px;padding:6px 8px 6px 12px;border-radius:16px;background:var(--card);border:1.5px solid color-mix(in srgb,var(--storia) 60%,transparent);text-align:start;color:var(--ink)}
-.tlf>.ico{width:22px;height:22px;flex:none;color:var(--storia);stroke-width:2.4}
-.tlf>span{display:grid;min-width:0;flex:1}
-.tlf small{font-size:12px;color:var(--mut);line-height:1.25}
-.tlf b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
-.tlf.on{background:color-mix(in srgb,var(--storia) 20%,var(--card));border-color:var(--storia)}
-.tlf .chev{width:18px;height:18px;color:var(--mut);flex:none}
-.tlf .clr{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--bg);flex:none}
-.tlf .clr .ico{width:16px;height:16px}
-#v-storia .th .tlfrow .chip.lanecmp{min-height:50px;border-radius:16px;white-space:normal;line-height:1.15;max-width:7.2em;text-align:center;padding:0 12px;justify-content:center}
+.tlp{border-radius:20px;padding:10px;background:linear-gradient(135deg,#163a94,#2f6bf0 68%,#4d88ff);color:#fff;box-shadow:0 8px 20px -10px rgba(31,79,196,.75);display:grid;gap:9px;min-width:0}
+.tlpt{display:flex;gap:8px;align-items:stretch;min-width:0}
+.tlpb{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:0 2px;text-align:start;color:#fff;background:none;border:0;min-height:46px}
+.tlpi{width:40px;height:40px;border-radius:13px;background:rgba(255,255,255,.2);display:grid;place-items:center;flex:none}
+.tlpi .ico{width:23px;height:23px;stroke-width:2.5}
+.tlpb>span:not(.tlpi){display:grid;min-width:0;flex:1}
+.tlpb b{font:700 17px/1.2 Sora,Inter,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tlpb small{font-size:12.5px;line-height:1.3;color:rgba(255,255,255,.86);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tlpx{width:44px;border-radius:14px;background:rgba(255,255,255,.2);color:#fff;display:grid;place-items:center;border:0;flex:none}
+.tlpx .ico{width:18px;height:18px;stroke-width:2.4}
+.tlpc{flex:none;display:flex;align-items:center;gap:7px;padding:0 12px 0 10px;border-radius:14px;background:var(--storia);color:#241700;border:0;font:700 14px/1.12 Inter,sans-serif;text-align:start;min-height:46px;max-width:9em;box-shadow:0 3px 10px -4px rgba(0,0,0,.45)}
+.tlpc .ico{width:22px;height:22px;stroke-width:2.5;flex:none}
+.tlpq{display:flex;gap:7px;overflow-x:auto;scrollbar-width:none;margin:0 -10px;padding:0 10px 1px;-webkit-mask-image:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(90deg,transparent,#000 10px,#000 calc(100% - 22px),transparent)}
+.tlpq::-webkit-scrollbar{display:none}
+.tlpq button{flex:none;display:flex;align-items:center;gap:6px;height:34px;padding:0 12px 0 8px;border-radius:999px;background:rgba(255,255,255,.17);color:#fff;border:1px solid rgba(255,255,255,.25);font:600 13.5px Inter,sans-serif;white-space:nowrap}
+.tlpq button img{width:20px;height:14px;border-radius:3px;object-fit:cover}
+.tlpq button.on{background:#fff;color:#1f4fc4;border-color:#fff}
+.tlpq button.on::after{content:"";width:6px;height:10px;border:solid currentColor;border-width:0 2.4px 2.4px 0;transform:rotate(45deg) translate(-1px,-2px);margin-inline-start:3px}
+.tlpq .more{padding:0 13px;background:none;border-style:dashed}
+.tlpq .ld{font-size:13px;color:rgba(255,255,255,.86);align-self:center;padding:0 4px}
+#lanes.mini{padding:6px 6px 6px 8px}
+#lanes.mini .tlpq{display:none}
+.tlpb.f .tlpi{display:none}
 .tlfs{display:none;position:absolute;inset:0;z-index:31;background:rgba(0,0,0,.45)}
 .tlfs.on{display:flex;align-items:flex-end;justify-content:center}
 .tlfs .sheet{width:min(560px,100%);max-height:90%;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);border-radius:22px 22px 0 0;padding:18px 16px 0;box-shadow:0 -10px 40px rgba(0,0,0,.35)}
@@ -140,6 +151,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .tbyr{flex:1;min-width:0;display:flex;align-items:baseline;gap:8px}
 .tbyr b{font:800 26px/1.1 Sora,Inter,sans-serif;letter-spacing:-.02em;white-space:nowrap;color:var(--ec)}
 .tbyr b.long{font-size:19px}
+.tbyr b{flex:none}
 .tbyr span{min-width:0;font-size:14px;font-weight:700;color:var(--ec);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .tlod button{min-height:32px;padding:0 11px;font-size:13px}
 .tstrip{position:relative;display:flex;gap:3px;height:46px;margin:4px 12px 10px;touch-action:none;user-select:none;-webkit-user-select:none;cursor:pointer}
@@ -726,7 +738,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   <symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.5v.01"/></symbol>
   <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
-  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6.5h16M7 12h10M10 17.5h4"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6.5h16M7 12h10M10 17.5h4"/></symbol><symbol id="i-cmp" viewBox="0 0 24 24"><path d="M4 8.5h14l-3.5-3.5M20 15.5H6l3.5 3.5"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h3.5c2 0 3.2 1 4.3 2.7l2.4 4.6c1.1 1.7 2.3 2.7 4.3 2.7H21M3 17h3.5c1.4 0 2.4-.5 3.2-1.4M14 8.4c.8-.9 1.8-1.4 3.2-1.4H21M18 4l3 3-3 3M18 14l3 3-3 3"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
   <symbol id="i-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(-60 12 12)"/></symbol>
@@ -809,7 +821,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   <div class="th">
     <div class="top"><div><h1 style="font-size:26px">Storia</h1><span class="mut small" id="tlcount"></span></div><div class="tbtns"><button class="ibtn" id="tsbtn" aria-label="Cerca un evento"><svg class="ico"><use href="#i-search"/></svg></button><div class="seg"><button class="on" data-tm="line">Linea</button><button data-tm="year">Anno</button></div></div></div>
     <div class="tsrow" id="tsrow"><div class="cusearch"><svg class="ico"><use href="#i-search"/></svg><input id="tsq" type="search" placeholder="Cerca un evento: Napoleone, peste, Cina…" autocomplete="off" aria-label="Cerca un evento"></div><button class="ibtn" id="tsx" aria-label="Chiudi la ricerca"><svg class="ico"><use href="#i-x"/></svg></button></div>
-    <div class="tlfrow" id="lanes"></div>
+    <div class="tlp" id="lanes"></div>
   </div>
   <div class="tl" id="tl">
     <div class="tbar"><div class="tbyr notr" id="tbyr"><b id="tnyr"></b><span id="tnname"></span></div><div class="seg tlod" role="tablist"><button data-lod="all">Tutti</button><button data-lod="key">Essenziali</button></div></div>
@@ -1107,7 +1119,7 @@ function route() {
   document.querySelectorAll(".view").forEach(s => s.classList.toggle("on", s.id === "v-" + v));
   const tab = v === "paese" ? "mondo" : ["storia", "mondo", "quiz"].includes(v) ? v : "home";
   document.querySelectorAll("#tabs button").forEach(b => b.classList.toggle("on", b.dataset.go === tab));
-  if (v === "storia") tlResize();
+  if (v === "storia") { tlResize(); if (!TLC) tlfIndex().then(laneChips, () => {}); }
   if (v === "mondo") initGlobe();
   if (G) { if (v === "mondo") G.resumeAnimation(); else G.pauseAnimation(); }
   if (v === "quiz") quizHome();
@@ -1211,7 +1223,8 @@ const rowAt = y => { let lo = 0, hi = TROWS.length - 1, r = TROWS[0]; while (lo 
 let tsRaf = 0;
 function tlScroll() {
   tsRaf = 0;
-  const r = firstRow(), st = TLS.scrollTop;
+  const r = firstRow(), st = TLS.scrollTop, LN = $("#lanes");
+  if (st > 60 && !LN.classList.contains("mini")) LN.classList.add("mini"); else if (st < 2 && LN.classList.contains("mini")) LN.classList.remove("mini");
   let i = r ? eraIx(r.e.y) : 0;
   const hdr = [...TLS.querySelectorAll(".terah")].find(x => x.offsetTop + x.offsetHeight > st && x.offsetTop < st + 40);
   if (hdr) i = +hdr.dataset.era;
@@ -1280,14 +1293,22 @@ STR.addEventListener("keydown", e => { const d = e.key === "ArrowRight" ? 1 : e.
 const ALLL = () => D.lanes.map(l => l.id);
 function laneChips() {
   const all = active.size === D.lanes.length, p = [...(all ? [] : D.lanes.filter(l => active.has(l.id)).map(l => l.n)), ...[...CS].map(a => cname(a))], f = p.length > 0;
-  $("#lanes").innerHTML = `<button class="tlf${f ? " on" : ""}" id="tlfbtn" aria-haspopup="dialog"><svg class="ico"><use href="#i-filter"/></svg><span><small>${esc(tr(f ? "Stai vedendo solo" : "Filtra per area o paese"))}</small><b class="notr">${esc(f ? p.join(LANG === "zh" ? "、" : LANG === "ar" ? "، " : ", ") : tr("Tutto il mondo"))}</b></span>${f ? `<i class="clr" id="tlfclr" role="button" tabindex="0" aria-label="${esc(tr("Mostra tutto"))}"><svg class="ico"><use href="#i-x"/></svg></i>` : `<svg class="ico chev"><use href="#i-down"/></svg>`}</button><button class="chip lanecmp" id="cmpbtn">${esc(tr("Confronta paesi"))}</button>`;
+  const sep = LANG === "zh" ? "、" : LANG === "ar" ? "، " : ", ";
+  /* i paesi scelti per primi, poi quelli con più eventi */
+  const top = TLC ? [...CS, ...Object.entries(TLC).filter(([a]) => !CS.has(a) && CNAME[a]).sort((a, b) => b[1] - a[1]).slice(0, 14).map(x => x[0])] : null;
+  const L = $("#lanes");
+  L.innerHTML = `<div class="tlpt"><button class="tlpb${f ? " f" : ""}" id="tlfbtn" aria-haspopup="dialog"><span class="tlpi"><svg class="ico"><use href="#i-filter"/></svg></span><span>${f ? `<small>${esc(tr("Stai vedendo solo"))}</small><b class="notr">${esc(p.join(sep))}</b>` : `<b>${esc(tr("Scegli i paesi"))}</b><small>${esc(tr("Tutto il mondo"))}</small>`}</span></button>`
+    + (f ? `<button class="tlpx" id="tlfclr" aria-label="${esc(tr("Mostra tutto"))}"><svg class="ico"><use href="#i-x"/></svg></button>` : "")
+    + `<button class="tlpc" id="cmpbtn"><svg class="ico"><use href="#i-cmp"/></svg><span>${esc(tr("Confronta paesi"))}</span></button></div>`
+    + `<div class="tlpq" id="tlfquick">${top ? top.map(a => `<button class="${CS.has(a) ? "on" : ""}" data-qc="${a}" aria-pressed="${CS.has(a)}">${flagImg(a, "")}<span class="notr">${esc(cname(a))}</span></button>`).join("") : `<span class="ld">${esc(tr("Carico i paesi…"))}</span>`}<button class="more" data-qmore>+ ${esc(tr("Altri paesi e aree"))}</button></div>`;
+  hydrate(L);
 }
 function showAll() { CS.clear(); setLanes(ALLL()); }
 function setLanes(ids) {
-  const r = TROWS.length ? firstRow() : null, y = r ? r.e.y : null;
+  const r = TROWS.length ? firstRow() : null, y = r ? r.e.y : null, atTop = TLS.scrollTop < 2;
   active = new Set(ids); if (sel && !isVis(sel)) sel = null;
   laneChips(); tlDirty = true;
-  if (tmode === "line" && TLS.clientHeight) { tlRender(); if (y != null) { const t = TROWS.find(o => o.e.y >= y) || TROWS[TROWS.length - 1]; if (t) TLS.scrollTop = t.top - 8; } }
+  if (tmode === "line" && TLS.clientHeight) { tlRender(); if (atTop) TLS.scrollTop = 0; else if (y != null) { const t = TROWS.find(o => o.e.y >= y) || TROWS[TROWS.length - 1]; if (t) TLS.scrollTop = t.top - 8; } }
 }
 function laneTap(id) {
   const all = active.size === D.lanes.length;
@@ -1298,7 +1319,9 @@ function laneTap(id) {
 }
 $("#lanes").addEventListener("click", e => {
   if (e.target.closest("#tlfclr")) { e.stopPropagation(); return showAll(); }
-  if (e.target.closest("#tlfbtn")) return tlfOpen();
+  if (e.target.closest("#tlfbtn") || e.target.closest("[data-qmore]")) return tlfOpen();
+  const qc = e.target.closest("[data-qc]");
+  if (qc) { const a = qc.dataset.qc; if (CS.has(a)) { CS.delete(a); return setLanes([...active]); } if (CS.size >= TLMAX) return tlfOpen(); CS.add(a); return setLanes(ALLL()); }
 });
 $("#lanes").addEventListener("keydown", e => { if (e.target.id === "tlfclr" && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.stopPropagation(); showAll(); } });
 /* pannello del filtro: aree e paesi. Gli eventi di un paese si trovano nel testo italiano (nomi e alias). */
@@ -1597,6 +1620,7 @@ function capColor(f) {
 const altOf = f => gmode === "hist" ? (f === hsel ? 0.03 : f.hi && f.hi.c === "P" ? 0.004 : 0.008) : f === csel ? 0.04 : f === hov ? 0.015 : 0.005;
 /* i bordi laterali servono solo al paese sollevato: disegnarli per tutti raddoppia il lavoro */
 let NOSIDE = null;
+const HOVER = matchMedia("(hover: hover) and (pointer: fine)").matches;
 const sideMat = f => (gmode === "hist" ? f === hsel : f === csel || f === hov) ? null : NOSIDE;
 const refresh = () => { if (G) G.polygonCapColor(capColor).polygonAltitude(altOf).polygonSideMaterial(sideMat); };
 function initGlobe() {
@@ -1606,8 +1630,8 @@ function initGlobe() {
   loadWorld().then(w => {
     M = w.meta;
     feats = topojson.feature(w.topo, w.topo.objects.countries).features.filter(f => M[f.id]);
-    const LT = loTopo(w.topo, 0.08), LG = {}; topojson.feature(LT, LT.objects.countries).features.forEach(f => LG[f.id] = f.geometry);
-    feats.forEach(f => { f.m = M[f.id]; f.lg = f.cur = liteGeo(loFix(LG[f.id], f.geometry), 3000, f.geometry); });
+    feats.forEach(f => { f.m = M[f.id]; });
+    arcInit(w.topo);
     const el = $("#globe");
     G = Globe({ animateIn: true })(el);
     NOSIDE = G.globeMaterial().clone(); NOSIDE.visible = false;
@@ -1622,7 +1646,7 @@ function initGlobe() {
       .polygonAltitude(altOf)
       .polygonsTransitionDuration(300)
       .polygonLabel(f => matchMedia("(hover: none)").matches ? "" : `<div style="font:600 14px Inter;background:#0f1729;color:#fff;padding:5px 10px;border-radius:10px">${esc(f.m ? f.m.n : f.hi ? f.hi.n : hname(f.properties.NAME, hyear))}</div>`)
-      .onPolygonHover(f => { hov = f; refresh(); el.style.cursor = f ? "pointer" : "grab"; })
+      .onPolygonHover(f => { if (!HOVER) return; hov = f; refresh(); el.style.cursor = f ? "pointer" : "grab"; })
       .polygonGeoJsonGeometry(geoAcc)
       .onPolygonClick((f, ev) => { if (tapOK()) pickFeat(tapPick(f, ev)); })
       .onGlobeClick((c, ev) => { if (!tapOK()) return; const t = tapPick(null, ev); if (t) pickFeat(t); else closeCard(); });
@@ -1707,34 +1731,57 @@ function buildHLabels(fs) {
 const TG = { n: 0, max: 0, t: 0, x: 0, y: 0, id: null, moved: 0, last: 0, spin: false, ok: false, up: 0 };
 const tapOK = lbl => TG.up ? TG.ok && performance.now() - TG.up < 1500 : !!lbl;
 /* confini ad alta risoluzione: si caricano quando si zooma e si usano solo per i paesi in vista */
-let HIG = null, hiLoading = false, hiKey = "", hiT = 0, hiQ = [], hiRaf = 0;
-/* Il globo ha tre livelli di dettaglio. Da lontano: confini semplificati e solo le isole grandi (le isolette costano molto da disegnare
-   e da lontano non si vedono). Da vicino, solo per i paesi in vista: confini normali e, per i paesi piccoli e medi, quelli ad alta risoluzione. */
-function loTopo(t, tol) {
-  const tr = t.transform, t2 = tol * tol;
-  const dp = P => {
-    const n = P.length; if (n < 3) return P;
-    const keep = new Uint8Array(n), st = [[0, n - 1]]; keep[0] = keep[n - 1] = 1;
-    while (st.length) {
-      const [a, b] = st.pop(), [ax, ay] = P[a], [bx, by] = P[b], dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy; let md = -1, mi = -1;
-      for (let i = a + 1; i < b; i++) { const [px, py] = P[i]; let u = L ? ((px - ax) * dx + (py - ay) * dy) / L : 0; u = u < 0 ? 0 : u > 1 ? 1 : u; const d = (ax + u * dx - px) ** 2 + (ay + u * dy - py) ** 2; if (d > md) { md = d; mi = i; } }
-      if (md > t2) { keep[mi] = 1; st.push([a, mi], [mi, b]); }
-    }
-    let out = P.filter((p, i) => keep[i]);
-    if (out.length < 5 && n >= 5 && P[0][0] === P[n - 1][0] && P[0][1] === P[n - 1][1]) { const k = Math.floor((n - 1) / 4); out = [P[0], P[k], P[2 * k], P[3 * k], P[n - 1]]; }
-    return out;
-  };
-  const arcs = t.arcs.map(a => { let x = 0, y = 0; return dp(tr ? a.map(p => [(x += p[0]) * tr.scale[0] + tr.translate[0], (y += p[1]) * tr.scale[1] + tr.translate[1]]) : a); });
-  return { type: "Topology", objects: t.objects, arcs };
+let HIA = null, hiLoading = false, hiKey = "", hiT = 0, hiQ = [], hiRaf = 0;
+/* Il globo ha tre livelli di dettaglio: lontano, normale (world.json) e fine (world-hi.json, caricato quando si zooma).
+   I due file hanno gli stessi archi nello stesso ordine e ogni arco ha un solo livello, uguale per tutti i paesi che lo
+   condividono: così i confini tra paesi vicini combaciano sempre, a qualunque zoom. Da lontano si disegnano anche meno isole. */
+const ARC = { a: [null, null, null], L: null, min: null };
+const decArcs = t => { const T = t.transform; return t.arcs.map(a => { let x = 0, y = 0; return T ? a.map(p => [(x += p[0]) * T.scale[0] + T.translate[0], (y += p[1]) * T.scale[1] + T.translate[1]]) : a; }); };
+function dpArc(P, tol) {
+  const n = P.length; if (n < 3) return P;
+  const t2 = tol * tol, keep = new Uint8Array(n), st = [[0, n - 1]]; keep[0] = keep[n - 1] = 1;
+  while (st.length) {
+    const [a, b] = st.pop(); if (b - a < 2) continue;
+    const [ax, ay] = P[a], [bx, by] = P[b], dx = bx - ax, dy = by - ay, L = dx * dx + dy * dy; let md = -1, mi = -1;
+    for (let i = a + 1; i < b; i++) { const [px, py] = P[i]; let u = L ? ((px - ax) * dx + (py - ay) * dy) / L : 0; u = u < 0 ? 0 : u > 1 ? 1 : u; const d = (ax + u * dx - px) ** 2 + (ay + u * dy - py) ** 2; if (d > md) { md = d; mi = i; } }
+    if (md > t2) { keep[mi] = 1; st.push([a, mi], [mi, b]); }
+  }
+  let out = P.filter((p, i) => keep[i]);
+  if (out.length < 5 && n >= 5 && P[0][0] === P[n - 1][0] && P[0][1] === P[n - 1][1]) { const k = Math.floor((n - 1) / 4); out = [P[0], P[k], P[2 * k], P[3 * k], P[n - 1]]; }
+  return out;
 }
-/* un anello semplificato troppo (o girato al contrario) coprirebbe tutto il globo: in quel caso si tiene l'originale */
-function loFix(lo, g) {
-  if (!lo || !g || lo.type !== g.type) return g;
-  const sa = r => { let s = 0; for (let i = 0; i < r.length - 1; i++) s += r[i][0] * r[i + 1][1] - r[i + 1][0] * r[i][1]; return s; };
-  const P = x => x.type === "Polygon" ? [x.coordinates] : x.coordinates, lp = P(lo), mp = P(g);
-  if (lp.length !== mp.length) return g;
-  const out = lp.map((poly, i) => poly.length !== mp[i].length ? mp[i] : poly.map((r, j) => { const m = mp[i][j], a = sa(r), b = sa(m); return r.length < 5 || Math.sign(a) !== Math.sign(b) || Math.abs(a) < Math.abs(b) * 0.3 ? m : r; }));
-  return lo.type === "Polygon" ? { type: "Polygon", coordinates: out[0] } : { type: "MultiPolygon", coordinates: out };
+const objPolys = g => g.type === "Polygon" ? [g.arcs] : g.type === "MultiPolygon" ? g.arcs : [];
+const objArcs = g => { const s = new Set(); objPolys(g).forEach(p => p.forEach(r => r.forEach(k => s.add(k < 0 ? ~k : k)))); return s; };
+const arcAt = k => { const l = ARC.L[k]; return (l === 2 && ARC.a[2] ? ARC.a[2] : l >= 1 ? ARC.a[1] : ARC.a[0])[k]; };
+function ringOf(refs, get) {
+  const o = [];
+  for (const r of refs) {
+    const k = r < 0 ? ~r : r, a = get(k); if (!a || !a.length) continue;
+    const n = a.length, sk = o.length ? 1 : 0;
+    if (r < 0) for (let i = n - 1 - sk; i >= 0; i--) o.push(a[i]); else for (let i = sk; i < n; i++) o.push(a[i]);
+  }
+  if (o.length > 2) { const f0 = o[0], l = o[o.length - 1]; if (f0[0] !== l[0] || f0[1] !== l[1]) o.push(f0); }
+  return o;
+}
+const sArea = r => { let s = 0; for (let i = 0; i < r.length - 1; i++) s += r[i][0] * r[i + 1][1] - r[i + 1][0] * r[i][1]; return s; };
+function geoOf(f, lv) {
+  const g = lv === 2 && f.gh ? f.gh : f.go;
+  const polys = objPolys(g).map(p => p.map(r => ringOf(r, arcAt)).filter(r => r.length >= 4)).filter(p => p.length);
+  if (!polys.length) return f.geometry;
+  return liteGeo(polys.length === 1 ? { type: "Polygon", coordinates: polys[0] } : { type: "MultiPolygon", coordinates: polys }, lv === 2 ? 40 : lv === 1 ? 200 : 3000);
+}
+function arcInit(t) {
+  const mid = decArcs(t), n = mid.length;
+  ARC.a[1] = mid; ARC.a[0] = mid.map(a => dpArc(a, 0.13)); ARC.min = new Int8Array(n);
+  const byId = {}; t.objects.countries.geometries.forEach(g => byId[g.id] = g);
+  /* un anello semplificato troppo (o girato al contrario) coprirebbe tutto il globo: i suoi archi restano al livello normale */
+  const lo = k => ARC.a[0][k], md = k => mid[k];
+  for (const f of feats) {
+    f.go = byId[f.id]; f.ak = [...objArcs(f.go)];
+    for (const p of objPolys(f.go)) for (const r of p) { const x = sArea(ringOf(r, lo)), y = sArea(ringOf(r, md)); if (Math.sign(x) !== Math.sign(y) || Math.abs(x) < Math.abs(y) * 0.3) r.forEach(k => ARC.min[k < 0 ? ~k : k] = 1); }
+  }
+  ARC.L = Int8Array.from(ARC.min);
+  for (const f of feats) { f.want = f.cw = 0; f.lg = f.cur = geoOf(f, 0); }
 }
 function liteGeo(g, minKm2, ref) {
   if (!g || g.type !== "MultiPolygon") return g;
@@ -1747,11 +1794,15 @@ function liteGeo(g, minKm2, ref) {
 }
 const geoAcc = f => f.cur || f.geometry;
 function hiLoad() {
-  if (HIG || hiLoading) return; hiLoading = true;
+  if (HIA || hiLoading) return; hiLoading = true;
   fetch("world-hi.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(t => {
-    HIG = {}; topojson.feature(t, t.objects.countries).features.forEach(f => HIG[f.id] = f.geometry);
-    /* i confini fini servono ai paesi piccoli e medi: per i giganti (Russia, Canada, Cina...) bastano quelli normali */
-    feats.forEach(f => { if (HIG[f.id] && f.m.area < 1500000) f.hg = liteGeo(HIG[f.id], 40); }); hiKey = ""; hiUpd();
+    const hi = decArcs(t), mid = ARC.a[1];
+    if (hi.length !== mid.length) return; /* file di versioni diverse (cache): si resta al livello normale, senza riprovare */
+    /* i nodi (inizio e fine di ogni arco) coincidono con quelli del livello normale */
+    hi.forEach((a, k) => { const m = mid[k]; if (m && m.length && a.length) { a[0] = m[0]; a[a.length - 1] = m[m.length - 1]; } });
+    const byId = {}; t.objects.countries.geometries.forEach(g => byId[g.id] = g);
+    feats.forEach(f => { const g = byId[f.id]; if (g) { f.gh = g; f.ak = [...new Set([...f.ak, ...objArcs(g)])]; } });
+    ARC.a[2] = HIA = hi; hiKey = ""; hiUpd();
   }).catch(() => { hiLoading = false; });
 }
 function hiPts(f) {
@@ -1763,26 +1814,31 @@ function hiPts(f) {
 function hiUpd() {
   if (!G || gmode === "hist" || !feats.length) return;
   const pov = G.pointOfView(), a = pov.altitude, deep = a <= 0.9;
-  if (deep && !HIG) hiLoad();
+  if (deep && !HIA) hiLoad();
   const on = new Set();
   if (deep) {
     const R = Math.PI / 180, cl = Math.cos(pov.lat * R), v0 = cl * Math.cos(pov.lng * R), v1 = Math.sin(pov.lat * R), v2 = cl * Math.sin(pov.lng * R);
     const ct = Math.cos(Math.min(Math.acos(1 / (1 + a)), a * 0.8) + 0.07);
     for (const f of feats) { const P = hiPts(f); for (let i = 0; i < P.length; i += 3) if (P[i] * v0 + P[i + 1] * v1 + P[i + 2] * v2 > ct) { on.add(f); break; } }
   }
-  const key = [...on].map(f => f.id).join(",") + (HIG ? "+" : "");
+  const key = [...on].map(f => f.id).join(",") + (HIA ? "+" : "");
   if (key === hiKey) return;
   hiKey = key;
-  /* si cambiano pochi paesi per volta, un fotogramma dopo l'altro, così il globo non si blocca */
+  /* livello voluto: fine per i paesi in vista piccoli e medi, normale per i giganti in vista, lontano per gli altri;
+     ogni arco prende il livello più alto tra i paesi che lo usano */
+  const L = Int8Array.from(ARC.min);
+  for (const f of feats) { const w = on.has(f) ? (HIA && f.m.area < 1500000 ? 2 : 1) : 0; f.want = w; if (w) for (const k of f.ak) if (L[k] < w) L[k] = w; }
+  const old = ARC.L, prev = new Set(hiQ.map(x => x[0])); ARC.L = L;
+  /* si ridisegnano pochi paesi per volta, un fotogramma dopo l'altro, così il globo non si blocca */
   hiQ = [];
-  for (const f of feats) { const g = on.has(f) ? f.hg || f.mg || (f.mg = liteGeo(f.geometry, 200)) : f.lg; if (g !== f.cur) hiQ.push([f, g, on.has(f)]); }
-  hiQ.sort((x, y) => y[2] - x[2]);
-  if (!hiRaf) hiRaf = requestAnimationFrame(hiStep);
+  for (const f of feats) if (prev.has(f) || f.want !== f.cw || f.ak.some(k => old[k] !== L[k])) hiQ.push([f, on.has(f)]);
+  hiQ.sort((x, y) => y[1] - x[1]);
+  if (hiQ.length && !hiRaf) hiRaf = requestAnimationFrame(hiStep);
 }
 function hiStep() {
   hiRaf = 0; if (!G || gmode === "hist" || !hiQ.length) return;
   const t0 = performance.now();
-  while (hiQ.length && performance.now() - t0 < 10) { const [f, g, up] = hiQ.shift(); f.cur = g; if (up) break; }
+  while (hiQ.length && performance.now() - t0 < 10) { const [f, up] = hiQ.shift(); f.cur = geoOf(f, f.want); f.cw = f.want; if (up) break; }
   G.polygonGeoJsonGeometry(geoAcc);
   if (hiQ.length) hiRaf = requestAnimationFrame(hiStep);
 }
