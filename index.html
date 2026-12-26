@@ -674,6 +674,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 [dir=rtl] .ico:has(use[href="#i-left"]),[dir=rtl] .ico:has(use[href="#i-right"]){scale:-1 1}
 [dir=rtl] .back{padding:0 8px 0 14px;margin-left:0;margin-right:-8px}
 </style>
+<link rel="stylesheet" href="cultura.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -760,6 +761,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       <span><b style="display:block;font-weight:600">Mettiti alla prova</b><span class="mut small">Quando vuoi, i quiz sono nella loro sezione. Completa la ruota delle materie.</span></span>
     </button>
     <p class="credits">Immagini: Terra satellitare NASA Blue Marble; texture dei pianeti di James Hastings-Trew (Planet Pixel Emporium); dipinti di pubblico dominio; bandiere flag-icons (MIT); confini storici da historical-basemaps di André Ourednik (GPL-3.0), approssimativi. Testi di MENS: prima stesura da rileggere.</p>
+    <p class="credits" style="margin-top:6px">Opere del Museo: immagini ad accesso aperto (CC0) del Metropolitan Museum of Art, New York.</p>
   </div>
 </section>
 
@@ -849,6 +851,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       <div class="sec"><h2>Il sistema solare</h2><span class="mut small">Dimensioni in scala</span></div>
       <div class="solar" id="solar"></div>
       <div class="pcard" id="pcard"></div>
+      <div id="sscale"></div>
     </div>
     <div class="sthem" data-th="materia">
       <div class="sec" id="s-tav"><h2>La tavola periodica</h2><span class="mut small">118 elementi</span></div>
@@ -860,6 +863,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     <div class="sthem" data-th="terra">
       <div class="sec" id="s-terra"><h2>Dentro la Terra</h2><span class="mut small">Tocca uno strato</span></div>
       <div class="earthbox"><svg viewBox="0 0 320 170" id="earthsvg" role="img" aria-label="Strati della Terra"></svg><div id="earthtxt"></div></div>
+      <div id="eday"></div>
     </div>
     <div class="sthem" data-th="vita">
       <div class="sec" id="s-corpo"><h2>Il corpo umano in numeri</h2></div>
@@ -868,6 +872,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
     <div class="sthem" data-th="storie">
       <div class="sstories" id="sstories"></div>
     </div>
+    <div class="sbyth" id="swhy"></div>
     <div class="sec sbyth" id="s-disc" style="margin-top:24px"><h2 id="sdisch">Le grandi scoperte</h2></div>
     <div class="disc sbyth" id="disc"></div>
     <div class="sec sbyth" id="s-sci" style="margin-top:24px"><h2 id="sscih">Gli scienziati</h2><span class="mut small">Scorri</span></div>
@@ -875,57 +880,13 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   </div>
 </section>
 
-<section class="view" id="v-cinema" aria-label="Cinema">
-  <div class="wrap">
-    <button class="back" data-go="home"><svg class="ico"><use href="#i-left"/></svg>Esplora</button>
-    <div class="hero" style="--c:var(--cin)"><h1>Cinema</h1><p>Un secolo di film da scorrere come una pellicola, i registi che hanno fatto la storia, il cinema italiano e i film da vedere almeno una volta.</p></div>
-    <div class="row secnav"><button class="chip" data-to="reel">Decenni</button><button class="chip" data-to="c-dir">Registi</button><button class="chip" data-to="c-it">Cinema italiano</button><button class="chip" data-to="c-must">Film da vedere</button></div>
-    <div class="pn"><button id="cprev" aria-label="Precedente"><svg class="ico"><use href="#i-left"/></svg></button><button id="cnext" aria-label="Successivo"><svg class="ico"><use href="#i-right"/></svg></button></div>
-    <div class="reel" id="reel"></div>
-    <div class="sec" id="c-dir" style="margin-top:24px"><h2>I registi da conoscere</h2></div>
-    <div class="people" id="dirs"></div>
-    <div class="sec" id="c-it" style="margin-top:28px"><h2>Il cinema italiano</h2></div>
-    <div class="disc cin" id="itcin"></div>
-    <div class="sec" id="c-must" style="margin-top:28px"><h2>Film da vedere</h2><span class="mut small" id="mustc"></span></div>
-    <p class="mut small" style="margin:-4px 0 10px">Spunta quelli che hai visto: l'elenco resta salvato su questo dispositivo.</p>
-    <div class="must" id="must"></div>
-  </div>
-</section>
+<section class="view cx" id="v-cinema" aria-label="Cinema"><div class="wrap" id="cinemabox"></div></section>
 
-<section class="view" id="v-arte" aria-label="Arte">
-  <div class="wrap">
-    <button class="back" data-go="home"><svg class="ico"><use href="#i-left"/></svg>Esplora</button>
-    <div class="hero" style="--c:var(--arte)"><h1>Arte</h1><p>I grandi movimenti, dalle grotte all'arte di oggi, i capolavori da riconoscere e i maestri italiani.</p></div>
-    <div class="row secnav"><button class="chip" data-to="gallery">Movimenti</button><button class="chip" data-to="a-works">Capolavori</button><button class="chip" data-to="a-art">Artisti italiani</button></div>
-    <div class="gallery" id="gallery"></div>
-    <div class="sec" id="a-works" style="margin-top:28px"><h2>20 capolavori da conoscere</h2></div>
-    <div class="wlist" id="works"></div>
-    <div class="sec" id="a-art" style="margin-top:28px"><h2>Grandi artisti italiani</h2></div>
-    <div class="people" id="artists"></div>
-  </div>
-</section>
+<section class="view cx" id="v-arte" aria-label="Arte"><div class="wrap" id="artebox"></div></section>
 
-<section class="view" id="v-letteratura" aria-label="Letteratura">
-  <div class="wrap">
-    <button class="back" data-go="home"><svg class="ico"><use href="#i-left"/></svg>Esplora</button>
-    <div class="hero" style="--c:var(--lett)"><h1>Letteratura</h1><p>Uno scaffale con 42 libri che tutti citano, da Omero a Elena Ferrante. Tocca un dorso per aprirlo.</p></div>
-    <div class="row" id="bfil"><button class="chip on" data-bf="all">Tutti</button><button class="chip" data-bf="it">Italiani</button><button class="chip" data-bf="world">Dal mondo</button></div>
-    <div class="shelf" id="shelf"></div>
-    <div class="bcard" id="bcard"></div>
-    <div class="sec" style="margin-top:8px"><h2>Le correnti letterarie</h2></div>
-    <div class="disc lett" id="lmov"></div>
-    <div class="sec" style="margin-top:28px"><h2>I Nobel italiani per la letteratura</h2></div>
-    <div class="people" id="nobel"></div>
-  </div>
-</section>
+<section class="view cx" id="v-letteratura" aria-label="Letteratura"><div class="wrap" id="letteraturabox"></div></section>
 
-<section class="view" id="v-musica" aria-label="Musica">
-  <div class="wrap">
-    <button class="back" data-go="home"><svg class="ico"><use href="#i-left"/></svg>Esplora</button>
-    <div class="hero" style="--c:var(--mus);color:#2a1000"><h1>Musica</h1><p>Mille anni di musica, disco dopo disco. Tocca un disco per scoprirne la storia.</p></div>
-    <div class="tracks" id="tracks"></div>
-  </div>
-</section>
+<section class="view cx" id="v-musica" aria-label="Musica"><div class="wrap" id="musicabox"></div></section>
 
 <section class="view" id="v-curiosita" aria-label="Curiosità">
   <div class="wrap">
@@ -972,7 +933,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <script src="data11.js"></script>
 <script src="data12.js"></script>
 <script src="data13.js"></script>
-<script>if (LANG !== "it") document.write('<script src="i18n/' + LANG + '.js"><\/script>');</script>
+<script src="data14.js"></script>
+<script src="data15.js"></script>
+<script>if (LANG !== "it") document.write('<script src="i18n/' + LANG + '.js"><\/script><script src="i18n/cultura-' + LANG + '.js"><\/script>');</script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.34.4/dist/globe.gl.min.js"></script>
 <script>
@@ -1940,55 +1903,6 @@ $("#solar").addEventListener("click", e => { const b = e.target.closest("[data-p
 renderSolar();
 $("#disc").innerHTML = D.discoveries.map(d => `<div><span class="y">${esc(d.y)}</span><h3>${esc(d.n)}</h3><span class="w">${esc(d.who)}</span><p>${esc(d.d)}</p></div>`).join("");
 
-/* ---------- cinema ---------- */
-$("#reel").innerHTML = D.cinema.map(c => `<article class="frame"><span class="y">${esc(c.y)}</span><h2>${esc(c.n)}</h2><p>${esc(c.d)}</p><div class="ks">${c.k.map(x => `<span>${esc(x)}</span>`).join("")}</div></article>`).join("");
-const reelStep = d => { const r = $("#reel"), f = r.firstElementChild; if (f) r.scrollBy({ left: d * (document.dir === "rtl" ? -1 : 1) * (f.getBoundingClientRect().width + 14), behavior: "smooth" }); };
-$("#cprev").onclick = () => reelStep(-1); $("#cnext").onclick = () => reelStep(1);
-
-/* ---------- arte ---------- */
-function painting(i, a, b) {
-  let s = (i + 3) * 7919; const r = () => (s = s * 16807 % 2147483647) / 2147483647;
-  let g = `<rect width="300" height="140" fill="${b}"/>`;
-  const kind = i % 5;
-  for (let j = 0; j < 7; j++) {
-    const x = r() * 300, y = r() * 140, z = 20 + r() * 60, col = j % 2 ? a : (j % 3 ? "#ffffff" : b), op = (0.35 + r() * 0.6).toFixed(2);
-    if (kind === 0) g += `<ellipse cx="${x}" cy="${y}" rx="${z}" ry="${z / 2.5}" fill="${col}" opacity="${op}"/>`;
-    else if (kind === 1) g += `<rect x="${x}" y="${y}" width="${z}" height="${z}" fill="${col}" opacity="${op}" transform="rotate(${r() * 40 - 20} ${x} ${y})"/>`;
-    else if (kind === 2) g += `<path d="M${x} 140 L${x + z / 3} ${y / 2} L${x + z / 1.5} 140Z" fill="${col}" opacity="${op}"/>`;
-    else if (kind === 3) g += `<circle cx="${x}" cy="${y}" r="${z / 1.6}" fill="${col}" opacity="${op}"/>`;
-    else g += `<path d="M${x} ${y} q ${z} ${-z} ${z * 2} 0 t ${z * 2} 0" stroke="${col}" stroke-width="${6 + r() * 10}" fill="none" opacity="${op}" stroke-linecap="round"/>`;
-  }
-  return `<svg viewBox="0 0 300 140" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${g}</svg>`;
-}
-$("#gallery").innerHTML = D.art.map((m, i) => `<article class="work">${m.img ? `<figure style="margin:0"><img data-src="${m.img}" alt="${esc(m.cap)}"><figcaption>${esc(m.cap)} · pubblico dominio</figcaption></figure>` : painting(i, m.c[0], m.c[1])}<div><span class="y">${esc(m.y)}</span><h3>${esc(m.n)}</h3><span class="w">${esc(m.who)}</span><p class="small">${esc(m.d)}</p></div></article>`).join("");
-
-hydrate($("#gallery"));
-
-/* ---------- letteratura ---------- */
-let bsel = 5, bfil = "all";
-const bookList = () => D.books.filter(b => bfil === "all" || (bfil === "it" ? b.it : !b.it));
-function renderShelf() {
-  const BL = bookList(); if (bsel >= BL.length) bsel = 0;
-  $("#shelf").innerHTML = BL.map((b, i) => `<button class="spine${i === bsel ? " on" : ""}" data-b="${i}" style="--bc:${b.c};height:${190 + (i * 37) % 60}px" aria-label="${esc(b.t)}, ${esc(b.a)}"><span>${esc(b.t)}</span><small>${esc(b.a.split(" ").slice(-1)[0])}</small></button>`).join("");
-  const b = BL[bsel];
-  const bc = $("#bcard"); bc.style.setProperty("--bc", b.c);
-  bc.innerHTML = `<span class="y">${esc(b.y)} · ${esc(b.a)}</span><h2>${esc(b.t)}</h2><p>${esc(b.d)}</p><div class="pn" style="justify-content:flex-start;margin:8px 0 0"><button id="bp" aria-label="Libro precedente"><svg class="ico"><use href="#i-left"/></svg></button><button id="bn" aria-label="Libro successivo"><svg class="ico"><use href="#i-right"/></svg></button></div>`;
-  $("#bp").onclick = () => { bsel = Math.max(0, bsel - 1); keepShelf(); };
-  $("#bn").onclick = () => { bsel = Math.min(BL.length - 1, bsel + 1); keepShelf(); };
-}
-function keepShelf() { const sl = $("#shelf").scrollLeft; renderShelf(); $("#shelf").scrollLeft = sl; const on = $("#shelf .on"); if (on) on.scrollIntoView({ inline: "nearest", block: "nearest", behavior: "smooth" }); }
-$("#bfil").addEventListener("click", e => { const b = e.target.closest("[data-bf]"); if (!b) return; bfil = b.dataset.bf; bsel = 0; document.querySelectorAll("#bfil .chip").forEach(c => c.classList.toggle("on", c === b)); renderShelf(); $("#shelf").scrollLeft = 0; });
-$("#shelf").addEventListener("click", e => { const b = e.target.closest("[data-b]"); if (b) { bsel = +b.dataset.b; keepShelf(); } });
-renderShelf();
-
-/* ---------- musica ---------- */
-let msel = 1;
-function renderTracks() {
-  $("#tracks").innerHTML = D.music.map((m, i) => `<button class="track${i === msel ? " on" : ""}" data-t="${i}" style="--vc:${m.c};--vc2:color-mix(in srgb,${m.c} 70%,var(--ink))" aria-expanded="${i === msel}"><span class="vinyl" aria-hidden="true"></span><span><span class="y">${esc(m.y)}</span><h3>${esc(m.n)}</h3><span class="w">${esc(m.who)}</span><p>${esc(m.d)}</p></span></button>`).join("");
-}
-$("#tracks").addEventListener("click", e => { const b = e.target.closest("[data-t]"); if (b) { msel = +b.dataset.t === msel ? -1 : +b.dataset.t; renderTracks(); } });
-renderTracks();
-
 /* ---------- scienza v4 ---------- */
 document.addEventListener("click", e => { const b = e.target.closest("[data-to]"); if (!b) return; const t = document.getElementById(b.dataset.to); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); });
 const elPos = z => { if (z === 1) return [1, 1]; if (z === 2) return [1, 18]; if (z <= 10) return [2, z <= 4 ? z - 2 : z + 8]; if (z <= 18) return [3, z <= 12 ? z - 10 : z]; if (z <= 36) return [4, z - 18]; if (z <= 54) return [5, z - 36];
@@ -2065,24 +1979,10 @@ function setSTheme(t) {
   $("#scis").innerHTML = D.scientists.filter(p => p.t === t).map(p => `<div class="sci"><span class="y">${esc(p.y)} · ${esc(p.f)}</span><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p></div>`).join("");
   $("#scis").scrollLeft = 0;
   dispatchEvent(new Event("resize"));
+  dispatchEvent(new CustomEvent("mens-sci", { detail: t }));
 }
 $("#stabs").addEventListener("click", e => { const b = e.target.closest("[data-th]"); if (b && b.dataset.th !== sth) { setSTheme(b.dataset.th); const v = $("#v-scienza"), tb = $("#stabs"); if (tb.getBoundingClientRect().top < 0 || v.scrollTop > tb.offsetTop) v.scrollTo({ top: tb.offsetTop - 8, behavior: "smooth" }); } });
 setSTheme(sth);
-
-/* ---------- arte, cinema, letteratura v4 ---------- */
-$("#works").innerHTML = D.works.map(w => `<div class="wrow"><b>${esc(w.t)}</b><span class="y">${esc(w.y)}</span><span class="m">${esc(w.a)} · ${esc(w.w)}</span></div>`).join("");
-$("#artists").innerHTML = D.artists.map(a => `<div class="person"><span class="y">${esc(a.y)}</span><h3>${esc(a.n)}</h3><p>${esc(a.d)}</p></div>`).join("");
-$("#dirs").innerHTML = D.directors.map(a => `<div class="person"><span class="y">${esc(a.y)}</span><h3>${esc(a.n)}</h3><span class="k">${esc(a.k)}</span><p>${esc(a.d)}</p></div>`).join("");
-$("#itcin").innerHTML = D.italianCinema.map(d => `<div><span class="y">${esc(d.y)}</span><h3>${esc(d.n)}</h3><p>${esc(d.d)}</p></div>`).join("");
-function renderMust() {
-  const seen = store.get("seen", []);
-  $("#must").innerHTML = D.mustWatch.map(([t, y, d], i) => `<label class="${seen.includes(i) ? "seen" : ""}"><input type="checkbox" id="mw${i}" data-mw="${i}"${seen.includes(i) ? " checked" : ""}><span><b>${esc(t)}</b><small>${y} · ${esc(d)}</small></span></label>`).join("");
-  $("#mustc").textContent = `Visti ${seen.length} di ${D.mustWatch.length}`;
-}
-$("#must").addEventListener("change", e => { const c = e.target.closest("[data-mw]"); if (!c) return; let seen = store.get("seen", []); const i = +c.dataset.mw; seen = c.checked ? [...new Set([...seen, i])] : seen.filter(x => x !== i); store.set("seen", seen); c.closest("label").classList.toggle("seen", c.checked); $("#mustc").textContent = `Visti ${seen.length} di ${D.mustWatch.length}`; });
-renderMust();
-$("#lmov").innerHTML = D.movements.map(d => `<div><span class="y" style="font-size:16px">${esc(d.y)}</span><h3>${esc(d.n)}</h3><span class="w">${esc(d.who)}</span><p>${esc(d.d)}</p></div>`).join("");
-$("#nobel").innerHTML = D.nobelIt.map(a => `<div class="person"><span class="y">Nobel ${a.y}</span><h3>${esc(a.n)}</h3><p>${esc(a.d)}</p></div>`).join("");
 
 /* ---------- storia del paese ---------- */
 let pa2 = null, terr = null;
@@ -2677,8 +2577,11 @@ function renderEnd() {
 route();
 const fitTiles = () => document.querySelectorAll(".tile h2").forEach(h => { h.style.fontSize = ""; let z = 24; while (h.scrollWidth > h.clientWidth + 1 && z > 16) h.style.fontSize = (--z) + "px"; });
 fitTiles(); addEventListener("resize", fitTiles); if (document.fonts) document.fonts.ready.then(fitTiles);
+/* strumenti condivisi con cultura.js (arte, cinema, letteratura, musica, scienza) */
+window.MX = { D, IT, $, esc, store, tr, shuffle, LANG, NUMLOC, norm, sth: () => sth };
 }
 </script>
+<script src="cultura.js"></script>
 <script>if ("serviceWorker" in navigator && location.protocol === "https:" && window.top === window) { try { navigator.serviceWorker.register("sw.js").catch(() => {}); } catch (e) {} }</script>
 </body>
 </html>
