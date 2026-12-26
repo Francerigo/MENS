@@ -171,3 +171,7 @@
 .stabs button{min-width:0;font-size:var(--tf,12.5px);line-height:1.25}
 .roll.idle{background:repeating-linear-gradient(90deg,#fff3 0 5px,transparent 5px 14px) center/calc(100% - 28px) 26% no-repeat,#17120e}
 .featured img{object-position:50% 18%}
+/* in cinese i dorsi si leggono dall’alto, con i caratteri dritti */
+:lang(zh) .spine{transform:none;writing-mode:horizontal-tb;flex-direction:column;line-height:1.12}
+:lang(zh) .spine span,:lang(zh) .spine small{width:1.05em;word-break:break-all;text-align:center}
+:lang(zh) .spine.on{transform:translateY(-16px)}

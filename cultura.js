@@ -246,7 +246,7 @@ function litShelf(box) {
   const draw = () => {
     L = BK.filter(b => bkF === "all" || (bkF === "it" ? b.it : bkF === "w" ? !b.it : !read().includes(b.id)));
     box.querySelector(".row").innerHTML = chips([["all", "Tutti"], ["it", "Italiani"], ["w", "Dal mondo"], ["new", "Da leggere"]], bkF, "b");
-    sh.innerHTML = L.map((b, i) => `<button class="spine" data-i="${i}" style="--bc:${b.c};height:${196 + (b.id.length * 37) % 54}px" aria-label="${esc(b.t)}, ${esc(b.a)}"><span>${esc(b.t)}</span><small>${esc(b.a.split(" ").slice(-1)[0])}</small></button>`).join(""); card();
+    sh.innerHTML = L.map((b, i) => `<button class="spine" data-i="${i}" style="--bc:${b.c};height:${196 + (b.id.length * 37) % 54}px" aria-label="${esc(b.t)}, ${esc(b.a)}"><span>${esc(LANG === "zh" ? b.t.replace(/[《》·]/g, "") : b.t)}</span><small>${esc(LANG === "zh" ? b.a.split("·").slice(-1)[0] : b.a.split(" ").slice(-1)[0])}</small></button>`).join(""); card();
   };
   const reveal = () => { const on = sh.querySelector(".on"); if (on) sh.scrollTo({ left: on.offsetLeft - sh.offsetLeft - sh.clientWidth / 2 + 26, behavior: "smooth" }); };
   box.querySelector(".row").onclick = e => { const b = e.target.closest("[data-b]"); if (b) { bkF = b.dataset.b; bkS = null; draw(); sh.scrollLeft = 0; } };

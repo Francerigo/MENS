@@ -26,7 +26,7 @@ Object.assign(window.I18N.data, {"Giuste {a} su {b}":"{a} bonnes réponses sur {
 "Le usiamo ogni giorno, spesso senza saperlo. Ecco come si chiamano.":"On les utilise chaque jour, souvent sans le savoir. Voici leurs noms.",
 "I temi più famosi della musica classica in pochi secondi. L'esecuzione è semplificata, suonata dal telefono.":"Les thèmes les plus célèbres de la musique classique, en quelques secondes. La version est simplifiée et jouée par le téléphone.",
 "Ascolta: {t}":"Écouter {t}",
-"Che brano è?":"Quel est ce morceau ?",
+"Che brano è?":"Quel morceau ?",
 "Ascolta":"Écouter",
 "Ogni genere si riconosce da dove cadono i colpi. Ascolta, poi tocca le caselle e cambia il ritmo.":"Chaque genre se reconnaît à l'endroit où tombent les coups. Écoute, puis touche les cases pour changer le rythme.",
 "Velocità":"Tempo",
