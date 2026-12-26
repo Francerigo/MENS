@@ -743,7 +743,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h3.5c2 0 3.2 1 4.3 2.7l2.4 4.6c1.1 1.7 2.3 2.7 4.3 2.7H21M3 17h3.5c1.4 0 2.4-.5 3.2-1.4M14 8.4c.8-.9 1.8-1.4 3.2-1.4H21M18 4l3 3-3 3M18 14l3 3-3 3"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
   <symbol id="i-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(-60 12 12)"/></symbol>
-  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2zM12 6v14"/></symbol><symbol id="i-order" viewBox="0 0 24 24"><path d="M11 6h9M11 12h9M11 18h9M4 5l1.5-1v4M4 14.5c0-3 3-2.6 3-1 0 1.200-3 2.500-3 3.500h3"/></symbol><symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/></symbol>
+  <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2zM12 6v14"/></symbol><symbol id="i-cup" viewBox="0 0 24 24"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H4v1.5a3 3 0 0 0 3 3M17 6h3v1.5a3 3 0 0 1-3 3M12 15v5M8.5 20h7"/></symbol><symbol id="i-order" viewBox="0 0 24 24"><path d="M11 6h9M11 12h9M11 18h9M4 5l1.5-1v4M4 14.5c0-3 3-2.6 3-1 0 1.200-3 2.500-3 3.500h3"/></symbol><symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/></symbol>
   <symbol id="i-brush" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2.2-.5-1.4.4-2.8 1.9-2.8H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></symbol>
 </svg>
 
@@ -2200,7 +2200,8 @@ const T = (s, v) => tr(s, v);
 const rnd = a => a[Math.floor(Math.random() * a.length)];
 const nrm = s => String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^\p{L}\p{N}]+/gu, "");
 /* ---------- quiz ---------- */
-/* materie del quiz e assi del grafico: «mappe» raccoglie tutte le domande sulla mappa */
+/* materie del quiz e assi del grafico: «mappe» raccoglie tutte le domande sulla mappa.
+   Nel grafico «Sport e società» usa il nome breve (s) e sta prima di Letteratura, dove i nomi hanno meno spazio */
 const QCATS = [
   { id: "storia", n: "Storia", c: "var(--storia)", i: "i-time" },
   { id: "geografia", n: "Geografia", c: "var(--geo)", i: "i-globe" },
@@ -2208,9 +2209,10 @@ const QCATS = [
   { id: "cinema", n: "Cinema", c: "var(--cin)", i: "i-film" },
   { id: "musica", n: "Musica", c: "var(--mus)", i: "i-music" },
   { id: "arte", n: "Arte", c: "var(--arte)", i: "i-brush" },
-  { id: "letteratura", n: "Letteratura", c: "var(--lett)", i: "i-book" }
+  { id: "letteratura", n: "Letteratura", c: "var(--lett)", i: "i-book" },
+  { id: "societa", n: "Sport e società", s: "Sport", c: "var(--geop)", i: "i-cup" }
 ];
-const AXES = [...QCATS.slice(0, 2), { id: "mappe", n: "Mappe", c: "var(--cur)", i: "i-pin" }, ...QCATS.slice(2)];
+const AXES = [...QCATS.slice(0, 2), { id: "mappe", n: "Mappe", c: "var(--cur)", i: "i-pin" }, ...QCATS.slice(2, 6), QCATS[7], QCATS[6]];
 const qcat = id => QCATS.find(c => c.id === id);
 /* tipo di domanda, dal testo italiano: serve a non mettere vicine due domande dello stesso genere */
 const kindOf = s => /in che anno|in quale (anno|secolo|decennio)|quale secolo|^quando/i.test(s) ? "year" : /^(di |a |da |con )?chi\b|quale (pittor|scrit|regist|artist|autor|composit|cantant|scienziat|filosof|attor|attric|poet|music|imperat|re |regina|gruppo|band|architett|scultor|esplorat)/i.test(s) ? "who" : /^quant/i.test(s) ? "num" : /capitale/i.test(s) ? "cap" : /^(da |di )?dove|quale (paese|citt|stato|fiume|ocean|mare|isola|continent|museo|lago|catena|desert)/i.test(s) ? "where" : /^(che )?cosa|^di (che )?cosa/i.test(s) ? "what" : "which";
@@ -2245,7 +2247,7 @@ const radarSVG = mini => {
     if (s.known) h += `<circle class="rd" cx="${p[0].toFixed(1)}" cy="${p[1].toFixed(1)}" r="${mini ? 5 : 5.5}" style="fill:${a.c}"/>`;
     if (mini) return;
     const [x, y] = pt(i, R + 13), an = Math.abs(x) < 8 ? "middle" : (x > 0) ? "start" : "end", dy = Math.abs(x) < 8 ? (y < 0 ? -14 : 9) : -2;
-    h += `<text x="${x.toFixed(1)}" y="${(y + dy).toFixed(1)}" style="text-anchor:${an}">${esc(T(a.n))}</text><text class="rv" x="${x.toFixed(1)}" y="${(y + dy + 14).toFixed(1)}" style="text-anchor:${an}">${s.known ? s.v : "–"}</text>`;
+    h += `<text x="${x.toFixed(1)}" y="${(y + dy).toFixed(1)}" style="text-anchor:${an}">${esc(T(a.s || a.n))}</text><text class="rv" x="${x.toFixed(1)}" y="${(y + dy + 14).toFixed(1)}" style="text-anchor:${an}">${s.known ? s.v : "–"}</text>`;
   });
   return h;
 };
@@ -2740,7 +2742,7 @@ const SPECIAL = {
   mgiro: [qMapWhich, qMapFind, qMapFindC, qMapFindF, qMapCap, qHistMap, qEvMap, qShape], mpaese: [qMapWhich, qShape], mtrova: [qMapFind, qMapFindC, qMapFindF],
   mcap: [qMapCap], mstoria: [qHistMap], mevento: [qEvMap]
 };
-const MAPM = ["mgiro", "mpaese", "mtrova", "mcap", "mstoria", "mevento"], NOMAP = ["scienza", "cinema", "musica", "arte", "letteratura", "date", "el", "opere", "dire"], ONLYW = ["cap", "flag", "ord"];
+const MAPM = ["mgiro", "mpaese", "mtrova", "mcap", "mstoria", "mevento"], NOMAP = ["scienza", "cinema", "musica", "arte", "letteratura", "societa", "date", "el", "opere", "dire"], ONLYW = ["cap", "flag", "ord"];
 /* parole rare in comune: due domande che le condividono parlano quasi sempre della stessa cosa */
 const DF = new Map(), words = q => q.ws || (q.ws = new Set(((q.k && !/^(yr|me):/.test(q.k) ? "" : q.q + " ") + q.a[0]).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(w => w.length > 4 && !/^\d+$/.test(w))));
 D.quiz.forEach(q => words(q).forEach(w => DF.set(w, (DF.get(w) || 0) + 1)));
@@ -2783,7 +2785,7 @@ function quizHome() {
     <div class="diffbox"><h3>Difficoltà</h3><div class="diff" role="radiogroup" aria-label="Difficoltà">${DIFF.map(([k, n, dots]) => `<button role="radio" aria-checked="${qdiff === k}" class="${qdiff === k ? "on" : ""}" data-qd="${k}"><i>${dots.map(f => `<b class="${f ? "f" : ""}"></b>`).join("")}</i>${n}</button>`).join("")}</div><p class="diffnote">${esc(DIFF.find(d => d[0] === qdiff)[3])}</p></div>
     <button class="mode" data-m="mix" style="--c:var(--ink)"><span class="sw" style="color:var(--bg)"><svg class="ico"><use href="#i-quiz"/></svg></span><span><b>Partita mista</b><small>10 domande da tutte le materie</small></span></button>
     <h3 class="qsub">Per materia</h3>
-    ${QCATS.map(c => `<button class="mode" data-m="${c.id}" style="--c:${c.c}"><span class="sw"><svg class="ico"><use href="#${c.i}"/></svg></span><span><b>${esc(c.n)}</b><small>${esc(T("{n} domande scelte e altre sempre nuove", { n: D.quiz.filter(q => q.c === c.id && (qdiff === "rnd" || q.d === +qdiff)).length }))}</small></span></button>`).join("")}
+    ${QCATS.map(c => `<button class="mode" data-m="${c.id}" style="--c:${c.c}"><span class="sw"><svg class="ico"><use href="#${c.i}"/></svg></span><span><b>${esc(c.n)}</b></span></button>`).join("")}
     <h3 class="qsub">Quiz su mappa</h3>
     ${QMAP.map(([m, ic, c, n, s]) => `<button class="mode" data-m="${m}" style="--c:${c}"><span class="sw"${c === "var(--ink)" ? ' style="color:var(--bg)"' : ""}><svg class="ico"><use href="#${ic}"/></svg></span><span><b>${esc(n)}</b><small>${esc(s)}</small></span></button>`).join("")}
     <h3 class="qsub">Sfide a tema</h3>
@@ -2823,7 +2825,7 @@ async function startQuiz(mode) {
   } else {
     /* 6 domande scritte a mano e 4 generate dai contenuti dell'app */
     const base = mode === "mix" ? D.quiz : D.quiz.filter(q => q.c === mode);
-    const gens = mode === "mix" ? Object.values(GEN).flat() : GEN[mode], nh = Math.max(6, 10 - gens.length * 2);
+    const gens = mode === "mix" ? Object.values(GEN).flat() : GEN[mode] || [], nh = Math.max(6, 10 - gens.length * 2);
     let cur = pickHand(qdiff === "rnd" ? base : base.filter(q => q.d === +qdiff), nh, seen, mode === "mix");
     if (cur.length < nh) cur = cur.concat(pickHand(base.filter(q => !cur.includes(q)), nh - cur.length, seen));
     if (mode === "mix" && QF) cur = cur.concat(genList(SPECIAL.mgiro, 1, seen, cur)); /* nella partita mista c'è sempre una mappa */
