@@ -105,6 +105,34 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .th{padding:max(12px,env(safe-area-inset-top)) 16px 8px;display:grid;gap:6px;max-width:100%}
 .th .top{margin:0}
 .lanecmp{background:var(--storia)!important;color:#2a1c00!important;font-weight:600}
+.tlfrow{display:flex;gap:8px;align-items:stretch;min-width:0}
+.tlf{flex:1;min-width:0;display:flex;align-items:center;gap:10px;min-height:50px;padding:6px 8px 6px 12px;border-radius:16px;background:var(--card);border:1.5px solid color-mix(in srgb,var(--storia) 60%,transparent);text-align:start;color:var(--ink)}
+.tlf>.ico{width:22px;height:22px;flex:none;color:var(--storia);stroke-width:2.4}
+.tlf>span{display:grid;min-width:0;flex:1}
+.tlf small{font-size:12px;color:var(--mut);line-height:1.25}
+.tlf b{font-size:15px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;line-height:1.3}
+.tlf.on{background:color-mix(in srgb,var(--storia) 20%,var(--card));border-color:var(--storia)}
+.tlf .chev{width:18px;height:18px;color:var(--mut);flex:none}
+.tlf .clr{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:var(--bg);flex:none}
+.tlf .clr .ico{width:16px;height:16px}
+#v-storia .th .tlfrow .chip.lanecmp{min-height:50px;border-radius:16px;white-space:normal;line-height:1.15;max-width:7.2em;text-align:center;padding:0 12px;justify-content:center}
+.tlfs{display:none;position:absolute;inset:0;z-index:31;background:rgba(0,0,0,.45)}
+.tlfs.on{display:flex;align-items:flex-end;justify-content:center}
+.tlfs .sheet{width:min(560px,100%);max-height:90%;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);border-radius:22px 22px 0 0;padding:18px 16px 0;box-shadow:0 -10px 40px rgba(0,0,0,.35)}
+.tlfs .shh{display:flex;align-items:center;gap:10px}
+.tlfs .shh h2{flex:1;font-size:20px;line-height:1.2}
+.tlfs h3{font-size:13px;text-transform:uppercase;letter-spacing:.05em;color:var(--mut);margin:18px 0 8px;font-weight:600}
+.tlfa{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.tlfa button{display:flex;align-items:center;gap:9px;min-height:48px;padding:0 12px;border-radius:14px;background:var(--card);border:1.5px solid transparent;text-align:start;font-weight:600;font-size:14.5px;line-height:1.2}
+.tlfa button i{width:12px;height:12px;border-radius:50%;background:var(--c);flex:none}
+.tlfa button small{margin-inline-start:auto;font-weight:500;color:var(--mut);font-size:12.5px}
+.tlfa button.on{border-color:var(--ink);background:color-mix(in srgb,var(--ink) 9%,var(--card))}
+.tlfa button.all{grid-column:1/-1}
+.tlfa button.all i{background:conic-gradient(#7aa2ff 0 17%,#f2b45c 0 34%,#5cd6a0 0 51%,#f28aa8 0 68%,#e2654a 0 85%,#b49bff 0)}
+.tlfs .cmpsugs .chip img{width:22px;height:16px;border-radius:3px;object-fit:cover}
+.tlfs .cmpres button[disabled]{opacity:.5}
+.tlfs .shf{position:sticky;bottom:0;display:flex;gap:10px;align-items:center;margin-top:18px;padding:12px 0 max(14px,env(safe-area-inset-bottom));background:var(--bg)}
+.tlfs .shf .btn{flex:1;margin:0}
 /* linea del tempo: elenco che si scorre */
 .tl{position:relative;flex:1;min-height:0;display:flex;flex-direction:column;border-top:1px solid var(--line)}
 .tl{--e0:#a8794f;--e1:#d39b1c;--e2:#6c78d0;--e3:#24a08f;--e4:#e2654a}
@@ -656,7 +684,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   <symbol id="i-quiz" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.5v.01"/></symbol>
   <symbol id="i-left" viewBox="0 0 24 24"><path d="M15 5l-7 7 7 7"/></symbol>
   <symbol id="i-right" viewBox="0 0 24 24"><path d="M9 5l7 7-7 7"/></symbol>
-  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol><symbol id="i-filter" viewBox="0 0 24 24"><path d="M4 6.5h16M7 12h10M10 17.5h4"/></symbol>
   <symbol id="i-x" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol><symbol id="i-shuffle" viewBox="0 0 24 24"><path d="M3 7h3.5c2 0 3.2 1 4.3 2.7l2.4 4.6c1.1 1.7 2.3 2.7 4.3 2.7H21M3 17h3.5c1.4 0 2.4-.5 3.2-1.4M14 8.4c.8-.9 1.8-1.4 3.2-1.4H21M18 4l3 3-3 3M18 14l3 3-3 3"/></symbol>
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
   <symbol id="i-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(-60 12 12)"/></symbol>
@@ -739,7 +767,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   <div class="th">
     <div class="top"><div><h1 style="font-size:26px">Storia</h1><span class="mut small" id="tlcount"></span></div><div class="tbtns"><button class="ibtn" id="tsbtn" aria-label="Cerca un evento"><svg class="ico"><use href="#i-search"/></svg></button><div class="seg"><button class="on" data-tm="line">Linea</button><button data-tm="year">Anno</button></div></div></div>
     <div class="tsrow" id="tsrow"><div class="cusearch"><svg class="ico"><use href="#i-search"/></svg><input id="tsq" type="search" placeholder="Cerca un evento: Napoleone, peste, Cina…" autocomplete="off" aria-label="Cerca un evento"></div><button class="ibtn" id="tsx" aria-label="Chiudi la ricerca"><svg class="ico"><use href="#i-x"/></svg></button></div>
-    <div class="row" id="lanes"></div>
+    <div class="tlfrow" id="lanes"></div>
   </div>
   <div class="tl" id="tl">
     <div class="tbar"><div class="tbyr notr" id="tbyr"><b id="tnyr"></b><span id="tnname"></span></div><div class="seg tlod" role="tablist"><button data-lod="all">Tutti</button><button data-lod="key">Essenziali</button></div></div>
@@ -767,6 +795,20 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
       <div class="cmpsel" id="cmpsel"></div>
       <div class="cusearch" id="cmpsbox"><svg class="ico"><use href="#i-search"/></svg><input id="cmpq" type="search" placeholder="Aggiungi un paese" autocomplete="off" aria-label="Aggiungi un paese"><div class="cmpres" id="cmpres"></div></div>
       <div id="cmpout"></div>
+    </div>
+  </div>
+  <div class="tlfs" id="tlfs" role="dialog" aria-modal="true" aria-label="Scegli aree e paesi">
+    <div class="sheet">
+      <div class="shh"><h2>Quali eventi vuoi vedere?</h2><button class="ibtn" id="tlfx" aria-label="Chiudi"><svg class="ico"><use href="#i-x"/></svg></button></div>
+      <p class="mut small" style="margin-top:6px">Scegli una o più aree del mondo, oppure alcuni paesi: la linea del tempo mostrerà solo i loro eventi.</p>
+      <h3>Aree del mondo</h3>
+      <div class="tlfa" id="tlfa"></div>
+      <h3>Paesi</h3>
+      <div class="cmpsel" id="tlfsel"></div>
+      <div class="cusearch" id="tlfsbox"><svg class="ico"><use href="#i-search"/></svg><input id="tlfq" type="search" placeholder="Cerca un paese, per esempio Italia" autocomplete="off" aria-label="Cerca un paese"><div class="cmpres" id="tlfres"></div></div>
+      <p class="cmpsug" id="tlfsugh">I paesi con più eventi</p>
+      <div class="cmpsugs notr" id="tlfsug"></div>
+      <div class="shf"><button class="chip" id="tlfreset">Mostra tutto</button><button class="btn" id="tlfok">Fatto</button></div>
     </div>
   </div>
 </section>
@@ -1010,7 +1052,7 @@ const nearY = y => HY.reduce((b, h) => Math.abs(h - y) < Math.abs(b - y) ? h : b
 let pendingHist = null;
 const DNAMES = LANG !== "it" && Intl.DisplayNames ? new Intl.DisplayNames([LOC], { type: "region" }) : null;
 const CAPFIX = { Colombo: { zh: "科伦坡", ar: "كولومبو" } };
-const locWorld = w => { if (LANG === "it") return w; const M = I18.data || {}, t = v => M[v] || v; Object.values(w.meta).forEach(m => { let n = null; try { n = DNAMES && /^[A-Z]{2}$/.test(m.a2) ? DNAMES.of(m.a2) : null; } catch (e) {} m.n = n && n !== m.a2 ? n : t(m.n); m.cap = m.cap && (CAPFIX[m.cap] ? CAPFIX[m.cap][LANG] || m.cap : t(m.cap)); m.l = (m.l || []).map(t); m.cur = (m.cur || []).map(t); m.srD = m.sr && t(m.sr); m.rD = tr(m.r); }); return w; };
+const locWorld = w => { if (LANG === "it") return w; const M = I18.data || {}, t = v => M[v] || v; Object.values(w.meta).forEach(m => { m.nIt = m.n; let n = null; try { n = DNAMES && /^[A-Z]{2}$/.test(m.a2) ? DNAMES.of(m.a2) : null; } catch (e) {} m.n = n && n !== m.a2 ? n : t(m.n); m.cap = m.cap && (CAPFIX[m.cap] ? CAPFIX[m.cap][LANG] || m.cap : t(m.cap)); m.l = (m.l || []).map(t); m.cur = (m.cur || []).map(t); m.srD = m.sr && t(m.sr); m.rD = tr(m.r); }); return w; };
 const loadWorld = () => world || (world = fetch("world.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }).then(locWorld));
 
 /* ---------- routing ---------- */
@@ -1067,11 +1109,13 @@ $("#fnew").onclick = renderFacts;
 /* ---------- linea del tempo: un elenco che si scorre, epoca per epoca ---------- */
 const tl = $("#tl"), TLS = $("#tls");
 const EV = D.events.map((e, i) => ({ ...e, i })).sort((a, b) => a.y - b.y);
-let sel = null, active = new Set(D.lanes.map(l => l.id)), lod = store.get("tllod", "all"), tlDirty = true, TROWS = [];
+let sel = null, active = new Set(D.lanes.map(l => l.id)), CS = new Set(), EVC = null, TLC = null, lod = store.get("tllod", "all"), tlDirty = true, TROWS = [];
 const eraIx = y => { const i = D.eras.findIndex(r => y >= r.a && y < r.b); return i < 0 ? (y < D.eras[0].a ? 0 : D.eras.length - 1) : i; };
 const laneN = id => D.lanes.find(l => l.id === id).n;
-const visibleEv = () => EV.filter(e => active.has(e.l));
-const shownEv = () => EV.filter(e => active.has(e.l) && (lod === "all" || (e.p || 2) === 1 || e === sel));
+const evIn = e => !CS.size || !!(EVC && EVC[e.i] && EVC[e.i].some(c => CS.has(c)));
+const isVis = e => active.has(e.l) && evIn(e);
+const visibleEv = () => EV.filter(isVis);
+const shownEv = () => EV.filter(e => isVis(e) && (lod === "all" || (e.p || 2) === 1 || e === sel));
 const eraSpan = i => { const r = D.eras[i]; return i === 0 ? tr(`fino al ${fmtY(r.b)}`) : i === D.eras.length - 1 ? tr(`dal ${fmtY(r.a)} a oggi`) : tr(`dal ${fmtY(r.a)} al ${fmtY(r.b)}`); };
 const gapTxt = d => tr(d >= 10000 ? Math.round(d / 1000).toLocaleString(NUMLOC) + " mila anni dopo" : d.toLocaleString(NUMLOC) + " anni dopo");
 const winOf = y => Math.max(12, (2060 - y) * 0.12);
@@ -1104,7 +1148,7 @@ function tlRender() {
     if (prev && e.y - prev.y >= 50) h += `<div class="tgap" style="--ec:${ec(ri)}"><span>${esc(gapTxt(e.y - prev.y))}</span></div>`;
     h += tevRow(e); prev = e;
   }
-  if (!evs.length) h += `<p class="mut" style="padding:20px">${esc(tr("Nessun evento per le aree scelte."))}</p>`;
+  if (!evs.length) h += `<p class="mut" style="padding:20px">${esc(tr(CS.size ? "Nessun evento per questa scelta." : "Nessun evento per le aree scelte."))}</p>`;
   TLS.innerHTML = h;
   $("#tlcount").textContent = tr(visibleEv().length + " eventi");
   document.querySelectorAll("[data-lod]").forEach(b => b.classList.toggle("on", b.dataset.lod === lod));
@@ -1154,7 +1198,7 @@ function setOpen(e) {
 /* apre un evento e lo porta in vista (usata anche da globo, ricerca, paesi) */
 function select(e, center) {
   if (!e) return;
-  if (!active.has(e.l)) setLanes(D.lanes.map(l => l.id));
+  if (!isVis(e)) showAll();
   if (tmode !== "line") document.querySelector('[data-tm="line"]').click();
   let el = TLS.querySelector(`[data-te="${e.i}"]`);
   if (!el || tlDirty) { sel = e; tlRender(); el = TLS.querySelector(`[data-te="${e.i}"]`); }
@@ -1164,7 +1208,7 @@ function select(e, center) {
 TLS.addEventListener("click", ev => {
   const t = ev.target;
   if (t.closest("#thintx")) { store.set("tlhint-off", true); t.closest(".thint").remove(); return tlMeasure(); }
-  const mw = t.closest("[data-mw]"); if (mw) { const x = EV.find(v => v.i === +mw.dataset.mw); if (!active.has(x.l)) setLanes(D.lanes.map(l => l.id)); if (lod === "key" && (x.p || 2) !== 1) { sel = x; tlRender(); } else setOpen(x); return scrollToRow(TLS.querySelector(`[data-te="${x.i}"]`), true); }
+  const mw = t.closest("[data-mw]"); if (mw) { const x = EV.find(v => v.i === +mw.dataset.mw); if (!isVis(x)) showAll(); if (lod === "key" && (x.p || 2) !== 1) { sel = x; tlRender(); } else setOpen(x); return scrollToRow(TLS.querySelector(`[data-te="${x.i}"]`), true); }
   const ty = t.closest("[data-toyear]"); if (ty) return openYear(+ty.dataset.toyear);
   const tm = t.closest("[data-tomap]"); if (tm) { openGlobeYear(+tm.dataset.tomap); return; }
   const hd = t.closest(".tcard"); if (!hd) return;
@@ -1190,24 +1234,80 @@ STR.addEventListener("pointermove", e => { if (!stDown) return; stDown.m += Math
 STR.addEventListener("pointerup", e => { if (stDown && stDown.m <= 6) jumpEra(segAt(e.clientX).i); stDown = null; STR.classList.remove("drag"); });
 STR.addEventListener("pointercancel", () => { stDown = null; STR.classList.remove("drag"); });
 STR.addEventListener("keydown", e => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (!d) return; e.preventDefault(); const r = firstRow(); jumpEra(Math.max(0, Math.min(D.eras.length - 1, (r ? eraIx(r.e.y) : 0) + d))); });
+const ALLL = () => D.lanes.map(l => l.id);
 function laneChips() {
-  const all = active.size === D.lanes.length;
-  $("#lanes").innerHTML = `<button class="chip lanecmp" id="cmpbtn">Confronta paesi</button><button class="chip${all ? " on" : ""}" data-lane="all">Tutte le aree</button>` + D.lanes.map(l => `<button class="chip${!all && active.has(l.id) ? " on" : ""}" data-lane="${l.id}" style="--c:${LC[l.id]}"><i></i>${esc(l.n)}</button>`).join("");
+  const all = active.size === D.lanes.length, p = [...(all ? [] : D.lanes.filter(l => active.has(l.id)).map(l => l.n)), ...[...CS].map(a => cname(a))], f = p.length > 0;
+  $("#lanes").innerHTML = `<button class="tlf${f ? " on" : ""}" id="tlfbtn" aria-haspopup="dialog"><svg class="ico"><use href="#i-filter"/></svg><span><small>${esc(tr(f ? "Stai vedendo solo" : "Filtra per area o paese"))}</small><b class="notr">${esc(f ? p.join(LANG === "zh" ? "、" : LANG === "ar" ? "، " : ", ") : tr("Tutto il mondo"))}</b></span>${f ? `<i class="clr" id="tlfclr" role="button" tabindex="0" aria-label="${esc(tr("Mostra tutto"))}"><svg class="ico"><use href="#i-x"/></svg></i>` : `<svg class="ico chev"><use href="#i-down"/></svg>`}</button><button class="chip lanecmp" id="cmpbtn">${esc(tr("Confronta paesi"))}</button>`;
 }
+function showAll() { CS.clear(); setLanes(ALLL()); }
 function setLanes(ids) {
   const r = TROWS.length ? firstRow() : null, y = r ? r.e.y : null;
-  active = new Set(ids); if (sel && !active.has(sel.l)) sel = null;
+  active = new Set(ids); if (sel && !isVis(sel)) sel = null;
   laneChips(); tlDirty = true;
   if (tmode === "line" && TLS.clientHeight) { tlRender(); if (y != null) { const t = TROWS.find(o => o.e.y >= y) || TROWS[TROWS.length - 1]; if (t) TLS.scrollTop = t.top - 8; } }
 }
-$("#lanes").addEventListener("click", e => {
-  const b = e.target.closest("[data-lane]"); if (!b) return;
-  const id = b.dataset.lane, all = active.size === D.lanes.length;
-  if (id === "all") return setLanes(D.lanes.map(l => l.id));
+function laneTap(id) {
+  const all = active.size === D.lanes.length;
+  if (id === "all") return setLanes(ALLL());
   if (all) return setLanes([id]);
   const s = new Set(active); s.has(id) ? s.delete(id) : s.add(id);
-  setLanes(s.size ? [...s] : D.lanes.map(l => l.id));
+  setLanes(s.size ? [...s] : ALLL());
+}
+$("#lanes").addEventListener("click", e => {
+  if (e.target.closest("#tlfclr")) { e.stopPropagation(); return showAll(); }
+  if (e.target.closest("#tlfbtn")) return tlfOpen();
 });
+$("#lanes").addEventListener("keydown", e => { if (e.target.id === "tlfclr" && (e.key === "Enter" || e.key === " ")) { e.preventDefault(); e.stopPropagation(); showAll(); } });
+/* pannello del filtro: aree e paesi. Gli eventi di un paese si trovano nel testo italiano (nomi e alias). */
+const TLMAX = 5;
+async function tlfIndex() {
+  if (EVC) return;
+  const w = await loadWorld();
+  Object.values(w.meta).forEach(m => { if (m.a2 && !CNAME[m.a2]) CNAME[m.a2] = m.n; });
+  CNAME.PS = CNAME.PS || tr("Palestina");
+  const AL = D.relAlias || {}, rq = t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const RX = Object.values(w.meta).filter(m => /^[A-Z]{2}$/.test(m.a2) && (AL[m.a2] || (m.nIt || m.n))).map(m => [m.a2, new RegExp(`\\b(?:${AL[m.a2] || rq(norm(m.nIt || m.n))})\\b`)]);
+  const IT = window.MENS_IT || D, ev = {}, cnt = {};
+  for (const e of EV) { const o = IT.events[e.i] || e, t = norm(o.t + " " + o.d), c = RX.filter(x => x[1].test(t)).map(x => x[0]); if (c.length) { ev[e.i] = c; c.forEach(a => cnt[a] = (cnt[a] || 0) + 1); } }
+  EVC = ev; TLC = cnt;
+}
+const evN = n => tr(n === 1 ? "1 evento" : n + " eventi");
+function tlfRender() {
+  const all = active.size === D.lanes.length, base = EV.filter(evIn), cnt = id => base.filter(e => e.l === id).length;
+  $("#tlfa").innerHTML = `<button class="all${all ? " on" : ""}" data-la="all" aria-pressed="${all}"><i></i>${esc(tr("Tutte le aree"))}<small>${base.length}</small></button>` + D.lanes.map(l => { const on = !all && active.has(l.id); return `<button class="${on ? "on" : ""}" data-la="${l.id}" aria-pressed="${on}" style="--c:${LC[l.id]}"><i></i><span class="notr">${esc(l.n)}</span><small>${cnt(l.id)}</small></button>`; }).join("");
+  $("#tlfsel").innerHTML = [...CS].map(a2 => `<span class="pc">${flagImg(a2, "")}<span class="notr">${esc(cname(a2))}</span><button data-crm="${a2}" aria-label="${esc(tr("Togli " + cname(a2)))}"><svg class="ico"><use href="#i-x"/></svg></button></span>`).join("");
+  const full = CS.size >= TLMAX;
+  $("#tlfsbox").style.display = full ? "none" : ""; $("#tlfsugh").style.display = full ? "none" : "";
+  const sug = Object.entries(TLC || {}).filter(([a]) => !CS.has(a) && CNAME[a]).sort((a, b) => b[1] - a[1]).slice(0, 12);
+  $("#tlfsug").innerHTML = full ? "" : sug.map(([a]) => `<button class="chip" data-cadd="${a}">${flagImg(a, "")}${esc(cname(a))}</button>`).join("");
+  const n = visibleEv().length;
+  $("#tlfok").textContent = n ? tr(n === 1 ? "Mostra 1 evento" : "Mostra {n} eventi", { n: n.toLocaleString(NUMLOC) }) : tr("Nessun evento: cambia la scelta");
+  hydrate($("#tlfs"));
+}
+async function tlfOpen() {
+  $("#tlfs").classList.add("on"); $("#tlfa").innerHTML = `<p class="mut">${esc(tr("Carico i paesi…"))}</p>`;
+  try { await tlfIndex(); } catch (e) {}
+  tlfRender(); $("#tlfs .sheet").scrollTop = 0;
+}
+function tlfClose() { $("#tlfs").classList.remove("on"); $("#tlfres").classList.remove("on"); $("#tlfq").value = ""; }
+$("#tlfs").addEventListener("click", e => {
+  const t = e.target;
+  if (t.id === "tlfs" || t.closest("#tlfx") || t.closest("#tlfok")) return tlfClose();
+  if (t.closest("#tlfreset")) { showAll(); return tlfRender(); }
+  const la = t.closest("[data-la]"); if (la) { laneTap(la.dataset.la); return tlfRender(); }
+  const ad = t.closest("[data-cadd]"); if (ad) { if (CS.size < TLMAX) CS.add(ad.dataset.cadd); $("#tlfq").value = ""; $("#tlfres").classList.remove("on"); setLanes(ALLL()); return tlfRender(); }
+  const rm = t.closest("[data-crm]"); if (rm) { CS.delete(rm.dataset.crm); setLanes([...active]); return tlfRender(); }
+  if (!t.closest("#tlfsbox")) $("#tlfres").classList.remove("on");
+});
+document.addEventListener("keydown", e => { if (e.key === "Escape" && $("#tlfs").classList.contains("on")) tlfClose(); });
+$("#tlfq").addEventListener("input", () => {
+  const q = norm($("#tlfq").value.trim()), box = $("#tlfres");
+  if (!q) { box.classList.remove("on"); return; }
+  const hits = Object.entries(CNAME).filter(([a2, n]) => !CS.has(a2) && norm(n).includes(q)).sort((a, b) => norm(a[1]).indexOf(q) - norm(b[1]).indexOf(q) || ((TLC || {})[b[0]] || 0) - ((TLC || {})[a[0]] || 0)).slice(0, 6);
+  box.innerHTML = hits.length ? hits.map(([a2, n]) => { const k = (TLC || {})[a2] || 0; return `<button ${k ? `data-cadd="${a2}"` : "disabled"}>${flagImg(a2, "")}<span class="notr">${esc(n)}</span><small>${esc(k ? evN(k) : tr("nessun evento"))}</small></button>`; }).join("") : `<div style="padding:12px 14px;color:var(--mut)">${esc(tr("Nessun paese trovato"))}</div>`;
+  hydrate(box); box.classList.add("on");
+});
+$("#tlfq").addEventListener("keydown", e => { if (e.key === "Enter") { const b = $("#tlfres [data-cadd]"); if (b) b.click(); } });
 laneChips();
 let tmode = "line";
 document.querySelectorAll("[data-tm]").forEach(b => b.onclick = () => {
@@ -1279,7 +1379,7 @@ YS.addEventListener("pointermove", e => { if (ysDown) ysAt(e.clientX); });
 YS.addEventListener("pointerup", () => ysDown = false); YS.addEventListener("pointercancel", () => ysDown = false);
 $("#ygrid").addEventListener("click", e => {
   const j = e.target.closest("[data-yjump]"); if (j) return yearPick(+j.dataset.yjump);
-  const o = e.target.closest("[data-yline]"); if (o) { const ev = EV.find(v => v.i === +o.dataset.yline); document.querySelector('[data-tm="line"]').click(); if (!active.has(ev.l)) setLanes(D.lanes.map(l => l.id)); setTimeout(() => select(ev, true), 60); return; }
+  const o = e.target.closest("[data-yline]"); if (o) { const ev = EV.find(v => v.i === +o.dataset.yline); document.querySelector('[data-tm="line"]').click(); if (!isVis(ev)) showAll(); setTimeout(() => select(ev, true), 60); return; }
   const c = e.target.closest("[data-yev]"); if (c) { const was = c.classList.contains("on"); $("#ygrid").querySelectorAll(".yev.on").forEach(x => x.classList.remove("on")); if (!was) c.classList.add("on"); }
 });
 function openYear(y) { yv = yClamp(y); document.querySelector('[data-tm="year"]').click(); $("#tyear").scrollTop = 0; }
@@ -1758,12 +1858,12 @@ function selectCountry(f) {
   $("#ccard").innerHTML = `<div class="chead">${flagImg(m.a2, "flagimg")}<div><h2>${esc(m.n)}</h2><p>${esc(m.srD || m.sr || m.r)}</p></div><button class="close" id="cx" aria-label="Chiudi"><svg class="ico"><use href="#i-x"/></svg></button></div>
     <div class="stats">${st.filter(s => s[1] !== "—" || s[0] !== "Popolazione").map(s => `<div><b>${s[0]}</b><span>${esc(s[1])}</span></div>`).join("")}</div>
     ${cur ? `<span class="sym">Simbolo: ${esc(cur.s)}</span><h3>Da sapere</h3><ul>${cur.f.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p style="color:#aab6cc;font-size:14px;margin-bottom:14px">Scheda essenziale. Le curiosità per questo paese arriveranno con i prossimi contenuti.</p>`}
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="cbtn" id="cstory">La sua storia</button><button class="cbtn ghost" id="chist">Eventi dell'area</button></div>`;
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="cbtn" id="cstory">La sua storia</button><button class="cbtn ghost" id="chist">Sulla linea del tempo</button></div>`;
   hydrate($("#ccard"));
   $("#ccard").classList.add("on");
   $("#cx").onclick = closeCard;
   $("#cstory").onclick = () => { pa2 = m.a2; go("paese"); };
-  $("#chist").onclick = () => { setLanes([laneOf(m)]); go("storia"); };
+  $("#chist").onclick = async () => { try { await tlfIndex(); } catch (e) {} if (TLC && TLC[m.a2]) { CS = new Set([m.a2]); setLanes(ALLL()); } else { CS.clear(); setLanes([laneOf(m)]); } go("storia"); };
 }
 function selectHist(f, fly) {
   if (!f) return;
@@ -2025,7 +2125,7 @@ $("#paesebox").addEventListener("click", e => {
   const hy = e.target.closest("[data-hy]");
   if (hy) { openGlobeYear(+hy.dataset.hy); return; }
   const ev = e.target.closest("[data-ev]");
-  if (ev) { const x = EV.find(v => v.i === +ev.dataset.ev); if (!active.has(x.l)) setLanes(D.lanes.map(l => l.id)); go("storia"); setTimeout(() => select(x, true), 60); }
+  if (ev) { const x = EV.find(v => v.i === +ev.dataset.ev); if (!isVis(x)) showAll(); go("storia"); setTimeout(() => select(x, true), 60); }
 });
 
 
