@@ -404,4 +404,6 @@ function sciDay() {
 const sciWhy = t => { const L = D.why.filter(w => w[0] === t); $("#swhy").innerHTML = L.length ? `<div class="sec" style="margin-top:24px"><h2>${esc(T("Domande di tutti i giorni"))}</h2></div><div class="acc">${L.map(([, q, a]) => `<details name="why"><summary style="padding-inline-start:16px;grid-template-columns:minmax(0,1fr) auto"><b style="font-size:16px">${esc(q)}</b></summary><div class="in"><p>${esc(a)}</p></div></details>`).join("")}</div>` : ""; };
 $("#v-scienza").style.setProperty("--sc", "#12a36c");
 addEventListener("mens-sci", e => sciWhy(e.detail)); sciWhy(window.MX.sth()); sciScale(); sciDay();
+/* strumenti condivisi con cucina/cucina.js */
+window.MXC = { section, game, deck, chips, ico, rnd, TI, CHECK, openLayer, closeLayer };
 }

@@ -1,0 +1,54 @@
+/* MENS: cucina e tradizioni */
+#v-cucina{--kink:light-dark(#7a401c,#e3a677)}
+#v-cucina .stabs button.on{color:var(--kink)}
+.cuart{position:absolute;inset-block:0;inset-inline-end:0;width:58%;overflow:hidden;pointer-events:none}
+.cuart svg{position:absolute;height:112%;aspect-ratio:1;top:-34%;inset-inline-end:-6%}
+.cuart svg:nth-child(2){top:22%;inset-inline-end:26%;height:92%}
+.cuart svg:nth-child(3){top:58%;inset-inline-end:-2%;height:78%}
+.tile.cuc h2,.tile.cuc p{max-width:54%}
+@media(min-width:720px){.cuart{width:420px}}
+.kfl{width:20px;height:15px;object-fit:cover;border-radius:3px;box-shadow:0 0 0 1px #0002;flex:none}
+.ktn{background:#2b170b;color:#fbf0e6}.ktn p{color:#e3d0c0}.ktn .cbtn{background:#f3c98b;color:#2b170b}
+.kdishes{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:16px 12px}
+.kd{text-align:start;display:block;padding:0;align-self:start;min-width:0}
+.kart{position:relative;display:block;border-radius:20px;padding:9%}
+.kart svg,.kbig svg,.kgm svg{display:block;width:100%;height:auto}
+.kd b{display:block;font:600 16px/1.2 Sora,Inter,sans-serif;margin-top:8px;overflow-wrap:anywhere}
+.kd small{display:flex;align-items:center;gap:7px;font-size:13.5px;color:var(--mut);margin-top:3px}
+.kart .ck{position:absolute;inset-inline-end:10px;top:10px;width:28px;height:28px;border-radius:50%;background:#fff;color:#111;display:grid;place-items:center}
+.kart .ck svg{width:17px;height:17px;fill:none;stroke:currentColor;stroke-width:3.4;stroke-linecap:round;stroke-linejoin:round}
+.kbox{grid-template-columns:minmax(0,1fr);gap:16px}
+.kbig,.kgm{border-radius:20px;padding:10px}
+.kbig svg{max-width:min(230px,28vh);margin:0 auto}
+.kbox .m{display:flex;align-items:center;gap:8px}
+.kbox .w{margin-top:12px}
+.king{margin-top:10px;padding-top:10px;border-top:1px solid var(--line);font-size:14.5px;color:var(--mut)}
+.kgm svg{max-width:min(210px,24vh);margin:0 auto}
+.kquiz{width:100%;margin-top:14px}
+.kit,.kcal{display:grid;gap:16px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:720px){.kit,.kcal{grid-template-columns:minmax(0,380px) minmax(0,1fr);align-items:start}}
+.kmap{width:100%;max-width:380px;max-height:42vh;margin:0 auto;display:block}
+.kmap path{stroke:var(--bg);stroke-width:1.2;stroke-linejoin:round;cursor:pointer}
+.kmap path.on{stroke:var(--ink);stroke-width:2.4}
+.kreg,.kf{background:var(--card);border-radius:22px;padding:16px 18px}
+.krh{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.krh .pn{margin:0}
+.krh h2{font-size:24px}
+.kreg h3{font-size:17px;margin-top:14px;color:var(--kink)}
+.kreg p,.kf p{font-size:15.5px;margin-top:4px}
+.koth{color:var(--mut)}.kreg .koth,.kf .koth{font-size:14.5px;margin-top:10px}
+.koth b{display:block;font-size:13px;color:var(--ink)}
+.kwheel{width:100%;max-width:330px;margin:0 auto;display:block}
+.kwheel g{cursor:pointer}.kwheel g:focus{outline:none}.kwheel g:focus-visible path{stroke:var(--ink);stroke-width:4}
+.kwheel text{font:700 14px Inter,sans-serif;fill:#fff;pointer-events:none}
+.kwheel g[aria-pressed=false] text{fill:var(--ink)}
+.kwheel .kmn{font:700 22px Sora,Inter,sans-serif;fill:var(--ink)}
+.kfs{display:grid;gap:10px}
+.kfh{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.kfh h3{font-size:19px}.kfh span{display:flex;gap:6px}
+.kfh .kfl{width:26px;height:19px}
+.kw{font-size:13.5px;font-weight:600;color:color-mix(in srgb,var(--mc) 70%,var(--ink));margin-top:3px}
+.kacc summary{grid-template-columns:minmax(0,1fr) auto;padding-inline-start:16px}
+.kacc b{font-size:16px}
+.kfrom{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;color:var(--kink)}
+.kfrom .ico{width:18px;height:18px}
