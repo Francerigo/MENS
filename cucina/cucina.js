@@ -45,7 +45,7 @@ function tabDishes(box) {
 let reg = "emilia";
 const SHADE = ["#c98a4b", "#d9a05a", "#b87436", "#e0b070"], TINT = { piemonte: 0, aosta: 1, lombardia: 1, trentino: 0, veneto: 2, friuli: 1, liguria: 2, emilia: 3, toscana: 0, umbria: 1, marche: 2, lazio: 3, abruzzo: 0, molise: 1, campania: 2, puglia: 0, basilicata: 1, calabria: 3, sicilia: 0, sardegna: 2 };
 function tabItaly(box) {
-  box.innerHTML = `<p class="note">${esc(T("Tocca una regione per scoprire che cosa si mangia e quale tradizione la rende unica."))}</p><div class="kit"><svg class="kmap" viewBox="-4 -4 ${KB.mw + 8} ${KB.mh + 8}" role="img" aria-label="${esc(T("Mappa delle regioni italiane"))}"></svg><div class="kreg" aria-live="polite"></div></div>`;
+  box.innerHTML = `<p class="note">${esc(T("Tocca una regione per scoprire che cosa si mangia e quale tradizione la rende unica."))}</p><div class="kit"><svg class="kmap" viewBox="-4 -4 ${KB.mw + 8} ${KB.mh + 8}" role="img" aria-label="${esc(T("Mappa delle regioni italiane"))}"></svg><div class="kreg" aria-live="polite"></div></div><p class="credits">ISTAT, openpolis/geojson-italy (CC BY 4.0)</p>`;
   const map = box.querySelector(".kmap"), card = box.querySelector(".kreg");
   const draw = () => {
     /* la regione scelta si disegna per ultima, così il bordo resta sopra le vicine */
