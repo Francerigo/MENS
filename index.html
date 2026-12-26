@@ -2536,17 +2536,20 @@ const nAround = (lat, lon, span, F) => (F || QF).reduce((n, f) => n + (prepF(f).
 const widen = (lat, lon, span, F, min) => { while (span < 45 && nAround(lat, lon, span, F) < (min || 6)) span = Math.min(45, span * 1.35); return span; };
 const QMAPMIN = 300; /* km²: sotto questa superficie un paese non entra nelle domande su mappa */
 const MAPOK = m => m.area >= QMAPMIN && !!fOf(m.a2);
-/* vista per le domande «tocca il paese»: il paese giusto non sta mai al centro.
+/* vista per le domande «tocca il paese»: al centro c'è sempre un altro paese scelto a caso, mai quello giusto.
    Facile: una zona ampia. Media: quasi un continente. Difficile: tutto il globo, e il paese può essere dall'altra parte. */
+const offC = c => Math.hypot((c[0] - MW / 2) / (MW / 2), (c[1] - MH / 2) / (MH / 2)); /* distanza dal centro: 0 al centro, 1 al bordo */
+const CMIN = .6;
 const findView = (f, d) => {
-  const lp = lpOf(f.m);
-  if (d === 3) return { lat: Math.random() * 60 - 25, lon: lp[1] + (30 + Math.random() * 140) * (Math.random() < .5 ? -1 : 1), span: 125 };
-  const [s0, s1] = d === 1 ? [38, 52] : [58, 80];
-  for (let g = 0; g < 160; g++) {
-    const span = s0 + Math.random() * (s1 - s0), lat = clampN(lp[0] + (Math.random() * 2 - 1) * span * .75, -55, 68), lon = lp[1] + (Math.random() * 2 - 1) * span / Math.max(.35, Math.cos(lat * RAD));
-    const P = mkProj(lat, lon, span), c = P(lp[1], lp[0]), u = (c[0] - MW / 2) / (MW / 2), v = (c[1] - MH / 2) / (MH / 2);
-    if (!c[2] || !ptIn(c, 28) || Math.hypot(u, v) < .42 || nAround(lat, lon, span * .7) < 8) continue;
-    const r = featPath(f, P); if (r && (g > 120 || inView(r.bm, 2) || bSize(r.bm) > MW * .5)) return { lat, lon, span };
+  const lp = lpOf(f.m), others = QW.filter(m => MAPOK(m) && m !== f.m), [s0, s1] = d === 1 ? [40, 54] : [58, 80];
+  for (let g = 0; g < 400; g++) {
+    const o = lpOf(rnd(others)), span = d === 3 ? 125 : s0 + Math.random() * (s1 - s0) + (g > 200 ? 12 : 0), lat = clampN(o[0] + (Math.random() - .5) * 12, -58, 70), lon = o[1] + (Math.random() - .5) * 16;
+    const P = mkProj(lat, lon, span), c = P(lp[1], lp[0]);
+    if (d === 3 && !c[2]) return { lat, lon, span };
+    if (!c[2] || !ptIn(c, d === 3 ? 0 : 26) || offC(c) < CMIN || (d < 3 && nAround(lat, lon, span * .7) < 8)) continue;
+    const r = featPath(f, P); if (!r) continue; const b = r.bm;
+    if (b[0] < MW * .56 && b[2] > MW * .44 && b[1] < MH * .56 && b[3] > MH * .44) continue; /* un paese grande non deve coprire il centro */
+    if (d === 3 || inView(b, 2) || bSize(b) > MW * .4 || g > 300) return { lat, lon, span };
   }
   return null;
 };
@@ -2577,10 +2580,16 @@ const qMapCap = d => {
   const set = [m]; for (const o of P0) { if (set.length >= 4) break; if (set.every(s => dist(s, o) >= sep)) set.push(o); }
   if (set.length < 4) return null;
   const V = set.map(o => v3(o.cl[0], o.cl[1])).reduce((a, b) => a.map((x, i) => x + b[i])), lat = Math.atan2(V[2], Math.hypot(V[0], V[1])) / RAD, lon = Math.atan2(V[1], V[0]) / RAD;
-  const span = clampN(Math.max(...set.map(o => angD(lat, lon, o.cl[0], o.cl[1]))) * 1.35 + 2.5, 5, 50), P = mkProj(lat, lon, span), pts = set.map(o => P(o.cl[1], o.cl[0]));
-  if (!pts.every(p => ptIn(p, 14)) || pts.some((p, i) => pts.some((q, j) => j > i && Math.hypot(p[0] - q[0], p[1] - q[1]) < 24))) return null;
+  /* la vista è spostata: il punto giusto sta lontano dal centro e non è mai il più vicino al centro */
+  const r0 = Math.max(...set.map(o => angD(lat, lon, o.cl[0], o.cl[1]))); let v = null;
+  for (let g = 0; g < 80 && !v; g++) {
+    const span = clampN(r0 * (1.35 + Math.random() * .75) + 2.5, 5, 60), la = clampN(lat + (Math.random() * 2 - 1) * span * .5, -70, 74), lo = lon + (Math.random() * 2 - 1) * span * .7 / Math.max(.35, Math.cos(la * RAD)), P = mkProj(la, lo, span), pts = set.map(o => P(o.cl[1], o.cl[0]));
+    if (!pts.every(p => p[2] && ptIn(p, 16)) || pts.some((p, i) => pts.some((q, j) => j > i && Math.hypot(p[0] - q[0], p[1] - q[1]) < 24))) continue;
+    const D0 = pts.map(offC); if (D0[0] >= .5 && Math.min(...D0.slice(1)) < D0[0] - .05) v = { lat: la, lon: lo, span };
+  }
+  if (!v) return null;
   return { c: "geografia", d, k: "mc:" + m.a2, q: T("Dov'è {c}?", { c: m.cap }), hint: T("Tocca il punto giusto sulla mappa"), a: [m.cap, ...set.slice(1).map(o => o.cap)], x: m.cap + " · " + m.n,
-    map: { lat, lon, span, tap: "d", dots: set.map((o, i) => ({ ll: o.cl, t: o.cap, ok: i === 0 })) } };
+    map: { ...v, tap: "d", dots: set.map((o, i) => ({ ll: o.cl, t: o.cap, ok: i === 0 })) } };
 };
 /* 4) mappe della storia: quale stato è evidenziato? */
 const HL = {}; /* anno -> stati della mappa, raggruppati per nome */
@@ -2615,8 +2624,8 @@ const todayOf = g => { if (!QF) return ""; const T0 = QF.filter(m => { const q =
 /* 5) dove è successo? domande scritte a mano (quiz/<lingua>.js, "places"): tocca il paese di oggi */
 const qEvMap = d => {
   if (!QF) return null; const L = MQ.places.map((p, i) => [...p, i]).filter(p => p[1] === d), e = rnd(L), f = e && fOf(e[0]); if (!f) return null;
-  const v = findView(f, Math.min(d, 2)); if (!v) return null;
-  return { c: "storia", d, k: "me:" + e[3], q: e[2], hint: T("Tocca il paese di oggi sulla mappa"), a: [f.m.n], x: [f.m.n, f.m.srD || f.m.sr || f.m.r].filter(Boolean).join(" · "), map: { ...v, tap: "c", t: f.qid } };
+  const v = findView(f, d); if (!v) return null;
+  return { c: "storia", d, k: "me:" + e[3], q: e[2], hint: T(d === 3 ? "Gira il globo: il paese può essere anche dall'altra parte." : "Tocca il paese di oggi sulla mappa"), a: [f.m.n], x: [f.m.n, f.m.srD || f.m.sr || f.m.r].filter(Boolean).join(" · "), map: { ...v, tap: "c", t: f.qid } };
 };
 /* carica i paesi con la loro forma e, se serve, qualche mappa storica */
 async function loadMaps(nHist, d) {
