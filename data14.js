@@ -25,6 +25,12 @@
   ];
   I.forEach(([d, p], i) => Object.assign(O.works[i], { d, p }));
   O.works[15].img = "img/art/vangogh.jpg";
+  /* immagini dei capolavori, con la posizione dei dettagli in percentuale (null = dettaglio fuori dall'inquadratura) */
+  [[0, "gioconda", [45, 31], [12, 36], [33, 84]], [1, "cena", [51, 48], [30, 56], [15, 53]], [2, "venere", [52, 20], [33, 15], [78, 42]], [3, "david", [46, 20], [33, 58], [44, 75]],
+    [4, "sistina", [40, 46], [55, 58], null], [5, "atene", [51, 50], [44, 66], [90, 55]], [6, "urbino", [20, 38], [88, 64], [79, 40]], [7, "matteo", [86, 34], [66, 42], [24, 45]],
+    [8, "ronda", [48, 52], [31, 61], [39, 43]], [9, "meninas", [25, 54], [42, 56], [58, 56]], [10, "perla", [62, 54], [50, 28], [37, 53]], [12, "liberta", [45, 8], [75, 36], [25, 30]],
+    [13, "quarto", [50, 38], [64, 50], [20, 80]], [14, "impressione", [61, 31], [48, 73], [60, 60]], [16, "bacio", [36, 28], [55, 15], [78, 80]]]
+    .forEach(([i, f, ...ps]) => { const w = O.works[i]; w.img = "img/art/m/" + f + ".jpg"; ps.forEach((q, j) => { [w.p[j][0], w.p[j][1]] = q || [null, null]; }); });
   O.works.push({ t: "La grande onda di Kanagawa", a: "Katsushika Hokusai", y: "circa 1831", w: "Metropolitan Museum, New York", img: "img/art/m/onda.jpg", d: "La stampa giapponese più famosa del mondo fa parte di una serie di vedute del monte Fuji. Ne furono stampate migliaia di copie, vendute al prezzo di un pasto economico.", p: [[62, 69, "Il monte Fuji innevato sembra un'altra piccola onda."], [45, 32, "La schiuma si apre come tanti artigli pronti ad afferrare."], [55, 90, "I barcaioli si aggrappano ai remi: l'uomo è minuscolo davanti alla natura."]] },
     { t: "L'urlo", a: "Edvard Munch", y: "1893", w: "Galleria Nazionale, Oslo", img: "img/art/munch.jpg", d: "Munch racconta di aver sentito un grande grido attraversare la natura durante una passeggiata al tramonto. L'immagine è diventata il simbolo dell'angoscia moderna.", p: [[50, 62, "La figura non sta urlando: si copre le orecchie per non sentire il grido."], [50, 14, "Il cielo rosso sangue ondeggia come un suono che si propaga."], [10, 48, "I due amici continuano a camminare e non si accorgono di nulla."]] });
 

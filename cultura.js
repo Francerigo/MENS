@@ -84,7 +84,7 @@ function openWork(list, pos) { vwList = list; vwPos = pos; const was = VW.classL
 function drawWork() {
   const w = vwList[vwPos]; VW.classList.toggle("noimg", !w.img); VW.style.cssText = vars(w);
   VW.innerHTML = `<div class="vwst"><div class="vwtop"><button data-x aria-label="${esc(T("Chiudi"))}">${ico("x")}</button><span class="nx"><button data-n="-1" aria-label="${esc(T("Opera precedente"))}">${ico("left")}</button><button data-n="1" aria-label="${esc(T("Opera successiva"))}">${ico("right")}</button></span></div>` +
-    (w.img ? `<div class="vwim" style="visibility:hidden"><img src="${w.img}" alt="${esc(w.t)}">${w.p.map((p, i) => `<button class="vwpin" data-d="${i}" style="left:${p[0]}%;top:${p[1]}%" aria-label="${esc(T("Dettaglio {n}", { n: i + 1 }))}">${i + 1}</button>`).join("")}</div>` : `<div><b>${esc(w.t)}</b>${w.cr ? `<small>${esc(T("Opera protetta da diritti d'autore: qui la raccontiamo senza immagine."))}</small>` : ""}</div>`) +
+    (w.img ? `<div class="vwim" style="visibility:hidden"><img src="${w.img}" alt="${esc(w.t)}">${w.p.map((p, i) => p[0] == null ? "" : `<button class="vwpin" data-d="${i}" style="left:${p[0]}%;top:${p[1]}%" aria-label="${esc(T("Dettaglio {n}", { n: i + 1 }))}">${i + 1}</button>`).join("")}</div>` : `<div><b>${esc(w.t)}</b>${w.cr ? `<small>${esc(T("Opera protetta da diritti d'autore: qui la raccontiamo senza immagine."))}</small>` : ""}</div>`) +
     `</div><div class="vwinfo"><h2>${esc(w.t)}</h2><div class="m">${esc(w.a)} · ${esc(w.y)}</div><div class="m">${esc(w.w)}</div><p>${esc(w.d)}</p><h3>${esc(T("Guarda bene"))}</h3>${w.p.map((p, i) => `<button class="vwd" data-d="${i}"><i>${i + 1}</i><span>${esc(p[2])}</span></button>`).join("")}</div>`;
   if (w.img) zoomer(VW.querySelector(".vwst"), VW.querySelector(".vwim"), w);
 }
@@ -94,7 +94,7 @@ VW.addEventListener("click", e => {
   const d = e.target.closest("[data-d]"); if (!d) return;
   const i = +d.dataset.d, was = d.classList.contains("on");
   VW.querySelectorAll("[data-d]").forEach(x => x.classList.toggle("on", !was && +x.dataset.d === i));
-  if (VW.zoomTo) was ? VW.zoomTo() : VW.zoomTo(vwList[vwPos].p[i]);
+  if (VW.zoomTo && vwList[vwPos].img) was ? VW.zoomTo() : VW.zoomTo(vwList[vwPos].p[i][0] == null ? null : vwList[vwPos].p[i]);
 });
 function zoomer(st, im, w) {
   const img = im.querySelector("img"), pt = new Map(); let W, H, k = 1, x = 0, y = 0, moved = 0, last = 0, d0 = 0;

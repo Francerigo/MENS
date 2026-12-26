@@ -966,7 +966,7 @@ Object.assign(window.I18N.data, {"Giuste {a} su {b}":"{a} إجابات صحيح�
 "Via Lattea":"درب التبانة",
 "Nasce la Terra":"ولادة الأرض",
 "Nasce la Luna":"ولادة القمر",
-"Opere del Museo: immagini ad accesso aperto (CC0) del Metropolitan Museum of Art, New York.":"أعمال المتحف: صور مفتوحة الوصول (CC0) من متحف المتروبوليتان للفنون، نيويورك.",
+"Opere del Museo: immagini ad accesso aperto (CC0) del Metropolitan Museum of Art, New York, e riproduzioni di pubblico dominio da Wikimedia Commons. Foto del David: Commonists, CC BY-SA 4.0, ridimensionata.":"أعمال المتحف: صور مفتوحة الوصول (CC0) من متحف المتروبوليتان للفنون، نيويورك، ونسخ من الملكية العامة من ويكيميديا كومنز. صورة داود: Commonists، CC BY-SA 4.0، مع تصغيرها.",
 "circa 1831":"حوالي 1831",
 "circa 1900 a.C.":"حوالي 1900 ق.م",
 "circa 590 a.C.":"حوالي 590 ق.م",

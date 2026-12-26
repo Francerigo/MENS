@@ -881,7 +881,7 @@ Object.assign(window.I18N.data, {"Giuste {a} su {b}":"{a} bonnes réponses sur {
 "Via Lattea":"Voie lactée",
 "Nasce la Terra":"La Terre naît",
 "Nasce la Luna":"La Lune naît",
-"Opere del Museo: immagini ad accesso aperto (CC0) del Metropolitan Museum of Art, New York.":"Œuvres du Musée : images en libre accès (CC0) du Metropolitan Museum of Art, New York.",
+"Opere del Museo: immagini ad accesso aperto (CC0) del Metropolitan Museum of Art, New York, e riproduzioni di pubblico dominio da Wikimedia Commons. Foto del David: Commonists, CC BY-SA 4.0, ridimensionata.":"Œuvres du Musée : images en libre accès (CC0) du Metropolitan Museum of Art, New York, et reproductions du domaine public issues de Wikimedia Commons. Photo du David : Commonists, CC BY-SA 4.0, redimensionnée.",
 "circa 1831":"v. 1831",
 "circa 1900 a.C.":"v. 1900 av. J.-C.",
 "circa 590 a.C.":"v. 590 av. J.-C.",
