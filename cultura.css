@@ -167,4 +167,7 @@
 .day .nv{display:flex;gap:8px;margin-top:12px}.day .nv button{width:44px;height:44px;border-radius:50%;background:var(--bg);display:grid;place-items:center}
 .day .tx{min-height:176px}
 [dir=rtl] .sclc,[dir=rtl] .cxr{direction:ltr}
-[dir=rtl] .nv .ico,[dir=rtl] .vwtop .nx .ico{transform:scaleX(-1)}
+[dir=rtl] .sclc .ico:has(use){scale:1 1!important}
+.stabs button{min-width:0;font-size:var(--tf,12.5px);line-height:1.25}
+.roll.idle{background:repeating-linear-gradient(90deg,#fff3 0 5px,transparent 5px 14px) center/calc(100% - 28px) 26% no-repeat,#17120e}
+.featured img{object-position:50% 18%}

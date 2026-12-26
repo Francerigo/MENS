@@ -3,7 +3,8 @@
 {
 const { D, IT, $, esc, store, tr: T, shuffle, LANG, NUMLOC, norm } = window.MX;
 let AC = null, OUT = null, playing = null;
-const QM = q => ({ en: ["“", "”"], de: ["„", "“"], zh: ["“", "”"], fr: ["«\u00a0", "\u00a0»"] }[LANG] || ["«", "»"]).join(q);
+/* virgolette della lingua; quelle interne diventano semplici */
+const QM = q => ((q = LANG === "de" ? q.replace(/„/g, "‚").replace(/“/g, "‘") : LANG === "en" || LANG === "zh" ? q.replace(/“/g, "‘").replace(/”/g, "’") : q), { en: ["“", "”"], de: ["„", "“"], zh: ["“", "”"], fr: ["«\u00a0", "\u00a0»"] }[LANG] || ["«", "»"]).join(q);
 const RTL = document.dir === "rtl";
 const ico = n => `<svg class="ico"><use href="#i-${n}"/></svg>`;
 const PLAY = `<svg class="pi" viewBox="0 0 24 24"><path d="M7 4.5v15l13-7.5z"/></svg>`, STOP = `<svg class="pi" viewBox="0 0 24 24"><rect x="5.5" y="5.5" width="13" height="13" rx="2"/></svg>`;
@@ -20,6 +21,9 @@ const TI = {
   book: '<path d="M4 5.500C6.500 4 9.500 4 12 6c2.500-2 5.500-2 8-.5V19c-2.500-1.500-5.500-1.500-8 .5-2.500-2-5.500-2-8-.5zM12 6v13.500"/>', cone: '<path d="M3 5h18M5.500 9.500h13M8 14h8M10.500 18.500h3"/>', wave: '<path d="M3 9c3-4 6-4 9 0s6 4 9 0M3 16c3-4 6-4 9 0s6 4 9 0"/>',
   note: '<circle cx="7" cy="17.500" r="2.800"/><circle cx="17" cy="15.500" r="2.800"/><path d="M9.800 17.500V6.500l10-2v11"/>', drum: '<ellipse cx="12" cy="8" rx="8.500" ry="3.500"/><path d="M3.500 8v7.500c0 2 3.800 3.500 8.500 3.500s8.500-1.500 8.500-3.500V8M15 7l6-4.500"/>', orch: '<path d="M3 18a9 9 0 0 1 18 0M7 18a5 5 0 0 1 10 0"/><circle cx="12" cy="18" r="1.200"/>'
 };
+/* le etichette lunghe (tedesco, arabo) si stringono finché entrano nella scheda */
+const fitTabs = () => document.querySelectorAll(".view.on .stabs").forEach(b => { const bs = [...b.children]; b.style.setProperty("--tf", ""); let z = 12.5; while (z > 8.5 && bs.some(x => x.scrollWidth > x.clientWidth)) b.style.setProperty("--tf", (z -= 0.5) + "px"); });
+addEventListener("hashchange", () => setTimeout(fitTabs)); addEventListener("resize", fitTabs); setTimeout(fitTabs); if (document.fonts) document.fonts.ready.then(fitTabs);
 /* scheletro di una sezione: intestazione, schede in alto e contenuto */
 function section(id, color, ink, name, intro, tabs) {
   const box = $("#" + id + "box"), view = $("#v-" + id);
@@ -308,7 +312,7 @@ function musListen(box) {
 function musGame(box) {
   const next = deck(D.tunes);
   game(box, () => { const t = next(), oth = shuffle(D.tunes.filter(x => x !== t)).slice(0, 3);
-    return { h: `<div class="gq">${esc(T("Che brano è?"))}</div><canvas class="roll" style="margin:0"></canvas><div><button class="cbtn">${PLAY}${esc(T("Ascolta"))}</button></div>`, a: [t, ...oth].map(x => x.t + " · " + x.a), x: t.d,
+    return { h: `<div class="gq">${esc(T("Che brano è?"))}</div><canvas class="roll idle" style="margin:0"></canvas><div><button class="cbtn">${PLAY}${esc(T("Ascolta"))}</button></div>`, a: [t, ...oth].map(x => x.t + " · " + x.a), x: t.d,
       ready: b => { b.querySelector(".cbtn").onclick = () => playTune(t, null, b.querySelector("canvas")); } }; }, "Ascolta e scegli il titolo.");
 }
 /* batteria: cassa, rullante e piatto sintetizzati */
