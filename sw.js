@@ -8,6 +8,7 @@ self.addEventListener("fetch", e => {
   const u = new URL(r.url);
   const ok = u.origin === location.origin || /(^|\.)jsdelivr\.net$|fonts\.(googleapis|gstatic)\.com$/.test(u.hostname);
   if (!ok) return;
-  e.respondWith(fetch(r).then(res => { if (res && (res.ok || res.type === "opaque")) { const c = res.clone(); caches.open(CACHE).then(ca => ca.put(r, c)); } return res; })
+  /* i file dell'app si ricontrollano sempre sul server: così una versione nuova arriva subito, senza aspettare la cache del browser */
+  e.respondWith(fetch(r, u.origin === location.origin ? { cache: "no-cache" } : undefined).then(res => { if (res && (res.ok || res.type === "opaque")) { const c = res.clone(); caches.open(CACHE).then(ca => ca.put(r, c)); } return res; })
     .catch(() => caches.match(r).then(m => m || (r.mode === "navigate" ? caches.match("./index.html") : Response.error()))));
 });
