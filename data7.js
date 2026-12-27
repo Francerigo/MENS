@@ -212,7 +212,7 @@
   /* nomi e aggettivi per riconoscere i paesi nei testi (senza accenti) */
   O.relAlias = {
     IT: "italia|italian\\w*|roma|roman[oiae]|venezia|venezian\\w*|genova|genoves\\w*|piemont\\w*|savoia|mussolini|garibaldi|cavour",
-    FR: "francia|frances\\w*|franchi|gallia|napoleon\\w*|bonaparte|parigi|normann\\w*|de gaulle",
+    FR: "francia|frances(?!c)\\w*|franchi|gallia|napoleon\\w*|bonaparte|parigi|normann\\w*|de gaulle",
     ES: "spagna|spagnol\\w*|castiglia|aragon\\w*|madrid|conquistador\\w*",
     PT: "portogallo|portoghes\\w*|lisbona",
     GB: "regno unito|inghilterra|ingles\\w*|britannic\\w*|britannia|gran bretagna|londra|scozia|scozzes\\w*|churchill",
@@ -254,7 +254,8 @@
     PK: "pakistan\\w*",
     CN: "cina|cines\\w*|pechino|mao",
     JP: "giappone|giappones\\w*|tokyo|samurai|shogun\\w*",
-    KR: "corea|corean\\w*|seul",
+    KR: "corea(?! del nord)|corean\\w*|seul",
+    KP: "corea del nord|nordcorean\\w*|pyongyang",
     VN: "vietnam|vietnamit\\w*|indocina",
     ID: "indonesia|indonesian\\w*|giava|batavia",
     TH: "thailandia|siam",

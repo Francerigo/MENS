@@ -79,6 +79,8 @@ function tabFeasts(box) {
 /* ---- curiosità ---- */
 let kg = "miti";
 const KG = {}; { let i = 0; for (const [k, , n] of KB.k) { KG[k] = KT.k.slice(i, i + n); i += n; } }
+/* altre curiosità di cucina, da curiosita/<lingua>.js */
+for (const [k, L] of Object.entries((window.MENSC || {}).k || {})) KG[k].push(...L.map(x => ["", ...x]));
 function tabWhy(box) {
   const item = (h, s, d) => `<details name="kcur"><summary><b>${esc(h)}</b></summary><div class="in">${s}<p>${esc(d)}</p></div></details>`;
   const from = (cc, t) => `<div class="kfrom">${cc ? flag(cc) : ico("pin")}${esc(t)}</div>`;
