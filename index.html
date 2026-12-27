@@ -498,6 +498,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .cu.open .tap{display:none}
 .cu .cub b{display:block;font-size:12px;letter-spacing:.04em;text-transform:uppercase;color:var(--mut);margin-bottom:2px}
 .cu .cub p{font-size:15px;line-height:1.45}
+.cuf{background:var(--card);border-radius:18px;padding:14px 16px;border-inline-start:5px solid var(--cc)}
+.cuf b{display:block;font-size:13px;color:var(--mut);font-weight:600;margin-bottom:4px}
+.cuf p{font-size:15px;line-height:1.45}
+.cufc{margin-bottom:10px}
+@media(min-width:800px){#cunav{flex-wrap:wrap}}
+.cumore{margin-top:10px;min-height:44px;border-color:var(--line);font-weight:600}
 .cu.flash{animation:cuf 1.4s}
 @keyframes cuf{0%,40%{background:color-mix(in srgb,var(--cc) 30%,var(--card))}}
 .cucount{font-size:13.5px;color:var(--mut);margin:-4px 0 12px}
@@ -968,7 +974,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <section class="view" id="v-curiosita" aria-label="Curiosità">
   <div class="wrap">
     <button class="back" data-go="home"><svg class="ico"><use href="#i-left"/></svg>Esplora</button>
-    <div class="hero" style="--c:var(--cur);color:#1d2600"><h1>Curiosità</h1><p>La cultura generale che non sta in nessuna materia: modi di dire, proverbi, latino di tutti i giorni e la storia nascosta delle parole. Tocca una scheda per scoprire che cosa significa e da dove viene.</p></div>
+    <div class="hero" style="--c:var(--cur);color:#1d2600"><h1>Curiosità</h1><p>La cultura generale che non sta in nessuna materia: modi di dire, proverbi, parole, falsi miti, invenzioni nate per caso e superstizioni. Tocca una scheda per scoprire la sua storia.</p></div>
     <div class="cutools"><div class="cusearch"><svg class="ico"><use href="#i-search"/></svg><input id="cuq" type="search" placeholder="Cerca una parola o un'espressione" autocomplete="off" aria-label="Cerca nelle curiosità"></div><button class="cubtn" id="curnd">Una a caso</button></div>
     <div class="row secnav" id="cunav"></div>
     <p class="cucount" id="cucount"></p>
@@ -1016,7 +1022,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <script src="cucina/arte.js"></script>
 <script src="storia/paesi.js"></script><script src="storia/tappe.js"></script><script src="storia/eventi.js"></script><script src="storia/geo.js"></script>
 <script>if (LANG !== "it") document.write('<script src="i18n/' + LANG + '.js"><\/script><script src="i18n/cultura-' + LANG + '.js"><\/script>');
-document.write('<script src="quiz/' + LANG + '.js"><\/script><script src="cucina/' + LANG + '.js"><\/script>');</script>
+document.write('<script src="quiz/' + LANG + '.js"><\/script><script src="cucina/' + LANG + '.js"><\/script><script src="curiosita/' + LANG + '.js"><\/script>');</script>
 <script>if (LANG !== "it") document.write('<script src="i18n/storia-' + LANG + '.js"><\/script>');</script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.34.4/dist/globe.gl.min.js"></script>
@@ -1083,6 +1089,13 @@ const CATS = [
 /* cucina e tradizioni: testi già nella lingua giusta (cucina/<lingua>.js) e dati comuni (cucina/base.js) */
 const KT = window.MENSK || { p: [], r: [], f: [], k: [], o: [], l: [] }, KB = window.MENSKB;
 D.facts.push(...KT.l.map(t => ({ c: "cucina", t })));
+/* curiosità: testi già nella lingua giusta (curiosita/<lingua>.js), da unire a quelli dei file data */
+const CT = window.MENSC || { c: {}, f: [], g: {}, k: {} };
+for (const a2 in CT.c) { const x = D.countries[a2] || (D.countries[a2] = {}); if (!x.f) { x.s = CT.c[a2][0]; x.f = CT.c[a2][1]; } }
+D.facts.push(...CT.f.map(([c, t]) => ({ c, t })));
+[["miti", "Miti da sfatare", "Cose che tutti ripetono, ma che non sono vere.", "In realtà"], ["mondo", "Modi di dire dal mondo", "Come si dice negli altri paesi, parola per parola.", "Significa"], ["inv", "Nate per caso", "Oggetti di ogni giorno e la storia di come sono nati.", "Com'è andata"], ["super", "Superstizioni dal mondo", "Che cosa porta fortuna, che cosa porta sfortuna e perché.", "Perché"]]
+  .forEach(([id, n, d, l]) => { if (CT.g[id]) D.cur.push({ id, n: tr(n), d: tr(d), l, items: [] }); });
+D.cur.forEach(g => g.items.push(...(CT.g[g.id] || [])));
 const regN = new Intl.DisplayNames([LOC], { type: "region" }), landN = a2 => regN.of(a2);
 const ICON = { storia: "i-time", geografia: "i-globe", scienza: "i-atom", cinema: "i-film", arte: "i-brush" };
 const LC = { eu: "#3b6cf6", me: "#d08a00", af: "#d9542b", as: "#e0457b", am: "#14a06a", wo: "#7d4dff" };
@@ -2218,29 +2231,53 @@ $("#paesebox").addEventListener("click", e => {
 
 
 /* ---------- curiosità ---------- */
-const CUC = ["#a3d13a", "#f0a400", "#7d4dff", "#0f8f8a", "#ef427c"];
+const CUC = ["#a3d13a", "#f0a400", "#7d4dff", "#0f8f8a", "#ef427c", "#e5532d", "#2f7de1", "#c98a00", "#9a4fd0"], CUN = 8;
 const CU = (D.cur || []).flatMap((g, gi) => g.items.map((it, ii) => ({ g: gi, id: `${g.id}-${ii}`, t: it[0], s: it[1] || (I18.lit && I18.lit[it[0]]) || "", d: it[2], o: it[3], k: norm(it.join(" ")) })));
-$("#n-cur") && ($("#n-cur").textContent = CU.length + " modi di dire, parole e perché");
-$("#cunav").innerHTML = (D.cur || []).map(g => `<button class="chip" data-to="cu-${g.id}">${esc(g.n)}</button>`).join("");
+/* a ogni apertura l'ordine cambia: così le prime schede di ogni gruppo sono sempre diverse */
+const CUO = shuffle(CU), cuAll = new Set();
+const FCU = D.facts.map(f => ({ c: f.c, t: f.t, k: norm(f.t) }));
+let fcat = "", fcu = [];
+const cuDraw = () => { fcu = shuffle(FCU.filter(f => !fcat || f.c === fcat)).slice(0, 6); };
+cuDraw();
+$("#n-cur").textContent = tr("{n} curiosità da scoprire", { n: (CU.length + FCU.length).toLocaleString(NUMLOC) });
+$("#cunav").innerHTML = [{ id: "fatti", n: "Lo sapevi?" }, ...(D.cur || [])].map(g => `<button class="chip" data-to="cu-${g.id}">${esc(g.n)}</button>`).join("");
+const cufHTML = f => `<div class="cuf" style="--cc:${catOf(f.c).c}"><b>${esc(catOf(f.c).n)}</b><p class="notr">${esc(f.t)}</p></div>`;
+const cuCard = c => `<button class="cu" data-cu="${c.id}" style="--cc:${CUC[c.g % CUC.length]}" aria-expanded="false"><h3 class="notr">${esc(c.t)}</h3>${c.s ? `<span class="tr notr">«${esc(c.s)}»</span>` : ""}<span class="tap">Tocca per scoprire</span><span class="cub"><span><b>${esc(D.cur[c.g].l || "Significa")}</b><p class="notr">${esc(c.d)}</p></span>${c.o ? `<span><b>Da dove viene</b><p class="notr">${esc(c.o)}</p></span>` : ""}</span></button>`;
+function factsBlock(q) {
+  const L = q ? FCU.filter(f => f.k.includes(q)) : fcu;
+  if (!L.length) return "";
+  return `<div class="cugrp" id="cu-fatti"><div class="sec"><h2>Lo sapevi?</h2><span class="mut small">${q ? L.length : FCU.length}</span></div>` + (q ? "" : `<p>Fatti sorprendenti su ogni materia.</p><div class="row cufc">${[{ id: "", n: "Tutte" }, ...CATS].map(c => `<button class="chip${c.id === fcat ? " on" : ""}" data-fc="${c.id}">${esc(c.n)}</button>`).join("")}</div>`) +
+    `<div class="cugrid">${L.map(cufHTML).join("")}</div>${q ? "" : `<button class="chip cumore" id="cufmore"><svg class="ico"><use href="#i-shuffle"/></svg><span>Altre curiosità</span></button>`}</div>`;
+}
 function renderCur() {
   const q = norm($("#cuq").value.trim());
-  let h = "", n = 0;
+  let h = factsBlock(q), n = q ? FCU.filter(f => f.k.includes(q)).length : 0;
   (D.cur || []).forEach((g, gi) => {
-    const its = CU.filter(c => c.g === gi && (!q || c.k.includes(q)));
+    const its = CUO.filter(c => c.g === gi && (!q || c.k.includes(q)));
     if (!its.length) return;
     n += its.length;
-    h += `<div class="cugrp" id="cu-${g.id}"><div class="sec"><h2>${esc(g.n)}</h2><span class="mut small">${its.length}</span></div><p>${esc(g.d)}</p><div class="cugrid">` +
-      its.map(c => `<button class="cu" data-cu="${c.id}" style="--cc:${CUC[gi % CUC.length]}" aria-expanded="false"><h3>${esc(c.t)}</h3>${c.s ? `<span class="tr">«${esc(c.s)}»</span>` : ""}<span class="tap">Tocca per scoprire</span><span class="cub"><span><b>Significa</b><p>${esc(c.d)}</p></span><span><b>Da dove viene</b><p>${esc(c.o)}</p></span></span></button>`).join("") + `</div></div>`;
+    const all = q || cuAll.has(g.id) || its.length <= CUN + 2;
+    h += `<div class="cugrp" id="cu-${g.id}"><div class="sec"><h2>${esc(g.n)}</h2><span class="mut small">${its.length}</span></div><p>${esc(g.d)}</p><div class="cugrid">` + (all ? its : its.slice(0, CUN)).map(cuCard).join("") + `</div>` +
+      (q || its.length <= CUN + 2 ? "" : `<button class="chip cumore" data-all="${g.id}" aria-expanded="${!!all}">${esc(all ? tr("Mostra meno") : tr("Mostra tutte: {n}", { n: its.length }))}</button>`) + `</div>`;
   });
   $("#culist").innerHTML = h || `<p class="mut">Nessun risultato. Prova con un'altra parola.</p>`;
   $("#cucount").textContent = q ? `${n} risultat${n === 1 ? "o" : "i"}` : "";
   $("#cunav").style.display = q ? "none" : "";
 }
 $("#cuq").addEventListener("input", renderCur);
-$("#culist").addEventListener("click", e => { const b = e.target.closest("[data-cu]"); if (!b) return; const o = b.classList.toggle("open"); b.setAttribute("aria-expanded", o); });
+$("#culist").addEventListener("click", e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.dataset.cu) { const o = b.classList.toggle("open"); b.setAttribute("aria-expanded", o); return; }
+  if (b.dataset.all) { const id = b.dataset.all, less = cuAll.delete(id); if (!less) cuAll.add(id); renderCur(); if (less) $("#cu-" + id).scrollIntoView({ block: "start" }); return; }
+  const fc = b.dataset.fc; if (fc === undefined && b.id !== "cufmore") return;
+  const sl = $(".cufc").scrollLeft; if (fc !== undefined) fcat = fc;
+  cuDraw(); $("#cu-fatti").outerHTML = factsBlock(""); $(".cufc").scrollLeft = sl;
+});
 $("#curnd").addEventListener("click", () => {
+  const c = CU[Math.floor(Math.random() * CU.length)];
   if ($("#cuq").value) { $("#cuq").value = ""; renderCur(); }
-  const c = CU[Math.floor(Math.random() * CU.length)], b = $(`[data-cu="${c.id}"]`); if (!b) return;
+  if (!$(`[data-cu="${c.id}"]`)) { cuAll.add(D.cur[c.g].id); renderCur(); }
+  const b = $(`[data-cu="${c.id}"]`);
   b.classList.add("open"); b.setAttribute("aria-expanded", true); b.classList.remove("flash"); void b.offsetWidth; b.classList.add("flash");
   b.scrollIntoView({ behavior: "smooth", block: "center" });
 });
