@@ -1480,7 +1480,7 @@ function relIndex() {
   const found = (txt, base) => { const set = new Set(base); for (const [k, re] of AL) if (re.test(txt)) set.add(k); return [...set]; };
   const out = (D.rel || []).map(x => ({ ...x, cur: 1 }));
   const IT = window.MENS_IT || D;
-  for (const [a2, h] of Object.entries(D.hist || {})) h.e.forEach(([y, t, d], j) => { const o = IT.hist && IT.hist[a2] && IT.hist[a2].e[j], s = norm(o ? o[1] + " " + o[2] : t + " " + d); const c = found(s, [a2]); if (c.length > 1) out.push({ y, c, k: classify(s), t, d, src: a2 }); });
+  for (const [a2, h] of Object.entries(D.hist || {})) if (HOK(h)) h.e.forEach(([y, t, d], j) => { const o = IT.hist && IT.hist[a2] && IT.hist[a2].e[j], s = norm(o ? o[1] + " " + o[2] : t + " " + d); const c = found(s, [a2]); if (c.length > 1) out.push({ y, c, k: classify(s), t, d, src: a2 }); });
   for (const e of EV) { const o = IT.events[e.i], s = norm(o.t + " " + o.d); const c = found(s, []); if (c.length > 1) out.push({ y: e.y, c, k: classify(s), t: e.t, d: e.d, ev: e.i }); }
   return (RELX = out);
 }
@@ -1553,6 +1553,7 @@ const hcache = {};
 const laneOf = m => m.r === "Europa" ? "eu" : m.r === "Africa" ? "af" : m.r === "Americhe" ? "am" : m.sr === "Asia occidentale" ? "me" : (m.r === "Asia" || m.r === "Oceania") ? "as" : "wo";
 const flagImg = (a2, cls) => /^[A-Z]{2}$/.test(a2) ? `<img class="${cls}" data-src="img/flags/${a2.toLowerCase()}.svg" alt="">` : "";
 const fmtPop = p => LANG === "zh" ? (p >= 100 ? (p / 100).toLocaleString(NUMLOC, { maximumFractionDigits: 2, useGrouping: false }) + "亿" : p >= 0.01 ? (p * 100).toLocaleString(NUMLOC, { maximumFractionDigits: 1, useGrouping: false }) + "万" : String(Math.round(p * 1e6))) : p >= 1000 ? (p / 1000).toLocaleString(NUMLOC, { maximumFractionDigits: 2 }) + " miliardi" : p >= 1 ? p.toLocaleString(NUMLOC, { maximumFractionDigits: 1 }) + " milioni" : Math.round(p * 1000).toLocaleString(NUMLOC) + " mila";
+const HOK = h => !!h && (!h.n || (D.histTr || "it").split(" ").includes(LANG));
 const norm = s => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 let HN = null, HNP = null;
 const HUI0 = { S: "Stato, regno o impero", C: "Colonia o territorio dipendente", P: "Popoli e culture senza uno stato", Pnote: "Confini indicativi: questi popoli non avevano frontiere precise.", under: "Sotto il controllo di", today: "Oggi corrisponde a", legS: "Stati e imperi", legC: "Colonie (colore della potenza)", legP: "Popoli senza stato", noname: "Territorio senza nome", qh: "Cerca uno stato dell'epoca o un paese di oggi", hthen: "In quell'epoca", hnow: "Paesi di oggi", zin: "Avvicina", zout: "Allontana" };
@@ -2149,7 +2150,7 @@ function paeseId(m, h) {
   const notes = [ci.ll && tr("Senza sbocco sul mare"), ci.dr && tr("Si guida a sinistra")].filter(Boolean);
   if (notes.length) add("Da notare", esc(notes.join(" · ")), 1);
   if (!it.length) return "";
-  return `<div class="sec"><h2>${esc(tr("Carta d'identità"))}</h2></div><div class="idg">${it.join("")}</div>${h && ci.b ? `<div class="sec"><h2>${esc(tr("In breve"))}</h2></div><p class="pbrief">${esc(ci.b)}</p>` : ""}`;
+  return `<div class="sec"><h2>${esc(tr("Carta d'identità"))}</h2></div><div class="idg">${it.join("")}</div>${h && h.i && ci.b ? `<div class="sec"><h2>${esc(tr("In breve"))}</h2></div><p class="pbrief">${esc(ci.b)}</p>` : ""}`;
 }
 /* rapporti con gli altri paesi ed eventi della linea del tempo, quando l'indice dei paesi è pronto */
 async function paeseMore(m, nameRe) {
@@ -2172,12 +2173,12 @@ async function paeseMore(m, nameRe) {
 function renderPaese() {
   const box = $("#paesebox"), m = Object.values(M).find(x => x.a2 === pa2);
   if (!m) { box.innerHTML = ""; return; }
-  const h = D.hist[pa2], cur = D.countries[pa2];
+  const h = HOK(D.hist[pa2]) ? D.hist[pa2] : null, cur = D.countries[pa2];
   const nameRe = new RegExp("\\b" + m.n.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "i");
   const evs = EV.filter(e => nameRe.test(e.t + " " + e.d)).slice(0, 10);
   box.innerHTML = `<button class="back" data-go="mondo"><svg class="ico"><use href="#i-left"/></svg>Mondo</button>
     <div class="qphead">${flagImg(m.a2, "flagimg")}<div><p class="mut small">Storia · ${esc(m.srD || m.sr || m.r)}</p><h1>${esc(m.n)}</h1></div></div>
-    <p class="intro">${esc(h ? h.i : ciOf(pa2).b || `Questa pagina racconta la storia del territorio attraverso le mappe: chi ha governato questo territorio, epoca per epoca, dal 3000 a.C. a oggi.`)}</p>
+    <p class="intro">${esc(h && h.i ? h.i : ciOf(pa2).b || `Questa pagina racconta la storia del territorio attraverso le mappe: chi ha governato questo territorio, epoca per epoca, dal 3000 a.C. a oggi.`)}</p>
     ${paeseId(m, h)}
     ${h ? `<div class="sec"><h2>Le tappe principali</h2><span class="mut small">${h.e.length} tappe</span></div>
     <div class="steps">${h.e.map(([y, t, d]) => `<div class="step"><span class="y">${fmtY(y)}</span><div class="b"><h3>${esc(t)}</h3><p>${esc(d)}</p>${y >= -3500 ? `<button class="chip lk" data-hy="${nearY(y)}"><svg class="ico" style="width:16px;height:16px"><use href="#i-globe"/></svg>Il mondo nel ${fmtY(nearY(y))}</button>` : ""}</div></div>`).join("")}</div>` : ""}
@@ -2186,8 +2187,8 @@ function renderPaese() {
     <div class="rule" id="rule"><p class="mut">Carico le mappe&hellip;</p></div>
     <div id="prel"></div>
     <div id="pevl">${evs.length ? `<div class="sec"><h2>Nella linea del tempo</h2></div><div class="evl">${evs.map(e => `<button data-ev="${e.i}"><b>${esc(e.w || fmtY(e.y))}</b>${esc(e.t)}</button>`).join("")}</div>` : ""}</div>
-    ${!h && cur ? `<div class="sec"><h2>Da sapere</h2></div><ul>${cur.f.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
-    ${!h ? `<p class="mut small" style="margin-top:20px">Le tappe dettagliate sono disponibili per ${Object.keys(D.hist).length} paesi; per gli altri arriveranno con i prossimi contenuti.</p>` : ""}
+    ${cur && cur.f && cur.f.length ? `<div class="sec"><h2>Da sapere</h2></div><ul>${cur.f.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
+    ${!h ? `<p class="mut small" style="margin-top:20px">Le tappe dettagliate sono disponibili per ${Object.values(D.hist).filter(HOK).length} paesi; per gli altri arriveranno con i prossimi contenuti.</p>` : ""}
     <p class="credits">Confini storici approssimativi da historical-basemaps di André Ourednik (GPL-3.0).</p>`;
   hydrate(box);
   box.scrollTop = 0; $("#v-paese").scrollTop = 0;
