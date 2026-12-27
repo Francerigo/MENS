@@ -260,7 +260,7 @@ window.MENSFT = {
 if (window.I18N) Object.assign(window.I18N.ui, {
 "Indovina dalla foto": "看图猜一猜",
 "Foto miste": "综合图片",
-"Personaggi ed eventi della storia: foto, dipinti e sculture": "历史人物与事件：照片、绘画和雕塑",
+"Personaggi ed eventi della storia, tra foto e dipinti": "照片与绘画中的历史人物与事件",
 "Chi è?": "这是谁？",
 "Riconosci il personaggio dal suo volto": "看脸认出人物",
 "Che evento è?": "这是什么事件？",

@@ -260,7 +260,7 @@ window.MENSFT = {
 if (window.I18N) Object.assign(window.I18N.ui, {
 "Indovina dalla foto": "Guess from the picture",
 "Foto miste": "Mixed pictures",
-"Personaggi ed eventi della storia: foto, dipinti e sculture": "People and events from history: photos, paintings and sculptures",
+"Personaggi ed eventi della storia, tra foto e dipinti": "People and events from history, in photos and paintings",
 "Chi è?": "Who is it?",
 "Riconosci il personaggio dal suo volto": "Recognise the person by their face",
 "Che evento è?": "Which event is it?",

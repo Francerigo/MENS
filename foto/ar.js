@@ -260,7 +260,7 @@ window.MENSFT = {
 if (window.I18N) Object.assign(window.I18N.ui, {
 "Indovina dalla foto": "خمّن من الصورة",
 "Foto miste": "صور متنوعة",
-"Personaggi ed eventi della storia: foto, dipinti e sculture": "شخصيات وأحداث من التاريخ: صور ولوحات ومنحوتات",
+"Personaggi ed eventi della storia, tra foto e dipinti": "شخصيات وأحداث من التاريخ في صور ولوحات",
 "Chi è?": "من هذا؟",
 "Riconosci il personaggio dal suo volto": "تعرّف على الشخصية من وجهها",
 "Che evento è?": "ما هذا الحدث؟",
