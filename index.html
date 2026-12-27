@@ -292,6 +292,22 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .stats span{font-weight:600;font-size:15.5px}
 .ccard ul{margin:6px 0 14px;padding-inline-start:20px;color:#dfe6f3}
 .ccard li{margin:6px 0}
+.cbrief{color:#dfe6f3;font-size:15px;line-height:1.5;margin:-4px 0 14px}
+.idg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:4px 0 18px}
+.idg>div{background:var(--card);border-radius:14px;padding:10px 12px;min-width:0}
+.idg>div.w{grid-column:1/-1}
+.idg b{display:block;font-size:12px;color:var(--mut);font-weight:600;margin-bottom:2px}
+.idg span{font-weight:600;font-size:15px;line-height:1.35;overflow-wrap:anywhere}
+.idg .nb{display:flex;flex-wrap:wrap;gap:6px;margin-top:4px}
+.idg .nb button{display:inline-flex;align-items:center;gap:6px;min-height:32px;padding:0 10px 0 7px;border-radius:999px;background:var(--bg);font-size:13.5px;font-weight:600;color:var(--ink)}
+.idg .nb img,.prel img{width:20px;height:14px;border-radius:3px;object-fit:cover}
+.idg .tags{display:flex;flex-wrap:wrap;gap:6px}.idg .tags i{font-style:normal;font-size:13px;font-weight:600;padding:3px 9px;border-radius:999px;background:color-mix(in srgb,var(--geo) 14%,transparent);color:var(--geo-ink)}
+.pbrief{font-size:16px;line-height:1.55;max-width:62ch;margin:0 0 18px}
+.prel{display:flex;flex-wrap:wrap;gap:7px;margin:6px 0 12px}
+.prel button{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px 0 8px;border-radius:999px;background:var(--card);font-size:14px;font-weight:600;color:var(--ink)}
+.prel button small{font-size:12px;color:var(--mut);font-weight:600}
+.pmore{margin:10px 0 24px}
+.hid{display:none!important}
 .sym{display:inline-block;background:#ffd16622;color:#ffd166;border-radius:10px;padding:3px 10px;font-size:14px;font-weight:600;margin-bottom:8px}
 .cbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;background:#fff;color:#0a1020;font-weight:600}
 .cbtn.ghost{background:#ffffff14;color:#fff}
@@ -998,8 +1014,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <script src="data15.js"></script>
 <script src="cucina/base.js"></script>
 <script src="cucina/arte.js"></script>
+<script src="storia/paesi.js"></script><script src="storia/tappe.js"></script><script src="storia/eventi.js"></script><script src="storia/geo.js"></script>
 <script>if (LANG !== "it") document.write('<script src="i18n/' + LANG + '.js"><\/script><script src="i18n/cultura-' + LANG + '.js"><\/script>');
 document.write('<script src="quiz/' + LANG + '.js"><\/script><script src="cucina/' + LANG + '.js"><\/script>');</script>
+<script>if (LANG !== "it") document.write('<script src="i18n/storia-' + LANG + '.js"><\/script>');</script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.34.4/dist/globe.gl.min.js"></script>
 <script>
@@ -1033,7 +1051,8 @@ if (LANG !== "it" && I18.data) {
 }
 /* traduzione dell'interfaccia: testi fissi e testi creati dagli script */
 const TRA = ["placeholder", "aria-label", "title"];
-const trNode = n => { const t = n.nodeValue, k = t.trim(); if (!k || k.length > 400) return; const v = tr(k); if (v !== k) n.nodeValue = t.replace(k, v); };
+const TRD = new WeakMap();
+const trNode = n => { const t = n.nodeValue, k = t.trim(); if (!k || k.length > 400 || TRD.get(n) === k) return; const v = tr(k); if (v !== k) { TRD.set(n, v.trim()); n.nodeValue = t.replace(k, v); } };
 const trEl = root => {
   if (root.nodeType === 3) return trNode(root);
   if (root.nodeType !== 1 || root.closest("#tlin,.glbl,.notr,script,style")) return;
@@ -1927,12 +1946,12 @@ function heraSet(y) {
 function selectCountry(f) {
   if (!f) return;
   csel = f; G.controls().autoRotate = false; refresh();
-  const m = f.m, cur = D.countries[m.a2];
+  const m = f.m, cur = D.countries[m.a2], ci = ciOf(m.a2);
   const alt = m.area > 5e6 ? 1.6 : m.area > 1e6 ? 1.15 : m.area > 2e5 ? 0.8 : 0.6;
   if (m.ll) flyTo(m.ll[0], m.ll[1], alt);
-  const st = [["Capitale", m.cap || "—"], ["Popolazione", cur ? fmtPop(cur.p) : "—"], ["Superficie", Math.round(m.area).toLocaleString(NUMLOC) + " km²"], ["Lingue", (m.l || []).join(", ") || "—"], ["Valuta", (m.cur || []).join(", ") || "—"], ["Area", m.rD || m.r]];
+  const st = [["Capitale", m.cap || "—"], ["Popolazione", cur && cur.p ? fmtPop(cur.p) : ci.p ? fmtPop(ci.p) : "—"], ["Superficie", Math.round(m.area).toLocaleString(NUMLOC) + " km²"], ["Lingue", (ci.l || m.l || []).join(LSEP) || "—"], ["Valuta", (ci.cur || m.cur || []).join(LSEP) || "—"], ["Area", m.rD || m.r], ...(ci.g ? [["Governo", ci.g]] : []), ...(ci.ind ? [[indLab(ci), indTxt(ci)]] : [])];
   $("#ccard").innerHTML = `<div class="chead">${flagImg(m.a2, "flagimg")}<div><h2>${esc(m.n)}</h2><p>${esc(m.srD || m.sr || m.r)}</p></div><button class="close" id="cx" aria-label="Chiudi"><svg class="ico"><use href="#i-x"/></svg></button></div>
-    <div class="stats">${st.filter(s => s[1] !== "—" || s[0] !== "Popolazione").map(s => `<div><b>${s[0]}</b><span>${esc(s[1])}</span></div>`).join("")}</div>
+    <div class="stats">${st.filter(s => s[1] !== "—" || s[0] !== "Popolazione").map(s => `<div><b>${s[0]}</b><span>${esc(s[1])}</span></div>`).join("")}</div>${ci.b ? `<p class="cbrief">${esc(ci.b)}</p>` : ""}
     ${cur ? `<span class="sym">Simbolo: ${esc(cur.s)}</span><h3>Da sapere</h3><ul>${cur.f.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p style="color:#aab6cc;font-size:14px;margin-bottom:14px">Scheda essenziale. Le curiosità per questo paese arriveranno con i prossimi contenuti.</p>`}
     <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="cbtn" id="cstory">La sua storia</button><button class="cbtn ghost" id="chist">Sulla linea del tempo</button></div>`;
   hydrate($("#ccard"));
@@ -2101,6 +2120,55 @@ setSTheme(sth);
 let pa2 = null, terr = null;
 const loadTerr = () => terr || (terr = fetch("terr.json").then(r => { if (!r.ok) throw new Error(r.status); return r.json(); }));
 const PALC = ["var(--storia)", "var(--geo)", "var(--cin)", "var(--sci)"];
+/* carta d'identità dei paesi (storia/paesi.js): dati arrotondati, stime recenti */
+const ciOf = a2 => (D.cinfo || {})[a2] || {};
+const LSEP = LANG === "zh" ? "、" : LANG === "ar" ? "، " : ", ";
+const indLab = ci => ["Nascita dello stato", "Indipendenza", "Autonomia"][ci.ind[2]] || "Indipendenza";
+const indTxt = ci => fmtY(ci.ind[0]) + (ci.ind[1] ? (LANG === "zh" ? "，" : LANG === "ar" ? "، " : ", ") + ci.ind[1] : "");
+function paeseId(m, h) {
+  if (!Object.keys(CNAME).length) Object.values(M).forEach(x => { if (x.a2) CNAME[x.a2] = x.n; });
+  const ci = ciOf(m.a2), cur = D.countries[m.a2], p = cur && cur.p ? cur.p : ci.p, it = [];
+  const add = (l, v, w) => v && it.push(`<div${w ? ' class="w"' : ""}><b>${esc(l)}</b><span>${v}</span></div>`);
+  add("Capitale", esc(m.cap || ""));
+  add("Popolazione", p ? esc(fmtPop(p)) : "");
+  add("Superficie", esc(Math.round(m.area).toLocaleString(NUMLOC) + " km²"));
+  if (p && m.area > 0) { const dn = p * 1e6 / m.area; add("Densità", esc(dn < 1 ? tr("meno di 1 abitante per km²") : tr("{n} abitanti per km²", { n: Math.round(dn).toLocaleString(NUMLOC) }))); }
+  add("Lingue", esc((ci.l || m.l || []).join(LSEP)));
+  add("Valuta", esc((ci.cur || m.cur || []).join(LSEP)));
+  add("Governo", esc(ci.g || ""));
+  if (ci.ind) add(indLab(ci), esc(indTxt(ci)));
+  if (ci.cit && ci.cit.length) add("Città principali", esc(ci.cit.join(LSEP)), ci.cit.join(LSEP).length > 26);
+  if (ci.hp) add("Punto più alto", esc(ci.hp[0] + " · " + ci.hp[1].toLocaleString(NUMLOC) + " m"));
+  if (ci.rel && ci.rel.length) add("Religioni", `<span class="tags">${ci.rel.map(([n, v]) => `<i>${esc(n)}${v ? " " + v + "%" : ""}</i>`).join("")}</span>`, 1);
+  if (ci.nd) add("Festa nazionale", esc(new Date(2001, ci.nd[0] - 1, ci.nd[1]).toLocaleDateString(LOC, { day: "numeric", month: "long" })));
+  if (ci.le) add("Speranza di vita", esc(tr("{n} anni", { n: ci.le })));
+  if (ci.pil) add("PIL per abitante", esc(ci.pil.toLocaleString(NUMLOC, { style: "currency", currency: "USD", currencyDisplay: "narrowSymbol", maximumFractionDigits: 0 })));
+  if (ci.tel) add("Prefisso telefonico", `<bdi dir="ltr">+${ci.tel}</bdi>`);
+  const nb = (ci.nb || []).filter(a => CNAME[a] || D.cinfo[a]);
+  if (ci.nb) add("Confina con", nb.length ? `<span class="nb notr">${nb.map(a => `<button data-np="${a}">${flagImg(a, "")}${esc(cname(a))}</button>`).join("")}</span>` : esc(tr("Nessun confine terrestre")), 1);
+  const notes = [ci.ll && tr("Senza sbocco sul mare"), ci.dr && tr("Si guida a sinistra")].filter(Boolean);
+  if (notes.length) add("Da notare", esc(notes.join(" · ")), 1);
+  if (!it.length) return "";
+  return `<div class="sec"><h2>${esc(tr("Carta d'identità"))}</h2></div><div class="idg">${it.join("")}</div>${h && ci.b ? `<div class="sec"><h2>${esc(tr("In breve"))}</h2></div><p class="pbrief">${esc(ci.b)}</p>` : ""}`;
+}
+/* rapporti con gli altri paesi ed eventi della linea del tempo, quando l'indice dei paesi è pronto */
+async function paeseMore(m, nameRe) {
+  const a2 = m.a2;
+  try { await tlfIndex(); } catch (e) {}
+  if (pa2 !== a2) return;
+  const rx = relIndex().filter(x => x.c.includes(a2)), cnt = {};
+  rx.forEach(x => x.c.forEach(c => { if (c !== a2 && CNAME[c]) cnt[c] = (cnt[c] || 0) + 1; }));
+  const top = Object.entries(cnt).sort((a, b) => b[1] - a[1]).slice(0, 12), own = rx.filter(x => x.cur).sort((a, b) => a.y - b.y);
+  const relBox = $("#prel");
+  if (relBox && top.length) relBox.innerHTML = `<div class="sec"><h2>${esc(tr("Rapporti con gli altri paesi"))}</h2><span class="mut small">${esc(tr("{n} momenti", { n: rx.length }))}</span></div>
+    <p class="mut small" style="margin:-4px 0 6px">${esc(tr("Tocca un paese per vedere come si sono incrociate le due storie."))}</p>
+    <div class="prel notr">${top.map(([c, n]) => `<button data-pc="${c}">${flagImg(c, "")}${esc(cname(c))}<small>${n}</small></button>`).join("")}</div>
+    ${own.length ? `<div class="pmore">${own.map((x, i) => `<div class="cmpi${i >= 6 ? " hid" : ""}" style="--tc:${TYPES[x.k][1]}"><span class="y">${esc(fmtY(x.y))}</span><div><span class="tg">${TYPES[x.k][0]}</span><h3>${esc(x.t)}</h3><p>${esc(x.d)}</p></div></div>`).join("")}${own.length > 6 ? `<button class="chip" data-pmore>${esc(tr("Mostra tutti ({n})", { n: own.length }))}</button>` : ""}</div>` : ""}`;
+  const evs = EV.filter(e => (EVC && EVC[e.i] && EVC[e.i].includes(a2)) || nameRe.test(e.t + " " + e.d)).sort((a, b) => a.y - b.y);
+  const evBox = $("#pevl");
+  if (evBox && evs.length) evBox.innerHTML = `<div class="sec"><h2>${esc(tr("Nella linea del tempo"))}</h2><span class="mut small">${esc(evN(evs.length))}</span></div><div class="evl">${evs.map((e, i) => `<button data-ev="${e.i}"${i >= 10 ? ' class="hid"' : ""}><b>${esc(e.w || fmtY(e.y))}</b>${esc(e.t)}</button>`).join("")}${evs.length > 10 ? `<button class="chip" data-pmore style="margin-top:8px">${esc(tr("Mostra tutti ({n})", { n: evs.length }))}</button>` : ""}</div>`;
+  hydrate($("#paesebox"));
+}
 function renderPaese() {
   const box = $("#paesebox"), m = Object.values(M).find(x => x.a2 === pa2);
   if (!m) { box.innerHTML = ""; return; }
@@ -2109,18 +2177,21 @@ function renderPaese() {
   const evs = EV.filter(e => nameRe.test(e.t + " " + e.d)).slice(0, 10);
   box.innerHTML = `<button class="back" data-go="mondo"><svg class="ico"><use href="#i-left"/></svg>Mondo</button>
     <div class="qphead">${flagImg(m.a2, "flagimg")}<div><p class="mut small">Storia · ${esc(m.srD || m.sr || m.r)}</p><h1>${esc(m.n)}</h1></div></div>
-    <p class="intro">${esc(h ? h.i : `Questa pagina racconta la storia del territorio attraverso le mappe: chi ha governato questo territorio, epoca per epoca, dal 3000 a.C. a oggi.`)}</p>
+    <p class="intro">${esc(h ? h.i : ciOf(pa2).b || `Questa pagina racconta la storia del territorio attraverso le mappe: chi ha governato questo territorio, epoca per epoca, dal 3000 a.C. a oggi.`)}</p>
+    ${paeseId(m, h)}
     ${h ? `<div class="sec"><h2>Le tappe principali</h2><span class="mut small">${h.e.length} tappe</span></div>
     <div class="steps">${h.e.map(([y, t, d]) => `<div class="step"><span class="y">${fmtY(y)}</span><div class="b"><h3>${esc(t)}</h3><p>${esc(d)}</p>${y >= -3500 ? `<button class="chip lk" data-hy="${nearY(y)}"><svg class="ico" style="width:16px;height:16px"><use href="#i-globe"/></svg>Il mondo nel ${fmtY(nearY(y))}</button>` : ""}</div></div>`).join("")}</div>` : ""}
     <div class="sec"><h2>Chi governava questo territorio</h2></div>
     <p class="mut small" style="margin:-4px 0 8px">Dalle mappe storiche: le barre mostrano quanta parte dell'attuale ${esc(m.n)} era sotto ciascuno stato o popolo. Tocca una riga per vedere la mappa.</p>
     <div class="rule" id="rule"><p class="mut">Carico le mappe&hellip;</p></div>
-    ${evs.length ? `<div class="sec"><h2>Nella linea del tempo</h2></div><div class="evl">${evs.map(e => `<button data-ev="${e.i}"><b>${esc(e.w || fmtY(e.y))}</b>${esc(e.t)}</button>`).join("")}</div>` : ""}
+    <div id="prel"></div>
+    <div id="pevl">${evs.length ? `<div class="sec"><h2>Nella linea del tempo</h2></div><div class="evl">${evs.map(e => `<button data-ev="${e.i}"><b>${esc(e.w || fmtY(e.y))}</b>${esc(e.t)}</button>`).join("")}</div>` : ""}</div>
     ${!h && cur ? `<div class="sec"><h2>Da sapere</h2></div><ul>${cur.f.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : ""}
     ${!h ? `<p class="mut small" style="margin-top:20px">Le tappe dettagliate sono disponibili per ${Object.keys(D.hist).length} paesi; per gli altri arriveranno con i prossimi contenuti.</p>` : ""}
     <p class="credits">Confini storici approssimativi da historical-basemaps di André Ourednik (GPL-3.0).</p>`;
   hydrate(box);
   box.scrollTop = 0; $("#v-paese").scrollTop = 0;
+  paeseMore(m, nameRe);
   Promise.all([loadTerr(), loadHN()]).then(([T]) => {
     const rows = T.t[pa2] || [], out = [];
     rows.forEach((r, i) => {
@@ -2135,6 +2206,9 @@ function renderPaese() {
   }).catch(() => { $("#rule").innerHTML = `<p class="mut">Non riesco a caricare le mappe storiche.</p>`; });
 }
 $("#paesebox").addEventListener("click", e => {
+  const pc = e.target.closest("[data-pc]"); if (pc) { cmpSel = [pa2, pc.dataset.pc]; cmpPair = null; cmpType = null; go("storia"); setTimeout(cmpOpen, 50); return; }
+  const np = e.target.closest("[data-np]"); if (np) { pa2 = np.dataset.np; renderPaese(); return; }
+  const mo = e.target.closest("[data-pmore]"); if (mo) { const b = mo.parentElement; b.querySelectorAll(".hid").forEach(x => x.classList.remove("hid")); mo.remove(); return; }
   const hy = e.target.closest("[data-hy]");
   if (hy) { openGlobeYear(+hy.dataset.hy); return; }
   const ev = e.target.closest("[data-ev]");
