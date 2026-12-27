@@ -309,8 +309,8 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .pmore{margin:10px 0 24px}
 .hid{display:none!important}
 .sym{display:inline-block;background:#ffd16622;color:#ffd166;border-radius:10px;padding:3px 10px;font-size:14px;font-weight:600;margin-bottom:8px}
-.cbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;background:#fff;color:#0a1020;font-weight:600}
-.cbtn.ghost{background:#ffffff14;color:#fff}
+.ccbtn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 16px;border-radius:22px;background:#fff;color:#0a1020;font-weight:600}
+.ccbtn.ghost{background:#ffffff14;color:#fff}
 /* sezioni */
 .hero{border-radius:26px;padding:22px;color:#fff;background:var(--c);margin:10px 0 22px;position:relative;overflow:hidden}
 .hero p{max-width:52ch;opacity:.95;margin-top:8px}
@@ -1967,7 +1967,7 @@ function selectCountry(f) {
   $("#ccard").innerHTML = `<div class="chead">${flagImg(m.a2, "flagimg")}<div><h2>${esc(m.n)}</h2><p>${esc(m.srD || m.sr || m.r)}</p></div><button class="close" id="cx" aria-label="Chiudi"><svg class="ico"><use href="#i-x"/></svg></button></div>
     <div class="stats">${st.filter(s => s[1] !== "—" || s[0] !== "Popolazione").map(s => `<div><b>${s[0]}</b><span>${esc(s[1])}</span></div>`).join("")}</div>${ci.b ? `<p class="cbrief">${esc(ci.b)}</p>` : ""}
     ${cur ? `<span class="sym">Simbolo: ${esc(cur.s)}</span><h3>Da sapere</h3><ul>${cur.f.map(x => `<li>${esc(x)}</li>`).join("")}</ul>` : `<p style="color:#aab6cc;font-size:14px;margin-bottom:14px">Scheda essenziale. Le curiosità per questo paese arriveranno con i prossimi contenuti.</p>`}
-    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="cbtn" id="cstory">La sua storia</button><button class="cbtn ghost" id="chist">Sulla linea del tempo</button></div>`;
+    <div style="display:flex;gap:8px;flex-wrap:wrap"><button class="ccbtn" id="cstory">La sua storia</button><button class="ccbtn ghost" id="chist">Sulla linea del tempo</button></div>`;
   hydrate($("#ccard"));
   $("#ccard").classList.add("on");
   $("#cx").onclick = closeCard;
