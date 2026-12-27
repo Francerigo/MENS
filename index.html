@@ -7,7 +7,7 @@ window.LANGS = { it: "Italiano", en: "English", de: "Deutsch", fr: "Français", 
 /* lingue già complete: le altre restano nascoste finché la traduzione non è finita */
 window.READY = ["it", "en", "de", "fr", "es", "zh", "ar"];
 /* lingue con gli approfondimenti di arte, cinema, letteratura, musica e scienza (data16-19): le altre mostrano i testi di base */
-window.WIDE = ["it", "en", "de", "fr", "es"];
+window.WIDE = ["it", "en", "de", "fr", "es", "zh"];
 (function () { try { for (var i = localStorage.length - 1; i >= 0; i--) { var k = localStorage.key(i); if (k && k.indexOf("or" + "bis-") === 0) { var nk = "mens-" + k.slice(6); if (localStorage.getItem(nk) === null) localStorage.setItem(nk, localStorage.getItem(k)); localStorage.removeItem(k); } } } catch (e) {} })();
 (function () { var l = null; try { l = JSON.parse(localStorage.getItem("mens-lang")); } catch (e) {} if (!l || READY.indexOf(l) < 0) { var n = (navigator.language || "it").slice(0, 2).toLowerCase(); l = READY.indexOf(n) >= 0 ? n : "en"; } window.LANG = l; document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr"; })();
 </script>
