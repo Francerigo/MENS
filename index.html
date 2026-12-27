@@ -402,7 +402,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .ans.fl .fn{font-size:13px;line-height:1.25}
 .ans.fl .fn:empty{display:none}
 .qsub{font-size:15px;font-weight:600;margin-top:10px}
-.expl{margin-top:14px;padding:14px 16px;border-radius:16px;background:var(--card);display:none}
+.expl{scroll-margin-bottom:90px;margin-top:14px;padding:14px 16px;border-radius:16px;background:var(--card);display:none}
 .btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:0 22px;border-radius:25px;background:var(--ink);color:var(--bg);font-weight:600;margin-top:16px}
 .qprof{background:var(--card);border-radius:24px;padding:20px 16px 16px;display:grid;justify-items:center;gap:10px;text-align:center}
 .qprof h2{font-size:20px}
@@ -428,6 +428,9 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 .qcard.musica{color:#2a1000}
 .qflag.sm{width:min(120px,40%);margin-top:12px}
 .qpic{display:block;max-width:100%;max-height:260px;margin:16px auto 2px;border-radius:12px;box-shadow:0 8px 22px rgba(0,0,0,.25)}
+.qpic.big{width:auto;height:auto;max-height:min(32vh,340px);background:rgba(255,255,255,.25)}
+.qcred{display:block;margin-top:8px;font-size:12px;color:var(--mut)}.qcred a{color:inherit}
+.grev .gph{display:grid;grid-template-columns:52px minmax(0,1fr);gap:2px 12px;align-items:center}.grev .gph img{grid-row:1/3;width:52px;height:52px;object-fit:cover;object-position:50% 20%;border-radius:10px}
 .qshw{height:220px;margin-top:16px}.qshape{display:block;width:100%;height:100%}.expl .qmap{margin:14px 0 0}
 .qshape path{fill:#fff;fill-rule:evenodd}
 .ans.ord button{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:center;padding:10px 14px}
@@ -769,6 +772,7 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
   <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
   <symbol id="i-atom" viewBox="0 0 24 24"><circle cx="12" cy="12" r="1.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(60 12 12)"/><ellipse cx="12" cy="12" rx="9" ry="3.6" transform="rotate(-60 12 12)"/></symbol>
   <symbol id="i-music" viewBox="0 0 24 24"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></symbol><symbol id="i-book" viewBox="0 0 24 24"><path d="M12 6c-2-1.6-5-2-8-2v14c3 0 6 .4 8 2 2-1.6 5-2 8-2V4c-3 0-6 .4-8 2zM12 6v14"/></symbol><symbol id="i-cup" viewBox="0 0 24 24"><path d="M7 4h10v6a5 5 0 0 1-10 0zM7 6H4v1.5a3 3 0 0 0 3 3M17 6h3v1.5a3 3 0 0 1-3 3M12 15v5M8.5 20h7"/></symbol><symbol id="i-pot" viewBox="0 0 24 24"><path d="M5 10.500h14v5.500a3.500 3.500 0 0 1-3.500 3.500h-7A3.500 3.500 0 0 1 5 16zM5 12.500H2.800M19 12.500h2.200M9 7.500c-1.200-1.400 1.200-2.200 0-4M15 7.500c-1.200-1.400 1.200-2.200 0-4M12 7.500c-1.200-1.400 1.200-2.200 0-4"/></symbol><symbol id="i-order" viewBox="0 0 24 24"><path d="M11 6h9M11 12h9M11 18h9M4 5l1.5-1v4M4 14.5c0-3 3-2.6 3-1 0 1.200-3 2.500-3 3.500h3"/></symbol><symbol id="i-film" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="M7 5v14M17 5v14M3 9.5h4M3 14.5h4M17 9.5h4M17 14.5h4"/></symbol>
+  <symbol id="i-photo" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2.5"/><circle cx="9" cy="10.5" r="2"/><path d="M4 17.5l4.5-3.5 3 2 4-4.5 4.5 4.5"/></symbol>
   <symbol id="i-brush" viewBox="0 0 24 24"><path d="M12 3a9 9 0 1 0 0 18c1.4 0 2-1 1.6-2.2-.5-1.4.4-2.8 1.9-2.8H18a3 3 0 0 0 3-3c0-5.5-4-10-9-10z"/><circle cx="7.5" cy="11" r="1"/><circle cx="10.5" cy="7" r="1"/><circle cx="15" cy="7.5" r="1"/></symbol>
 </svg>
 
@@ -1022,11 +1026,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <script src="data15.js"></script>
 <script>if (WIDE.indexOf(LANG) >= 0) document.write('<script src="data16.js"><\/script><script src="data17.js"><\/script><script src="data18.js"><\/script><script src="data19.js"><\/script>');</script>
 <script src="cucina/base.js"></script>
+<script src="foto/base.js"></script>
 <script src="cucina/mappe.js"></script>
 <script src="cucina/arte.js"></script>
 <script src="storia/paesi.js"></script><script src="storia/tappe.js"></script><script src="storia/eventi.js"></script><script src="storia/geo.js"></script>
 <script>if (LANG !== "it") document.write('<script src="i18n/' + LANG + '.js"><\/script><script src="i18n/cultura-' + LANG + '.js"><\/script>' + (WIDE.indexOf(LANG) >= 0 ? '<script src="i18n/cultura2-' + LANG + '.js"><\/script>' : ""));
-document.write('<script src="quiz/' + LANG + '.js"><\/script><script src="cucina/' + LANG + '.js"><\/script><script src="curiosita/' + LANG + '.js"><\/script>');</script>
+document.write('<script src="quiz/' + LANG + '.js"><\/script><script src="cucina/' + LANG + '.js"><\/script><script src="curiosita/' + LANG + '.js"><\/script><script src="foto/' + LANG + '.js"><\/script>');</script>
 <script>if (LANG !== "it") document.write('<script src="i18n/storia-' + LANG + '.js"><\/script>');</script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.34.4/dist/globe.gl.min.js"></script>
@@ -1036,7 +1041,8 @@ document.write('<script src="quiz/' + LANG + '.js"><\/script><script src="cucina
 const I18 = window.I18N || { ui: {}, pat: [], data: {} };
 const LOC = { it: "it-IT", en: "en-GB", de: "de-DE", fr: "fr-FR", es: "es-ES", zh: "zh-CN", ar: "ar" }[LANG] || "it-IT";
 const NUMLOC = LANG === "ar" ? "ar-u-nu-latn" : LOC;
-const PATS = (I18.pat || []).map(([re, to]) => [new RegExp("^" + re + "$"), to, /^(\(\.\+\)[^()]*)+$/.test(re)]);
+/* «Storia · domanda 1 di 10» va letto come domanda, prima della regola «Storia · …» */
+const PATS = (I18.pat || []).slice().sort((a, b) => /· domanda/.test(b[0]) - /· domanda/.test(a[0])).map(([re, to]) => [new RegExp("^" + re + "$"), to, /^(\(\.\+\)[^()]*)+$/.test(re)]);
 const BCX = { it: " a.C.", en: " BC", de: " v. Chr.", fr: " av. J.-C.", es: " a. C.", zh: "", ar: " ق.م" }[LANG] || " a.C.";
 const yrIt = (n, bc) => { const v = +String(n).replace(/\./g, ""); const f = v >= 10000 ? v.toLocaleString(NUMLOC) : String(v); return LANG === "zh" ? (bc ? "公元前" + f + "年" : f + "年") : f + (bc ? BCX : ""); };
 const YRE = /^(c\. )?(\d[\d.]*)(?:–(\d[\d.]*))?( a\.C\.)?$/;
@@ -2360,7 +2366,7 @@ const MQ = window.MENSQ || { quiz: [], dates: [], places: [], fix: {}, music: []
 /* ---- punti di forza: ultime 40 risposte per materia, [livello, giusta] ---- */
 try { localStorage.removeItem("mens-prog"); } catch (e) {}
 let QS = store.get("qstat", {});
-const axisOf = q => q.map && !q.map.post ? "mappe" : q.c;
+const axisOf = q => q.map && !q.map.post ? "mappe" : q.st || q.c; /* st: materia da segnare quando è diversa da quella mostrata */
 const addStat = (q, ok) => { const k = axisOf(q); (QS[k] || (QS[k] = [])).push([q.d || 2, ok ? 1 : 0]); QS[k] = QS[k].slice(-40); store.set("qstat", QS); };
 /* da 0 a 100: una risposta giusta difficile vale di più, un errore su una domanda facile pesa di più */
 const statOf = id => {
@@ -2885,29 +2891,44 @@ function mapDone(q, ok, res, tapped) {
   const head = ok ? T("Esatto!") : q.map.dots ? T("Il punto giusto è quello verde.") : tapped ? T("Hai toccato: {n}. Il paese giusto è in verde.", { n: tapped }) : T("Il paese giusto è in verde.");
   ex.innerHTML = `<b>${esc(head)}</b><p class="mut small" style="margin-top:4px;white-space:pre-line">${esc(q.x || "")}</p>${nextBtn()}`;
 }
+/* ---------- indovina dalla foto (foto/base.js e foto/<lingua>.js) ----------
+   La materia vera (st) serve al grafico: nella domanda si vede sempre «Storia», per non dare indizi.
+   Le risposte sbagliate sono dello stesso tipo (uomo, donna, evento) e, salendo di livello, sempre più vicine per epoca e per ambito */
+const FT = window.MENSFT || {}, FOTO = (window.MENSF || []).filter(o => FT[o.i]), FAREA = { art: "arte", let: "letteratura", mus: "musica", sci: "scienza" };
+const FNO = [["dustbowl", "depressione", "crollo1929"], ["earthrise", "luna"], ["dallas", "johnson"], ["natale1914", "somme"], ["vjday", "resagiappone"]]; /* immagini che potrebbero valere per entrambi */
+const qFotoOf = kinds => d => {
+  const o = rnd(FOTO.filter(o => o.d === d && kinds.includes(o.s === "e" ? "e" : "p"))); if (!o) return null;
+  const no = FNO.find(g => g.includes(o.i)) || [], far = x => Math.abs(x.y - o.y) + (x.g === o.g ? 0 : [60, 80, 120][d - 1]);
+  const L = FOTO.filter(x => x !== o && x.s === o.s && !no.includes(x.i)).sort((a, b) => far(a) - far(b)), W = pickD(o, [L.slice(0, [24, 12, 7][d - 1])], 3, x => FT[x.i][0]);
+  return mk("storia", d, "ft:" + o.i, T(o.s === "e" ? "Quale evento storico mostra questa immagine?" : "Chi è il personaggio in questa immagine?"), FT[o.i][0], W && W.map(x => FT[x.i][0]), FT[o.i][1], { foto: o, st: FAREA[o.g] || "storia" });
+};
+const qFoto = qFotoOf(["p", "e"]), qFotoP = qFotoOf(["p"]), qFotoE = qFotoOf(["e"]), fsrc = o => "img/foto/" + o.i + ".jpg";
+const fcred = o => `<small class="qcred notr">${esc(T("Immagine"))}: <a href="https://commons.wikimedia.org/wiki/File:${esc(encodeURIComponent(o.f.replace(/ /g, "_")))}" target="_blank" rel="noopener">Wikimedia Commons</a>, ${esc(o.c || T("pubblico dominio"))}</small>`;
 /* ---------- scelta delle domande ----------
    Ogni generatore ha una famiglia (l'argomento) e un genere (come si presenta la domanda):
    servono a variare la partita e a non mettere vicine due domande simili. */
 const evY = qYear("storia"), scY = qYear("scienza"), evF = qFirst("storia", "Quale di questi eventi è avvenuto per primo?"), scF = qFirst("scienza", "Quale di queste tappe della scienza è arrivata prima?"), evO = qOrdEv("storia", "Metti in ordine questi eventi, dal più antico al più recente."), scO = qOrdEv("scienza", "Metti in ordine queste tappe della scienza, dalla più antica alla più recente."), bSci = qBio("scienza", "scientists"), bDir = qBio("cinema", "directors"), bArt = qBio("arte", "artists");
 const GK = new Map([[evY, "date year storia"], [scY, "date year scienza"], [evF, "date first storia"], [scF, "date first scienza"], [evO, "date order storia"], [scO, "date order scienza"],
   [qCap, "cap cap geografia"], [qCapR, "cap capr geografia"], [qFlag, "flag flag geografia"], [qFlagR, "flag flagr geografia"], [qArea, "size size geografia"], [qPop, "size size geografia"], [qOrdArea, "size order geografia"], [qOrdPop, "size order geografia"], [qRegion, "reg where geografia"], [qNeigh, "nb nb geografia"], [qNeighNot, "nb nbn geografia"], [qShape, "shape shape geografia"], [qMonu, "monu where geografia"],
-  [qMapWhich, "mapw map geografia"], [qMapFind, "mapf mapf geografia"], [qMapFindC, "mapf mapfc geografia"], [qMapFindF, "mapf mapff geografia"], [qMapCap, "mapd mapd geografia"], [qHistMap, "maph map storia"], [qEvMap, "mape mape storia"],
+  [qMapWhich, "mapw map geografia"], [qMapFind, "mapf mapf geografia"], [qMapFindC, "mapf mapfc geografia"], [qMapFindF, "mapf mapff geografia"], [qMapCap, "mapd mapd geografia"], [qHistMap, "maph map storia"], [qEvMap, "mape mape storia"], [qFoto, "foto foto storia"],
   [qSym, "el sym scienza"], [qSymR, "el symr scienza"], [qFam, "el fam scienza"], [qDisc, "disc who scienza"], [qPlanet, "pl which scienza"], [qOrdPl, "pl order scienza"], [bSci, "bio bio scienza"],
   [qDir, "dir who cinema"], [qDirFilm, "dir which cinema"], [qFilmY, "film year cinema"], [qOrdFilm, "film order cinema"], [bDir, "bio bio cinema"], [qMusic, "mus names musica"],
   [qWork, "work who arte"], [qWhere, "work place arte"], [qArtMov, "mov names arte"], [bArt, "bio bio arte"], [qPic, "pic pic arte"],
   [qBook, "book who letteratura"], [qBookFirst, "book first letteratura"], [qOrdBook, "book order letteratura"], [qLitMov, "mov names letteratura"], [qSay, "say what letteratura"],
   [qDish, "dish where cucina"], [qItReg, "kreg reg cucina"], [qFest, "fest festa cucina"], [qOrig, "orig orig cucina"]].map(([f, s]) => [f, s.split(" ")]));
 const GEN = {}; GK.forEach(([, , c], f) => (GEN[c] || (GEN[c] = [])).push(f));
+GK.set(qFotoP, ["fotop", "foto", "storia"]).set(qFotoE, ["fotoe", "foto", "storia"]);
 const SPECIAL = {
   cap: [qCap, qCapR], flag: [qFlag, qFlagR],
   date: [evY, evF, evO, scY, scF, qBookFirst, qOrdBook, qFilmY, qOrdFilm],
   ord: [evO, scO, qOrdArea, qOrdPop, qOrdPl, qOrdBook, qOrdFilm],
   el: [qSym, qSymR, qFam], opere: [qBook, qWork, qWhere, qDir, qDirFilm, qMusic, qArtMov, qLitMov, qPic, bArt, bDir],
   confini: [qNeigh, qNeighNot], dire: [qSay],
+  foto: [qFotoP, qFotoE], fotop: [qFotoP], fotoe: [qFotoE],
   mgiro: [qMapWhich, qMapFind, qMapFindC, qMapFindF, qMapCap, qHistMap, qEvMap, qShape], mpaese: [qMapWhich, qShape], mtrova: [qMapFind, qMapFindC, qMapFindF],
   mcap: [qMapCap], mstoria: [qHistMap], mevento: [qEvMap]
 };
-const MAPM = ["mgiro", "mpaese", "mtrova", "mcap", "mstoria", "mevento"], NOMAP = ["scienza", "cinema", "musica", "arte", "letteratura", "societa", "cucina", "date", "el", "opere", "dire"], ONLYW = ["ord"];
+const MAPM = ["mgiro", "mpaese", "mtrova", "mcap", "mstoria", "mevento"], NOMAP = ["scienza", "cinema", "musica", "arte", "letteratura", "societa", "cucina", "date", "el", "opere", "dire", "foto", "fotop", "fotoe"], ONLYW = ["ord"];
 /* parole rare in comune: due domande che le condividono parlano quasi sempre della stessa cosa */
 const DF = new Map(), words = q => q.ws || (q.ws = new Set(((q.k && !/^(yr|me):/.test(q.k) ? "" : q.q + " ") + q.a[0]).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(w => w.length > 4 && !/^\d+$/.test(w))));
 D.quiz.forEach(q => words(q).forEach(w => DF.set(w, (DF.get(w) || 0) + 1)));
@@ -2940,6 +2961,7 @@ const pickHand = (base, n, seen, mix) => {
   return out;
 };
 const QSPEC = [["ord", "i-order", "var(--ink)", "Mettili in ordine", "Eventi, libri, film, paesi e pianeti"], ["cap", "i-globe", "var(--geo)", "Capitali del mondo", "Oltre 170 paesi, anche al contrario"], ["flag", "i-flag", "var(--geo)", "Bandiere", "Riconosci la bandiera o trovala tra quattro"], ["confini", "i-map", "var(--geo)", "Confini e vicini", "Chi confina con chi?"], ["date", "i-time", "var(--storia)", "Date della storia", "In che anno? Che cosa viene prima?"], ["el", "i-atom", "var(--sci)", "Elementi chimici", "Simboli e famiglie della tavola periodica"], ["opere", "i-brush", "var(--arte)", "Autori e capolavori", "Libri, quadri, film e musica"]].concat(LANG === "it" ? [["dire", "i-book", "var(--lett)", "Modi di dire e proverbi", "Espressioni e frasi latine"]] : []);
+const QFOTO = [["foto", "i-photo", "var(--ink)", "Foto miste", "Personaggi ed eventi della storia, tra foto e dipinti"], ["fotop", "i-photo", "var(--storia)", "Chi è?", "Riconosci il personaggio dal suo volto"], ["fotoe", "i-photo", "var(--storia)", "Che evento è?", "Riconosci il momento storico dall'immagine"]];
 const QMAP = [["mgiro", "i-globe", "var(--ink)", "Giro del mondo", "10 domande su mappa di ogni tipo"], ["mpaese", "i-map", "var(--geo)", "Che paese è?", "Riconoscilo sulla mappa o dalla sua sagoma"], ["mtrova", "i-pin", "var(--geo)", "Trova il paese", "Trova il paese dal nome, dalla capitale o dalla bandiera"], ["mcap", "i-pin", "var(--geo)", "Capitali sulla mappa", "Tocca il punto dove si trova la capitale"], ["mstoria", "i-map", "var(--storia)", "Mappe della storia", "Stati e imperi del passato, dall'antichità al 1945"], ["mevento", "i-time", "var(--storia)", "Dove è successo?", "Un evento della storia: tocca il paese di oggi"]];
 function quizHome() {
   const live = Q && Q.i < Q.list.length;
@@ -2949,6 +2971,8 @@ function quizHome() {
     ${live ? `<button class="mode qresume" id="qresume" style="--c:var(--ink)"><span class="sw" style="color:var(--bg)"><svg class="ico"><use href="#i-quiz"/></svg></span><span><b>Riprendi la partita</b><small>Domanda ${Q.i + 1} di ${Q.list.length}</small></span></button>` : ""}
     <div class="diffbox"><h3>Difficoltà</h3><div class="diff" role="radiogroup" aria-label="Difficoltà">${DIFF.map(([k, n, dots]) => `<button role="radio" aria-checked="${qdiff === k}" class="${qdiff === k ? "on" : ""}" data-qd="${k}"><i>${dots.map(f => `<b class="${f ? "f" : ""}"></b>`).join("")}</i>${n}</button>`).join("")}</div><p class="diffnote">${esc(DIFF.find(d => d[0] === qdiff)[3])}</p></div>
     <button class="mode" data-m="mix" style="--c:var(--ink)"><span class="sw" style="color:var(--bg)"><svg class="ico"><use href="#i-quiz"/></svg></span><span><b>Partita mista</b><small>10 domande da tutte le materie</small></span></button>
+    ${FOTO.length ? `<h3 class="qsub">${esc(T("Indovina dalla foto"))}</h3>
+    ${QFOTO.map(([m, ic, c, n, s]) => `<button class="mode notr" data-m="${m}" style="--c:${c}"><span class="sw"${c === "var(--ink)" ? ' style="color:var(--bg)"' : ""}><svg class="ico"><use href="#${ic}"/></svg></span><span><b>${esc(T(n))}</b><small>${esc(T(s))}</small></span></button>`).join("")}` : ""}
     <h3 class="qsub">Per materia</h3>
     ${QCATS.map(c => `<button class="mode" data-m="${c.id}" style="--c:${c.c}"><span class="sw"><svg class="ico"><use href="#${c.i}"/></svg></span><span><b>${esc(c.n)}</b></span></button>`).join("")}
     <h3 class="qsub">Quiz su mappa</h3>
@@ -3008,10 +3032,11 @@ function renderQ() {
   const q = curQ(), c = qcat(q.c);
   $("#quizbox").innerHTML = `<div class="play" style="--c:${c.c}"><button class="back" id="qhome"><svg class="ico"><use href="#i-left"/></svg>Esci</button>
   <div class="bar"><i style="width:${(Q.i / Q.list.length) * 100}%"></i></div>
-  <div class="qcard ${q.c}"><small>${esc(c.n)} · domanda ${Q.i + 1} di ${Q.list.length}${q.d ? `<span class="lvl">${LVN[q.d]}</span>` : ""}</small><h2 class="notr">${esc(q.q)}</h2>${q.hint ? `<p class="qhint notr">${esc(q.hint)}</p>` : ""}${q.img ? `<img class="qflag${q.map ? " sm" : ""}" src="${q.img}" alt="">` : ""}${q.pic ? `<img class="qpic" src="${q.pic}" alt="">` : ""}${q.shape ? `<div id="qsh" class="qshw"></div>` : ""}</div>
+  <div class="qcard ${q.c}"><small>${esc(c.n)} · domanda ${Q.i + 1} di ${Q.list.length}${q.d ? `<span class="lvl">${LVN[q.d]}</span>` : ""}</small><h2 class="notr">${esc(q.q)}</h2>${q.hint ? `<p class="qhint notr">${esc(q.hint)}</p>` : ""}${q.img ? `<img class="qflag${q.map ? " sm" : ""}" src="${q.img}" alt="">` : ""}${q.pic ? `<img class="qpic" src="${q.pic}" alt="">` : ""}${q.foto ? `<img class="qpic big notr" src="${fsrc(q.foto)}" width="${q.foto.w}" height="${q.foto.h}" alt="" onerror="this.alt=this.dataset.e" data-e="${esc(T("Immagine non disponibile senza connessione."))}">` : ""}${q.shape ? `<div id="qsh" class="qshw"></div>` : ""}</div>
   ${q.map ? mapBox(q) : ""}
   ${q.map && q.map.tap ? "" : `<div class="ans notr${q.flags ? " fl" : ""}${q.ord ? " ord" : ""}">${q.o.map((o, j) => `<button data-a="${j}">${q.ord ? `<i></i><span>${esc(o.t)}</span><em></em>` : q.flags ? `<img src="img/flags/${o.t.toLowerCase()}.svg" alt=""><span class="fn"></span>` : esc(o.t)}</button>`).join("")}</div>`}
   <div class="expl" id="expl"></div></div>`;
+  const nx = Q.list[Q.i + 1]; if (nx && nx.foto) new Image().src = fsrc(nx.foto);
   if (q.shape) { const show = () => { const el = $("#qsh"); if (el && curQ() === q) el.innerHTML = shapeSVG(q.shape); }; if (HIF) show(); else Promise.race([loadShapes(), new Promise(r => setTimeout(r, 6000))]).then(show); }
 }
 /* dopo la risposta a una domanda su un paese: la mappa con il paese giusto in verde e, se serve, quello scelto in rosso */
@@ -3031,8 +3056,9 @@ function answer(j) {
   if (q.flags) document.querySelectorAll("[data-a] .fn").forEach((el, i) => el.textContent = q.names[q.o[i].t] || "");
   if (q.map) drawMap(q, { ok: q.map.hist == null ? q.map.t : null, lab: [[q.map.t, q.a[0], q.map.hist == null || ok ? "ok" : ""]] });
   const ex = $("#expl"); ex.style.display = "block";
-  ex.innerHTML = `<b>${ok ? "Esatto!" : "Risposta giusta: " + esc(q.ax || q.a[0])}</b><p class="mut small" style="margin-top:4px;white-space:pre-line">${esc(q.hg ? [q.x, todayOf(q.hg)].filter(Boolean).join("\n") : q.x || "")}</p>${nextBtn()}`;
+  ex.innerHTML = `<b>${ok ? "Esatto!" : "Risposta giusta: " + esc(q.ax || q.a[0])}</b><p class="mut small" style="margin-top:4px;white-space:pre-line">${esc(q.hg ? [q.x, todayOf(q.hg)].filter(Boolean).join("\n") : q.x || "")}</p>${q.foto ? fcred(q.foto) : ""}${nextBtn()}`;
   showWhere(q, ok ? null : q.o[j].t);
+  if (q.foto) ex.scrollIntoView({ block: "end", behavior: matchMedia("(prefers-reduced-motion:reduce)").matches ? "auto" : "smooth" });
 }
 /* metti in ordine: si toccano le risposte in sequenza, poi si conferma */
 function pickOrd(j) {
@@ -3053,7 +3079,7 @@ function renderEnd() {
   $("#quizbox").innerHTML = `<div class="play qend"><p class="mut">Risultato · ${qdiff === "rnd" ? "difficoltà casuale" : "livello " + LVN[qdiff].toLowerCase()}</p><div class="score" dir="ltr">${s}/${n}</div><h2 style="margin-top:10px">${msg}</h2><div class="qbtns"><button class="btn" id="qagain">Rigioca</button><button class="btn" id="qhome" style="background:var(--card);color:var(--ink)">Torna ai quiz</button></div>
   <div class="notr"><h3>${esc(T("In questa partita"))}</h3><div class="gsub">${G.map(a => `<div style="--c:${a.c}"><b>${esc(T(a.name))}</b><span class="dots">${"<i class=f></i>".repeat(a.ok)}${"<i></i>".repeat(a.n - a.ok)}</span><span dir="ltr">${a.ok}/${a.n}</span></div>`).join("")}</div>
   <div class="gprof"><svg class="radar" viewBox="-54 -54 108 108" aria-hidden="true">${radarSVG(true)}</svg><p class="qphead">${profHead().map((h, i) => i ? `<span>${esc(h)}</span>` : `<b>${esc(h)}</b>`).join("")}</p></div>
-  ${bad.length ? `<h3>${esc(T("Da ripassare"))}</h3><div class="grev">${bad.map(({ q }) => `<div style="--c:${qcat(q.c).c}"><span>${esc(q.q)}</span><b>${esc(q.ord ? q.a.map((t, i) => (i + 1) + ". " + t).join("  ") : q.ax || q.a[0])}</b></div>`).join("")}</div>` : ""}</div></div>`;
+  ${bad.length ? `<h3>${esc(T("Da ripassare"))}</h3><div class="grev">${bad.map(({ q }) => `<div${q.foto ? ' class="gph"' : ""} style="--c:${qcat(q.c).c}">${q.foto ? `<img src="${fsrc(q.foto)}" alt="">` : ""}<span>${esc(q.q)}</span><b>${esc(q.ord ? q.a.map((t, i) => (i + 1) + ". " + t).join("  ") : q.ax || q.a[0])}</b></div>`).join("")}</div>` : ""}</div></div>`;
 }
 drawMini();
 
