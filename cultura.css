@@ -175,3 +175,16 @@
 :lang(zh) .spine{transform:none;writing-mode:horizontal-tb;flex-direction:column;line-height:1.12}
 :lang(zh) .spine span,:lang(zh) .spine small{width:1.05em;word-break:break-all;text-align:center}
 :lang(zh) .spine.on{transform:translateY(-16px)}
+
+/* approfondimenti */
+.mo{margin-top:6px}
+.mo summary{display:inline-flex;align-items:center;gap:8px;min-height:36px;cursor:pointer;list-style:none;font-size:14.5px;font-weight:600;color:color-mix(in srgb,var(--sc,var(--sci)) 72%,var(--ink))}
+.mo summary::-webkit-details-marker{display:none}
+.mo summary::after{content:"";width:7px;height:7px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);margin-top:-4px;transition:transform .2s}
+.mo[open] summary::after{transform:rotate(225deg);margin-top:4px}
+.mo p{font-size:14.5px;margin:2px 0 4px}
+.disc .mo{grid-column:2}
+#pcard p+p,#earthtxt p+p,.bcard p+p,.frame p+p{margin-top:8px}
+.acc .in>small{margin-bottom:-4px}
+.acc .bd{display:grid;place-items:center;background:color-mix(in srgb,var(--sc) 16%,var(--card2))}
+.acc .bd svg{width:40px;height:40px;fill:none;stroke:color-mix(in srgb,var(--sc) 72%,var(--ink));stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}

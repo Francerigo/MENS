@@ -6,6 +6,8 @@
 window.LANGS = { it: "Italiano", en: "English", de: "Deutsch", fr: "Français", es: "Español", zh: "中文", ar: "العربية" };
 /* lingue già complete: le altre restano nascoste finché la traduzione non è finita */
 window.READY = ["it", "en", "de", "fr", "es", "zh", "ar"];
+/* lingue con gli approfondimenti di arte, cinema, letteratura, musica e scienza (data16-19): le altre mostrano i testi di base */
+window.WIDE = ["it", "en", "de", "fr", "es", "zh", "ar"];
 (function () { try { for (var i = localStorage.length - 1; i >= 0; i--) { var k = localStorage.key(i); if (k && k.indexOf("or" + "bis-") === 0) { var nk = "mens-" + k.slice(6); if (localStorage.getItem(nk) === null) localStorage.setItem(nk, localStorage.getItem(k)); localStorage.removeItem(k); } } } catch (e) {} })();
 (function () { var l = null; try { l = JSON.parse(localStorage.getItem("mens-lang")); } catch (e) {} if (!l || READY.indexOf(l) < 0) { var n = (navigator.language || "it").slice(0, 2).toLowerCase(); l = READY.indexOf(n) >= 0 ? n : "en"; } window.LANG = l; document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr"; })();
 </script>
@@ -1018,11 +1020,12 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <script src="data13.js"></script>
 <script src="data14.js"></script>
 <script src="data15.js"></script>
+<script>if (WIDE.indexOf(LANG) >= 0) document.write('<script src="data16.js"><\/script><script src="data17.js"><\/script><script src="data18.js"><\/script><script src="data19.js"><\/script>');</script>
 <script src="cucina/base.js"></script>
 <script src="cucina/mappe.js"></script>
 <script src="cucina/arte.js"></script>
 <script src="storia/paesi.js"></script><script src="storia/tappe.js"></script><script src="storia/eventi.js"></script><script src="storia/geo.js"></script>
-<script>if (LANG !== "it") document.write('<script src="i18n/' + LANG + '.js"><\/script><script src="i18n/cultura-' + LANG + '.js"><\/script>');
+<script>if (LANG !== "it") document.write('<script src="i18n/' + LANG + '.js"><\/script><script src="i18n/cultura-' + LANG + '.js"><\/script>' + (WIDE.indexOf(LANG) >= 0 ? '<script src="i18n/cultura2-' + LANG + '.js"><\/script>' : ""));
 document.write('<script src="quiz/' + LANG + '.js"><\/script><script src="cucina/' + LANG + '.js"><\/script><script src="curiosita/' + LANG + '.js"><\/script>');</script>
 <script>if (LANG !== "it") document.write('<script src="i18n/storia-' + LANG + '.js"><\/script>');</script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
@@ -2039,16 +2042,18 @@ res.addEventListener("click", e => {
 qi.addEventListener("keydown", e => { if (e.key === "Enter") { const b = res.querySelector("button"); if (b) b.click(); } });
 
 /* ---------- scienza ---------- */
+/* testo di approfondimento che si apre con un tocco */
+const moreX = x => x ? `<details class="mo"><summary>Leggi di più</summary><p>${esc(x)}</p></details>` : "";
 let psel = 2;
 function renderSolar() {
   $("#solar").innerHTML = `<div class="sun" aria-hidden="true"></div>` + D.planets.map((p, i) => { const s = Math.round(16 + Math.sqrt(p.r) * 20); return `<button class="planet${p.ring ? " ring" : ""}${i === psel ? " on" : ""}" data-p="${i}" style="--pc:${p.c}"><i style="width:${s}px;height:${s}px"${p.tex ? ` data-bg="${p.tex}"` : ""}></i>${esc(p.n)}</button>`; }).join("");
   hydrate($("#solar"));
   const p = D.planets[psel];
-  $("#pcard").innerHTML = `<h3>${esc(p.n)}</h3><div class="k"><span>Distanza dal Sole <b>${esc(p.d)}</b></span><span>Diametro <b>${p.r.toLocaleString(NUMLOC)} × Terra</b></span></div><p>${esc(p.fa)}</p>`;
+  $("#pcard").innerHTML = `<h3>${esc(p.n)}</h3><div class="k"><span>Distanza dal Sole <b>${esc(p.d)}</b></span><span>Diametro <b>${p.r.toLocaleString(NUMLOC)} × Terra</b></span></div><p>${esc(p.fa)}</p>${p.x ? `<p>${esc(p.x)}</p>` : ""}`;
 }
 $("#solar").addEventListener("click", e => { const b = e.target.closest("[data-p]"); if (!b) return; psel = +b.dataset.p; const sl = $("#solar").scrollLeft; renderSolar(); $("#solar").scrollLeft = sl; });
 renderSolar();
-$("#disc").innerHTML = D.discoveries.map(d => `<div><span class="y">${esc(d.y)}</span><h3>${esc(d.n)}</h3><span class="w">${esc(d.who)}</span><p>${esc(d.d)}</p></div>`).join("");
+$("#disc").innerHTML = D.discoveries.map(d => `<div><span class="y">${esc(d.y)}</span><h3>${esc(d.n)}</h3><span class="w">${esc(d.who)}</span><p>${esc(d.d)}</p>${moreX(d.x)}</div>`).join("");
 
 /* ---------- scienza v4 ---------- */
 document.addEventListener("click", e => { const b = e.target.closest("[data-to]"); if (!b) return; const t = document.getElementById(b.dataset.to); if (t) t.scrollIntoView({ behavior: "smooth", block: "start" }); });
@@ -2092,11 +2097,11 @@ function renderEarth() {
     `<path d="${arc(R0 * rs[lsel])}" fill="none" stroke="var(--ink)" stroke-width="3" pointer-events="none"/>` +
     D.earth.map((l, i) => { const r0 = R0 * rs[i], r1 = R0 * (rs[i + 1] || 0); return `<text x="${cx}" y="${cy - (i === 3 ? r0 / 2 : (r0 + r1) / 2) + 4}" text-anchor="middle">${esc(l.n)}</text>`; }).join("");
   const l = D.earth[lsel];
-  $("#earthtxt").innerHTML = `<span class="mut small">${esc(l.k)}</span><h3>${esc(l.n)}</h3><p>${esc(l.d)}</p><div class="row" style="margin-top:10px;flex-wrap:wrap">${D.earth.map((x, i) => `<button class="chip${i === lsel ? " on" : ""}" data-l="${i}">${esc(x.n)}</button>`).join("")}</div>`;
+  $("#earthtxt").innerHTML = `<span class="mut small">${esc(l.k)}</span><h3>${esc(l.n)}</h3><p>${esc(l.d)}</p>${l.x ? `<p>${esc(l.x)}</p>` : ""}<div class="row" style="margin-top:10px;flex-wrap:wrap">${D.earth.map((x, i) => `<button class="chip${i === lsel ? " on" : ""}" data-l="${i}">${esc(x.n)}</button>`).join("")}</div>`;
 }
 document.addEventListener("click", e => { const b = e.target.closest("#v-scienza [data-l]"); if (!b) return; lsel = +b.getAttribute("data-l"); renderEarth(); });
 renderEarth();
-$("#body").innerHTML = D.body.map(b => `<div><span>${esc(b.n)}</span><b>${esc(b.k)}</b><p>${esc(b.d)}</p></div>`).join("");
+$("#body").innerHTML = D.body.map(b => `<div><span>${esc(b.n)}</span><b>${esc(b.k)}</b><p>${esc(b.d)}</p>${moreX(b.x)}</div>`).join("");
 /* Scienza per temi */
 const STH = {
   spazio: { n: "Spazio", i: "Pianeti, stelle e galassie: dal cannocchiale di Galileo alla prima foto di un buco nero.", dh: "Le scoperte sullo spazio", sh: "Chi ha studiato il cielo" },
@@ -2122,8 +2127,8 @@ function setSTheme(t) {
   $("#sintro").textContent = STH[t].i; $("#sdisch").textContent = STH[t].dh; $("#sscih").textContent = STH[t].sh;
   document.querySelectorAll("#v-scienza .sbyth").forEach(el => el.style.display = t === "storie" ? "none" : "");
   if (t === "storie") { ssel = null; renderStories(); }
-  $("#disc").innerHTML = D.discoveries.filter(d => d.t === t).map(d => `<div><span class="y">${esc(d.y)}</span><h3>${esc(d.n)}</h3><span class="w">${esc(d.who)}</span><p>${esc(d.d)}</p></div>`).join("");
-  $("#scis").innerHTML = D.scientists.filter(p => p.t === t).map(p => `<div class="sci"><span class="y">${esc(p.y)} · ${esc(p.f)}</span><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p></div>`).join("");
+  $("#disc").innerHTML = D.discoveries.filter(d => d.t === t).map(d => `<div><span class="y">${esc(d.y)}</span><h3>${esc(d.n)}</h3><span class="w">${esc(d.who)}</span><p>${esc(d.d)}</p>${moreX(d.x)}</div>`).join("");
+  $("#scis").innerHTML = D.scientists.filter(p => p.t === t).map(p => `<div class="sci"><span class="y">${esc(p.y)} · ${esc(p.f)}</span><h3>${esc(p.n)}</h3><p>${esc(p.d)}</p>${moreX(p.x)}</div>`).join("");
   $("#scis").scrollLeft = 0;
   dispatchEvent(new Event("resize"));
   dispatchEvent(new CustomEvent("mens-sci", { detail: t }));
