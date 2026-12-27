@@ -43,20 +43,30 @@ function tabDishes(box) {
   drawDishes();
 }
 
-/* ---- Italia: mappa delle regioni ---- */
-let reg = "emilia";
+/* ---- regioni: mappa e schede. Italia da KT.r + KT.R, gli altri paesi da KT.X (id "FR.bretagne") e cucina/mappe.js ---- */
 const SHADE = ["#c98a4b", "#d9a05a", "#b87436", "#e0b070"], TINT = { piemonte: 0, aosta: 1, lombardia: 1, trentino: 0, veneto: 2, friuli: 1, liguria: 2, emilia: 3, toscana: 0, umbria: 1, marche: 2, lazio: 3, abruzzo: 0, molise: 1, campania: 2, puglia: 0, basilicata: 1, calabria: 3, sicilia: 0, sardegna: 2 };
-function tabItaly(box) {
-  box.innerHTML = `<p class="note">${esc(T("Tocca una regione per scoprire che cosa si mangia e quale tradizione la rende unica."))}</p><div class="kit"><svg class="kmap" viewBox="-4 -4 ${KB.mw + 8} ${KB.mh + 8}" role="img" aria-label="${esc(T("Mappa delle regioni italiane"))}"></svg><div class="kreg" aria-live="polite"></div></div><p class="credits">ISTAT, openpolis/geojson-italy (CC BY 4.0)</p>`;
+/* ogni paese: mappa {w, h, m: tracciati, t: colori}, zone [id, nome, piatto, altri, testo, dolce, testo, bicchiere, testo, prodotto, testo, tradizione, altra usanza], fonte, zona iniziale */
+const LANDS = { IT: { map: { w: KB.mw, h: KB.mh, m: KB.m, t: TINT }, z: KT.r.map(([id, n, sig, oth, d, tr]) => { const [use, ...m] = [...RMORE[id]].reverse(); return [id, n, sig, oth, d, ...m.reverse(), tr, use]; }), by: "ISTAT, openpolis/geojson-italy (CC BY 4.0)", sel: "emilia" } };
+Object.entries(window.MENSKM).forEach(([cc, map]) => { const z = KT.X.filter(x => x[0].startsWith(cc + ".")).map(([id, ...x]) => [id.slice(3), ...x]); LANDS[cc] = { map, z, by: "Natural Earth", sel: z[0][0] }; });
+let land = "IT";
+function tabRegions(box) {
+  box.innerHTML = `<p class="note">${esc(T("Tocca una regione per scoprire che cosa si mangia e quale tradizione la rende unica."))}</p><div class="row">${Object.keys(LANDS).map(cc => `<button class="chip" data-l="${cc}">${flag(cc)}${esc(landN(cc))}</button>`).join("")}</div><div class="kit"><svg class="kmap" role="img"></svg><div class="kreg" aria-live="polite"></div></div><p class="credits"></p>`;
   const map = box.querySelector(".kmap"), card = box.querySelector(".kreg");
   const draw = () => {
+    const { map: { w, h, m, t }, z, by, sel } = LANDS[land];
+    box.querySelectorAll("[data-l]").forEach(b => { const on = b.dataset.l === land; b.classList.toggle("on", on); b.setAttribute("aria-pressed", on); });
+    map.setAttribute("viewBox", `-4 -4 ${w + 8} ${h + 8}`); map.setAttribute("aria-label", landN(land) + ": " + T("Regioni")); box.querySelector(".credits").textContent = by;
     /* la regione scelta si disegna per ultima, così il bordo resta sopra le vicine */
-    map.innerHTML = Object.keys(KB.m).sort((a, b) => (a === reg) - (b === reg)).map(k => `<path data-r="${k}" d="${KB.m[k]}" fill="${k === reg ? COL : SHADE[TINT[k]]}"${k === reg ? ' class="on"' : ""}/>`).join("");
-    const [, n, sig, oth, d, tr] = KT.r.find(r => r[0] === reg), [sn, st, dn, dt, pn, pt, use] = RMORE[reg];
+    map.innerHTML = Object.keys(m).sort((a, b) => (a === sel) - (b === sel)).map(k => `<path data-r="${k}" d="${m[k]}" fill="${k === sel ? COL : SHADE[t[k]]}"${k === sel ? ' class="on"' : ""}/>`).join("");
+    const [, n, sig, oth, d, sn, st, dn, dt, pn, pt, tr, use] = z.find(r => r[0] === sel);
     const rub = (k, h, s) => `<div class="krb"><small>${esc(T(k))}</small><b>${esc(h)}</b><p>${esc(s)}</p></div>`;
-    card.innerHTML = `<div class="krh"><h2>${esc(n)}</h2><div class="pn"><button data-m="-1" aria-label="${esc(T("Precedente"))}">${ico("left")}</button><button data-m="1" aria-label="${esc(T("Successivo"))}">${ico("right")}</button></div></div><h3>${esc(sig)}</h3><p>${esc(d)}</p><p class="koth"><b>${esc(T("Da assaggiare anche"))}</b>${esc(oth)}</p>${rub("Il dolce", sn, st)}${rub("Nel bicchiere", dn, dt)}${rub("Il prodotto", pn, pt)}<h3>${esc(T("La tradizione"))}</h3><p>${esc(tr)}</p><h3>${esc(T("Un'altra usanza"))}</h3><p>${esc(use)}</p>`;
+    card.innerHTML = `<div class="krh"><h2>${esc(n)}</h2><div class="pn"><button data-m="-1" aria-label="${esc(T("Precedente"))}">${ico("left")}</button><button data-m="1" aria-label="${esc(T("Successivo"))}">${ico("right")}</button></div></div><h3>${esc(sig)}</h3><p>${esc(d)}</p><p class="koth"><b>${esc(T("Da assaggiare anche"))}</b>${esc(oth)}</p>${rub("Il dolce", sn, st)}${rub("Nel bicchiere", dn, dt)}${rub("Il prodotto", pn, pt)}<h3>${esc(T("La tradizione"))}</h3><p>${esc(tr)}</p>${use ? `<h3>${esc(T("Un'altra usanza"))}</h3><p>${esc(use)}</p>` : ""}`;
   };
-  box.onclick = e => { const r = e.target.closest("[data-r]"), m = e.target.closest("[data-m]"); if (r) reg = r.dataset.r; else if (m) { const i = KT.r.findIndex(x => x[0] === reg), n = KT.r.length; reg = KT.r[(i + +m.dataset.m + n) % n][0]; } else return; draw(); };
+  box.onclick = e => {
+    const L = LANDS[land], l = e.target.closest("[data-l]"), r = e.target.closest("[data-r]"), m = e.target.closest("[data-m]");
+    if (l) land = l.dataset.l; else if (r) L.sel = r.dataset.r; else if (m) { const n = L.z.length; L.sel = L.z[(L.z.findIndex(x => x[0] === L.sel) + +m.dataset.m + n) % n][0]; } else return;
+    draw();
+  };
   draw();
 }
 
@@ -107,5 +117,5 @@ function tabGame(box) {
   game(box.firstChild, () => { const f = next(), lands = [...new Set(L.map(x => x.land))].filter(x => x !== f.land), near = [...new Set(L.filter(x => x.ct === f.ct).map(x => x.land))].filter(x => x !== f.land);
     return { h: `<div class="kgm" style="background:${bg(f.id)}">${art(f.id)}</div><div class="gq">${esc(f.n)}</div>`, a: [f.land, ...[...new Set([...shuffle(near).slice(0, 2), ...shuffle(lands)])].slice(0, 3)], x: f.d }; }, "Di quale paese è questo piatto?");
 }
-section("cucina", COL, "", "Cucina e tradizioni", "Che cosa si mangia nel mondo, da dove arriva e che cosa si festeggia. Piatti, regioni, feste e falsi miti da sfatare.", [["piatti", "Piatti", "plate", tabDishes], ["italia", "Italia", "boot", tabItaly], ["feste", "Feste", "cal", tabFeasts], ["perche", "Curiosità", "bulb", tabWhy], ["gioco", "Gioco", "ask", tabGame]]);
+section("cucina", COL, "", "Cucina e tradizioni", "Che cosa si mangia nel mondo, da dove arriva e che cosa si festeggia. Piatti, regioni, feste e falsi miti da sfatare.", [["piatti", "Piatti", "plate", tabDishes], ["regioni", "Regioni", "boot", tabRegions], ["feste", "Feste", "cal", tabFeasts], ["perche", "Curiosità", "bulb", tabWhy], ["gioco", "Gioco", "ask", tabGame]]);
 }
