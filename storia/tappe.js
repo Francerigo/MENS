@@ -163,5 +163,5 @@
     TF: { n: 1, e: [[1772, "Kerguelen", "L'esploratore francese Yves de Kerguelen scopre le isole che portano il suo nome."], [1893, "La sovranità francese", "La Francia rivendica formalmente le isole."], [1950, "Le basi scientifiche", "Nascono le basi di Port-aux-Français e Alfred-Faure."], [1955, "I territori australi", "Viene creato il territorio delle Terre australi e antartiche francesi."], [2019, "Patrimonio dell'UNESCO", "Le terre e i mari australi francesi entrano nel patrimonio mondiale."]] },
     AQ: { n: 1, e: [[1820, "La scoperta", "Navigatori russi, britannici e americani avvistano per la prima volta il continente."], [1911, "Il Polo Sud", "Il norvegese Roald Amundsen raggiunge il Polo Sud, un mese prima di Robert Scott."], [1959, "Il Trattato Antartico", "Dodici paesi firmano il trattato che riserva l'Antartide alla pace e alla scienza."], [1985, "Il buco dell'ozono", "Gli scienziati scoprono il buco nell'ozono sopra l'Antartide."], [1991, "Il protocollo ambientale", "Un protocollo sull'ambiente vieta le attività minerarie per almeno cinquant'anni."]] }
   });
-  O.histTr = "it en de"; // lingue in cui le tappe nuove sono tradotte
+  O.histTr = "it en de fr"; // lingue in cui le tappe nuove sono tradotte
 })(window.MENS);
