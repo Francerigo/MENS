@@ -7,7 +7,7 @@ window.LANGS = { it: "Italiano", en: "English", de: "Deutsch", fr: "Français", 
 /* lingue già complete: le altre restano nascoste finché la traduzione non è finita */
 window.READY = ["it", "en", "de", "fr", "es", "zh", "ar"];
 /* lingue con gli approfondimenti di arte, cinema, letteratura, musica e scienza (data16-19): le altre mostrano i testi di base */
-window.WIDE = ["it"];
+window.WIDE = ["it", "en"];
 (function () { try { for (var i = localStorage.length - 1; i >= 0; i--) { var k = localStorage.key(i); if (k && k.indexOf("or" + "bis-") === 0) { var nk = "mens-" + k.slice(6); if (localStorage.getItem(nk) === null) localStorage.setItem(nk, localStorage.getItem(k)); localStorage.removeItem(k); } } } catch (e) {} })();
 (function () { var l = null; try { l = JSON.parse(localStorage.getItem("mens-lang")); } catch (e) {} if (!l || READY.indexOf(l) < 0) { var n = (navigator.language || "it").slice(0, 2).toLowerCase(); l = READY.indexOf(n) >= 0 ? n : "en"; } window.LANG = l; document.documentElement.lang = l; document.documentElement.dir = l === "ar" ? "rtl" : "ltr"; })();
 </script>
@@ -998,10 +998,10 @@ button:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(-
 <script src="data13.js"></script>
 <script src="data14.js"></script>
 <script src="data15.js"></script>
-<script>if (WIDE.indexOf(LANG) >= 0) document.write('<script src="data16.js"><\/script><script src="data17.js"><\/script><script src="data18.js"><\/script><script src="data19.js"><\/script>' + (LANG !== "it" ? '<script src="i18n/cultura2-' + LANG + '.js"><\/script>' : ""));</script>
+<script>if (WIDE.indexOf(LANG) >= 0) document.write('<script src="data16.js"><\/script><script src="data17.js"><\/script><script src="data18.js"><\/script><script src="data19.js"><\/script>');</script>
 <script src="cucina/base.js"></script>
 <script src="cucina/arte.js"></script>
-<script>if (LANG !== "it") document.write('<script src="i18n/' + LANG + '.js"><\/script><script src="i18n/cultura-' + LANG + '.js"><\/script>');
+<script>if (LANG !== "it") document.write('<script src="i18n/' + LANG + '.js"><\/script><script src="i18n/cultura-' + LANG + '.js"><\/script>' + (WIDE.indexOf(LANG) >= 0 ? '<script src="i18n/cultura2-' + LANG + '.js"><\/script>' : ""));
 document.write('<script src="quiz/' + LANG + '.js"><\/script><script src="cucina/' + LANG + '.js"><\/script>');</script>
 <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/globe.gl@2.34.4/dist/globe.gl.min.js"></script>
