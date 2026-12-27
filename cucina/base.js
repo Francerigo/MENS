@@ -1,11 +1,16 @@
 /* MENS: cucina e tradizioni, dati comuni a tutte le lingue (i testi sono in cucina/<lingua>.js) */
 window.MENSKB = {
-  /* piatti: paese, continente, livello nel quiz; 0 = origine contesa o condivisa, mai nei giochi */
+  /* piatti: paese, continente, livello nel quiz; 0 = origine contesa o condivisa, mai nei giochi; do = dolce, be = bevanda */
   p: {
-    pizza: ["IT", "eu", 0], carbonara: ["IT", "eu", 0], paella: ["ES", "eu", 0], crepe: ["FR", "eu", 0], nata: ["PT", "eu", 2], fonduta: ["CH", "eu", 1], sacher: ["AT", "eu", 1], gulasch: ["HU", "eu", 1], borsc: ["UA", "eu", 0], pierogi: ["PL", "eu", 2],
-    fish: ["GB", "eu", 1], moussaka: ["GR", "eu", 1], smorre: ["DK", "eu", 3], waffle: ["BE", "eu", 0], sushi: ["JP", "as", 1], ramen: ["JP", "as", 1], bibimbap: ["KR", "as", 2], pho: ["VN", "as", 2], padthai: ["TH", "as", 0], jiaozi: ["CN", "as", 2],
+    pizza: ["IT", "eu", 0], carbonara: ["IT", "eu", 0], paella: ["ES", "eu", 0], crepe: ["FR", "eu", 0], nata: ["PT", "eu", 2, "do"], fonduta: ["CH", "eu", 1], sacher: ["AT", "eu", 1, "do"], gulasch: ["HU", "eu", 1], borsc: ["UA", "eu", 0], pierogi: ["PL", "eu", 2],
+    fish: ["GB", "eu", 1], moussaka: ["GR", "eu", 1], smorre: ["DK", "eu", 3], waffle: ["BE", "eu", 0, "do"], sushi: ["JP", "as", 1], ramen: ["JP", "as", 1], bibimbap: ["KR", "as", 2], pho: ["VN", "as", 2], padthai: ["TH", "as", 0], jiaozi: ["CN", "as", 2],
     biryani: ["IN", "as", 1], nasi: ["ID", "as", 2], hummus: ["LB", "as", 0], kebab: ["TR", "as", 0], khachapuri: ["GE", "as", 3], plov: ["UZ", "as", 3], couscous: ["MA", "af", 0], tajine: ["MA", "af", 2], injera: ["ET", "af", 3], thieb: ["SN", "af", 3],
-    tacos: ["MX", "am", 1], ceviche: ["PE", "am", 2], feijoada: ["BR", "am", 2], asado: ["AR", "am", 2], burger: ["US", "am", 0], poutine: ["CA", "am", 2], pavlova: ["NZ", "oc", 0], hangi: ["NZ", "oc", 3]
+    tacos: ["MX", "am", 1], ceviche: ["PE", "am", 2], feijoada: ["BR", "am", 2], asado: ["AR", "am", 2], burger: ["US", "am", 0], poutine: ["CA", "am", 2], pavlova: ["NZ", "oc", 0, "do"], hangi: ["NZ", "oc", 3],
+    tiramisu: ["IT", "eu", 0, "do"], gazpacho: ["ES", "eu", 1], ratatouille: ["FR", "eu", 1], macaron: ["FR", "eu", 1, "do"], brezel: ["DE", "eu", 1], polpette: ["SE", "eu", 1], blini: ["RU", "eu", 0], stew: ["IE", "eu", 0], cevapi: ["BA", "eu", 3], baklava: ["TR", "as", 0, "do"],
+    mapo: ["CN", "as", 2], kimchi: ["KR", "as", 0], okonomi: ["JP", "as", 2], tomyum: ["TH", "as", 2], rendang: ["ID", "as", 3], dosa: ["IN", "as", 2], momo: ["NP", "as", 0], adobo: ["PH", "as", 0], mansaf: ["JO", "as", 3], ghormeh: ["IR", "as", 3],
+    jollof: ["NG", "af", 0], koshari: ["EG", "af", 3], bobotie: ["ZA", "af", 3], arepa: ["VE", "am", 0], mole: ["MX", "am", 2], jerk: ["JM", "am", 3], gumbo: ["US", "am", 3], brigadeiro: ["BR", "am", 2, "do"], lamington: ["AU", "oc", 3, "do"], kokoda: ["FJ", "oc", 3],
+    espresso: ["IT", "eu", 0, "be"], turco: ["TR", "as", 0, "be"], matcha: ["JP", "as", 0, "be"], chai: ["IN", "as", 0, "be"], menta: ["MA", "af", 0, "be"], bubble: ["TW", "as", 0, "be"], mate: ["AR", "am", 0, "be"], champagne: ["FR", "eu", 0, "be"], birra: ["BE", "eu", 0, "be"],
+    sangria: ["ES", "eu", 0, "be"], sake: ["JP", "as", 0, "be"], pisco: ["PE", "am", 0, "be"], lassi: ["IN", "as", 0, "be"], caipirinha: ["BR", "am", 0, "be"]
   },
   /* regioni: livello nel quiz del piatto simbolo (0 = il nome rivela la risposta) */
   r: { piemonte: 1, aosta: 3, lombardia: 0, trentino: 1, veneto: 2, friuli: 2, liguria: 0, emilia: 1, toscana: 2, umbria: 3, marche: 0, lazio: 1, abruzzo: 2, molise: 3, campania: 1, puglia: 1, basilicata: 3, calabria: 2, sicilia: 1, sardegna: 2 },
@@ -13,10 +18,14 @@ window.MENSKB = {
   f: {
     befana: [1, ["IT"], 0], burns: [1, ["GB"], 3], lunare: [2, ["CN"], 0], rio: [2, ["BR"], 0], holi: [3, ["IN"], 2], patrizio: [3, ["IE"], 0], fitr: [3, [], 0], pasqua: [4, [], 0], songkran: [4, ["TH"], 3], kodomo: [5, ["JP"], 0], midsommar: [6, ["SE"], 2],
     inti: [6, ["PE"], 3], fermin: [7, ["ES"], 1], naadam: [7, ["MN"], 3], obon: [8, ["JP"], 2], tomatina: [8, ["ES"], 1], oktober: [9, ["DE"], 1], luna: [9, ["CN"], 0], halloween: [10, ["IE", "US"], 0], diwali: [10, ["IN"], 0], muertos: [11, ["MX"], 0],
-    ringraz: [11, ["US"], 0], lucia: [12, ["SE"], 0], natale: [12, [], 0], uva: [12, ["ES", "IT"], 0]
+    ringraz: [11, ["US"], 0], lucia: [12, ["SE"], 0], natale: [12, [], 0], uva: [12, ["ES", "IT"], 0],
+    antonio: [1, ["IT"], 0], timkat: [1, ["ET"], 3], setsubun: [2, ["JP"], 2], venezia: [2, ["IT"], 0], mardigras: [2, ["US"], 0], hina: [3, ["JP"], 3], fallas: [3, ["ES"], 2], nowruz: [3, ["IR"], 0], sham: [4, ["EG"], 3], re: [4, ["NL"], 2],
+    mughetto: [5, ["FR"], 0], vesak: [5, ["LK"], 0], formaggio: [5, ["GB"], 2], giovanni: [6, ["ES", "IT"], 0], drago: [6, ["CN"], 0], junina: [6, ["BR"], 0], tanabata: [7, ["JP"], 2], bastiglia: [7, ["FR"], 0], guela: [7, ["MX"], 3], ferragosto: [8, ["IT"], 0], perahera: [8, ["LK"], 3],
+    enku: [9, ["ET"], 3], chuseok: [9, ["KR"], 2], nove: [10, ["TH"], 0], guy: [11, ["GB"], 0], martino: [11, ["IT"], 0], loy: [11, ["TH"], 2], sinter: [12, ["NL"], 2], hanukkah: [12, [], 0], posadas: [12, ["MX"], 0], toji: [12, ["JP"], 0]
   },
   /* alimenti: paese d'origine (se è uno solo), livello nel quiz */
-  o: { pomodoro: ["", 0], patata: ["PE", 1], caffe: ["ET", 2], te: ["CN", 1], cacao: ["", 0], zucchero: ["PG", 3], mais: ["MX", 1], pepe: ["IN", 2], mela: ["KZ", 3], vaniglia: ["MX", 2], kiwi: ["CN", 2], arancia: ["CN", 3] },
+  o: { pomodoro: ["", 0], patata: ["PE", 1], caffe: ["ET", 2], te: ["CN", 1], cacao: ["", 0], zucchero: ["PG", 3], mais: ["MX", 1], pepe: ["IN", 2], mela: ["KZ", 3], vaniglia: ["MX", 2], kiwi: ["CN", 2], arancia: ["CN", 3],
+    banana: ["", 0], riso: ["CN", 1], grano: ["", 0], peperoncino: ["", 0], melanzana: ["IN", 3], ananas: ["", 0], avocado: ["MX", 1], limone: ["", 0], anguria: ["", 0], girasole: ["", 0] },
   /* curiosità: quante voci per gruppo, nell'ordine dei testi */
   k: [["miti", "Falsi miti", 8], ["nomi", "Nomi curiosi", 8], ["perche", "Perché?", 6], ["tavola", "Galateo dal mondo", 7]],
   /* confini delle regioni: dati ISTAT (CC BY) da openpolis/geojson-italy, semplificati */
