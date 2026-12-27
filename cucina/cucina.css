@@ -52,3 +52,14 @@
 .kacc b{font-size:16px}
 .kfrom{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14.5px;color:var(--kink)}
 .kfrom .ico{width:18px;height:18px}
+
+.kbox h3{font-size:16px;margin-top:14px;color:var(--kink,light-dark(#7a401c,#e3a677))}.kbox h3+p{font-size:15.5px;margin-top:3px}
+.krb{margin-top:12px;padding-top:12px;border-top:1px solid var(--line)}
+.krb small{display:block;font-size:13px;color:var(--mut)}.krb b{display:block;font:600 16px/1.25 Sora,Inter,sans-serif;margin-top:1px}
+.kbf{display:grid;gap:10px;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr))}
+.kbf h3{font-size:18px;margin-top:6px}
+.ktl{list-style:none;margin:0;padding:0;padding-inline-start:20px;position:relative}
+.ktl::before{content:"";position:absolute;inset-block:8px 30px;inset-inline-start:5px;width:2px;background:var(--line)}
+.ktl li{position:relative;padding-bottom:22px}
+.ktl li::before{content:"";position:absolute;inset-inline-start:-20px;top:4px;width:12px;height:12px;border-radius:50%;background:var(--kink)}
+.ktl span{font-size:14px;font-weight:600;color:var(--kink)}.ktl h3{font-size:18px;margin-top:1px}.ktl p{font-size:15.5px;margin-top:3px}
