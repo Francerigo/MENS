@@ -137,7 +137,6 @@ M.incipit.push(
 ["Canto l'armi e l'eroe che per primo, profugo per volere del fato, venne in Italia dalle coste di Troia.", "Eneide"],
 ["Era una gioia appiccare il fuoco.", "Fahrenheit 451"],
 ["Fu il 15 di giugno del 1767 che Cosimo Piovasco di Rondò, mio fratello, sedette per l'ultima volta in mezzo a noi.", "Il barone rampante"],
-["Sostiene Pereira di averlo conosciuto in un giorno d'estate.", "Sostiene Pereira"],
 ["Per un anno, il 1866, il mare fu teatro di un mistero che fece discutere marinai e scienziati di tutto il mondo.", "Ventimila leghe sotto i mari"],
 ["Natale non sarà Natale senza regali.", "Piccole donne"]
 );
